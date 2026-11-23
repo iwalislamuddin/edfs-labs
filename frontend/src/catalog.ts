@@ -74,9 +74,9 @@ export const zones: Zone[] = [
     rooms: [
       { slug: 'soil-stress', name: 'Soil Stress', desc: 'Tegangan efektif tanah berlapis, tekanan pori, kapiler, bulb tekanan Boussinesq (titik, lajur, persegi).', state: 'live' },
       { slug: 'mohr-coulomb', name: 'Mohr–Coulomb', desc: 'Geser langsung dan triaksial virtual, selubung keruntuhan, c dan φ, tekanan pori.', state: 'live' },
-      { slug: 'consolidation', name: 'Consolidation', desc: 'Konsolidasi 1D Terzaghi, isokron tekanan pori.', state: 'soon' },
-      { slug: 'seepage', name: 'Seepage', desc: 'Rembesan dan flow net di bawah bendung.', state: 'soon' },
-      { slug: 'slope', name: 'Slope', desc: 'Lingkaran gelincir dan faktor keamanan lereng.', state: 'soon' },
+      { slug: 'consolidation', name: 'Consolidation', desc: 'Konsolidasi 1D Terzaghi, isokron tekanan pori.', state: 'live' },
+      { slug: 'seepage', name: 'Seepage', desc: 'Rembesan dan flow net di bawah bendung.', state: 'live' },
+      { slug: 'slope', name: 'Slope', desc: 'Lingkaran gelincir dan faktor keamanan lereng.', state: 'live' },
     ],
   },
 ]

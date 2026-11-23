@@ -22,6 +22,9 @@ const ROOMS: Record<string, React.LazyExoticComponent<React.ComponentType<{ quer
   'open-channel': lazy(() => import('./rooms/open-channel/OpenChannelRoom')),
   'mohr-coulomb': lazy(() => import('./rooms/mohr-coulomb/MohrCoulombRoom')),
   equilibrium: lazy(() => import('./rooms/equilibrium/EquilibriumRoom')),
+  consolidation: lazy(() => import('./rooms/consolidation/ConsolidationRoom')),
+  seepage: lazy(() => import('./rooms/seepage/SeepageRoom')),
+  slope: lazy(() => import('./rooms/slope/SlopeRoom')),
   'soil-stress': lazy(() => import('./rooms/soil-stress/SoilStressRoom')),
   'cable-arch': lazy(() => import('./rooms/cable-arch/CableArchRoom')),
 }

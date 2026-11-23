@@ -67,6 +67,9 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 | `mohr-coulomb` | Mohr–Coulomb (Tanah) | Geser Langsung / Triaksial |
 | `cable-arch` | Cable & Arch (Struktur) | Kabel / Pelengkung Tiga Sendi |
 | `soil-stress` | Soil Stress (Tanah) | Tegangan Efektif / Boussinesq |
+| `consolidation` | Consolidation (Tanah) | Isokron / Penurunan–Waktu / e–log σ′ |
+| `seepage` | Seepage (Tanah) | Jaring Aliran / Gaya Angkat & Piping |
+| `slope` | Slope (Tanah) | Lingkaran & Irisan / Lingkaran Kritis / Sensitivitas |
 | `equilibrium` | Equilibrium (Statika) | Resultan Gaya / Tuas & Momen / Katrol |
 
 ## Menambah Room baru
@@ -80,5 +83,5 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 - Tidak perlu membaca kode fisika Room untuk pekerjaan UI kecuali menyentuh panel kontrol Room itu.
 
 ## Terbuka (lintas Room)
-- Belum: Room lain (Fluida lengkap; Tanah selain Mohr–Coulomb & Soil Stress), teks UI EN, deploy Cloudflare + SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3).
+- Belum: Room lain (semua Room di katalog sudah live), teks UI EN, deploy Cloudflare + SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3).
 - **Repo GitHub berstatus Publik (keputusan final)**; lisensi tetap proprietary/UNLICENSED (kode terlihat, bukan open source). Jangan commit rahasia/kunci/data pribadi.
