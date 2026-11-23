@@ -37,7 +37,7 @@ export const zones: Zone[] = [
     color: '#566449',
     rooms: [
       { slug: 'structure', name: 'Structure Model', desc: 'Balok, portal, gable, truss: reaksi, diagram N-V-M, lendutan.', state: 'live' },
-      { slug: 'equilibrium', name: 'Equilibrium', desc: 'Diagram benda bebas, resultan gaya, momen dan tuas.', state: 'soon' },
+      { slug: 'equilibrium', name: 'Equilibrium', desc: 'Resultan gaya dan poligon gaya, momen, tuas, katrol Atwood dan takal.', state: 'live' },
       { slug: 'influence-line', name: 'Influence Line', desc: 'Beban berjalan, garis pengaruh balok & rangka, Müller–Breslau, truk T dan beban lajur.', state: 'live' },
       { slug: 'cable-arch', name: 'Cable & Arch', desc: 'Kabel parabola, katenari, poligon funikular; pelengkung tiga sendi dan garis tekan.', state: 'live' },
     ],
@@ -62,8 +62,8 @@ export const zones: Zone[] = [
     rooms: [
       { slug: 'hydrostatic', name: 'Hydrostatic', desc: 'Tekanan fluida berlapis & piezometer, gaya dan pusat tekanan pada pintu air, permukaan lengkung & pintu radial.', state: 'live' },
       { slug: 'buoyancy', name: 'Buoyancy', desc: 'Archimedes, sarat, metasentrum, kurva lengan penegak GZ, loll dan terguling.', state: 'live' },
-      { slug: 'pipe-flow', name: 'Pipe Flow', desc: 'Bernoulli, garis energi, kehilangan tinggi tekan.', state: 'soon' },
-      { slug: 'open-channel', name: 'Open Channel', desc: 'Manning, energi spesifik, loncatan hidrolis.', state: 'soon' },
+      { slug: 'pipe-flow', name: 'Pipe Flow', desc: 'Bernoulli, EGL/HGL, Darcy–Weisbach (Colebrook), kavitasi di puncak, venturimeter, pipa paralel.', state: 'live' },
+      { slug: 'open-channel', name: 'Open Channel', desc: 'Manning dan kedalaman normal, energi spesifik & aliran kritis, ambang, loncatan hidrolis.', state: 'live' },
     ],
   },
   {
@@ -72,7 +72,7 @@ export const zones: Zone[] = [
     tagline: 'Geoteknik dari tegangan efektif sampai lereng',
     color: '#661414',
     rooms: [
-      { slug: 'soil-stress', name: 'Soil Stress', desc: 'Tegangan efektif, tekanan pori, bulb tekanan Boussinesq.', state: 'soon' },
+      { slug: 'soil-stress', name: 'Soil Stress', desc: 'Tegangan efektif tanah berlapis, tekanan pori, kapiler, bulb tekanan Boussinesq (titik, lajur, persegi).', state: 'live' },
       { slug: 'mohr-coulomb', name: 'Mohr–Coulomb', desc: 'Geser langsung dan triaksial virtual, selubung keruntuhan, c dan φ, tekanan pori.', state: 'live' },
       { slug: 'consolidation', name: 'Consolidation', desc: 'Konsolidasi 1D Terzaghi, isokron tekanan pori.', state: 'soon' },
       { slug: 'seepage', name: 'Seepage', desc: 'Rembesan dan flow net di bawah bendung.', state: 'soon' },

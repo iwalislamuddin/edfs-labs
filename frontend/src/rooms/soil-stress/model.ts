@@ -1,0 +1,107 @@
+// Model Room Soil Stress: tab, profil bawaan, rentang parameter, query URL.
+import { DMAX, type Layer, type Load, type Profile } from './stress'
+
+export type Tab = 'efektif' | 'boussinesq'
+export const TABS: { id: Tab; label: string; hint: string }[] = [
+  { id: 'efektif', label: 'Tegangan Efektif', hint: 'σv, u, σ′ pada tanah berlapis; muka air, kapiler, beban merata' },
+  { id: 'boussinesq', label: 'Boussinesq', hint: 'tegangan tambahan di bawah beban titik, lajur, persegi: bulb tekanan' },
+]
+export const LOADS: { id: Load; label: string; hint: string }[] = [
+  { id: 'titik', label: 'Titik', hint: 'beban terpusat Q' },
+  { id: 'lajur', label: 'Lajur', hint: 'beban merata lebar B, panjang tak hingga (regangan bidang)' },
+  { id: 'persegi', label: 'Persegi', hint: 'beban merata B × L; penampang melalui sumbu' },
+]
+
+const L = (name: string, gam: number, gsat: number, color: string): Layer => ({ name, gam, gsat, color })
+export interface Soil {
+  id: string
+  label: string
+  note: string
+  layers: [Layer, Layer, Layer]
+}
+export const SOILS: Soil[] = [
+  {
+    id: 'pasir-lempung',
+    label: 'Pasir – lempung lunak – pasir',
+    note: 'pasir (γ 16,5 / γsat 19,5), lempung lunak (16 / 16,5), pasir padat (18 / 20,5)',
+    layers: [L('Pasir', 16.5, 19.5, '#e3d3a1'), L('Lempung lunak', 16, 16.5, '#b9a58a'), L('Pasir padat', 18, 20.5, '#cdb87e')],
+  },
+  {
+    id: 'timbunan',
+    label: 'Timbunan di atas lempung',
+    note: 'timbunan (17 / 18,5), lempung NC (15,5 / 16), lanau lempungan (17 / 18)',
+    layers: [L('Timbunan', 17, 18.5, '#d9c9a0'), L('Lempung NC', 15.5, 16, '#a89279'), L('Lanau lempungan', 17, 18, '#c2b296')],
+  },
+  {
+    id: 'homogen',
+    label: 'Pasir homogen',
+    note: 'tiga lapis sama: γ 17 / γsat 20 — γ′ = γsat − γw ≈ 10,2',
+    layers: [L('Pasir', 17, 20, '#e3d3a1'), L('Pasir', 17, 20, '#ddcc98'), L('Pasir', 17, 20, '#d6c28d')],
+  },
+]
+export const soilById = (id: string) => SOILS.find((s) => s.id === id) ?? SOILS[0]
+
+export interface Params {
+  h1: number
+  h2: number
+  zw: number
+  hc: number
+  q: number
+  z: number
+  Q: number
+  qb: number
+  B: number
+  L: number
+  zp: number
+}
+export interface Range {
+  min: number
+  max: number
+  step: number
+}
+export const RANGES: Record<keyof Params, Range> = {
+  h1: { min: 1, max: 8, step: 0.5 },
+  h2: { min: 1, max: 8, step: 0.5 },
+  zw: { min: 0, max: DMAX, step: 0.25 },
+  hc: { min: 0, max: 4, step: 0.25 },
+  q: { min: 0, max: 200, step: 10 },
+  z: { min: 0.5, max: DMAX, step: 0.25 },
+  Q: { min: 100, max: 5000, step: 100 },
+  qb: { min: 50, max: 500, step: 10 },
+  B: { min: 1, max: 10, step: 0.5 },
+  L: { min: 1, max: 20, step: 0.5 },
+  zp: { min: 0.5, max: 12, step: 0.25 },
+}
+export const KEYS = Object.keys(RANGES) as (keyof Params)[]
+export const BASE: Params = { h1: 4, h2: 5, zw: 2, hc: 0, q: 0, z: 8, Q: 1000, qb: 200, B: 4, L: 8, zp: 4 }
+
+export function clampParams(p: Params): Params {
+  const o = { ...p }
+  for (const k of KEYS) o[k] = Math.min(RANGES[k].max, Math.max(RANGES[k].min, o[k]))
+  if (o.h1 + o.h2 > DMAX - 1) o.h2 = DMAX - 1 - o.h1
+  return o
+}
+export const profileOf = (soil: string, p: Params): Profile => ({ layers: soilById(soil).layers, h1: p.h1, h2: p.h2, zw: p.zw, hc: p.hc, q: p.q })
+
+export interface State {
+  tab: Tab
+  soil: string
+  ld: Load
+  p: Params
+}
+export function parseQuery(q: string): State {
+  const sp = new URLSearchParams(q)
+  const tab: Tab = sp.get('tab') === 'boussinesq' ? 'boussinesq' : 'efektif'
+  const ld: Load = sp.get('ld') === 'titik' ? 'titik' : sp.get('ld') === 'persegi' ? 'persegi' : 'lajur'
+  const p: Params = { ...BASE }
+  for (const k of KEYS) {
+    const v = Number(sp.get(k))
+    if (sp.has(k) && Number.isFinite(v)) p[k] = v
+  }
+  return { tab, soil: soilById(sp.get('soil') ?? '').id, ld, p: clampParams(p) }
+}
+export function toQuery(s: State): string {
+  const q = new URLSearchParams({ tab: s.tab, soil: s.soil, ld: s.ld })
+  for (const k of KEYS) q.set(k, String(Math.round(s.p[k] * 1e4) / 1e4))
+  return q.toString()
+}

@@ -12,4 +12,6 @@ npm --prefix frontend run dev    # http://localhost:5180
 npm --prefix frontend test       # uji fisika (periode, energi, redaman)
 ```
 
-Perangkat lunak berpemilik (proprietary) — © PT Dunia Teknik Sipil Engineering (Edifisia).
+Repositori ini berstatus **publik** agar dapat dilihat dan dipelajari, tetapi **bukan open source**: perangkat lunak
+berpemilik (proprietary), seluruh hak dilindungi — © PT Dunia Teknik Sipil Engineering (Edifisia).
+Tidak ada izin menyalin, memodifikasi, atau mendistribusikan ulang tanpa persetujuan tertulis.
