@@ -113,6 +113,20 @@ Preview Claude: konfigurasi `labs` di `.claude/launch.json`.
   `curvedForce` (FH proyeksi, FV = γ·badan tekanan bertanda, xFV) vs `curvedStrips` (Σp·n·ds, momen thd pusat & ambang);
   diuji di `hydro.test.ts`. `model.ts` setup + `arcOf` (radial/kuadran cekung/cembung/menggantung). `stage.ts` bejana +
   piezometer + diagram p, pintu miring + prisma tekanan + tampak depan, busur + badan tekanan (khayal) + proyeksi tegak.
+  Room Buoyancy (`rooms/buoyancy/`, slug `buoyancy`, Zone Fluida): `buoy.ts` fisika penampang 2D per m panjang: poligon CCW per
+  bentuk (persegi/berongga, lingkaran, V, trapesium, katamaran), `sectionAt` rumus tertutup (A, KB, w, I), `draftFor`; teori
+  `stabilityTheory` (BM = I/V, GM), `gzWallSided`, `wallSidedLimit`; terukur `pressureLoad` (Σ p·n·ds eksak per pias),
+  `heelState` (muka air dicari sampai luas terendam = W/ρg, GZ = momen thd G ÷ Fb), `gzCurve` φ = −180…180°, `stableRoots`,
+  `vanishing`. `model.ts` `archModel`/`stabModel`, beban samping (G gabungan bergeser), query URL. `stage.ts` bak Archimedes
+  (benda ditarik naik-turun) + penampang miring (drag memutar thd G); `charts.ts` Fb(d) dan GZ(φ). Dinamika angguk/guling di
+  rAF; sudut loll dan terguling muncul dari kurva GZ. Diuji di `buoy.test.ts`.
+  Room Mohr–Coulomb (`rooms/mohr-coulomb/`, slug `mohr-coulomb`, Zone Tanah): `soil.ts` (τ = c + σ·tanφ, kurva puncak–residu
+  `shape`, regresi `fitLine`/`mcFromLine`/`fitCircles`, triaksial CD/CU dengan Skempton A dan tekanan pori, `triSpec`/`triState`,
+  `mobilization`) diuji di `soil.test.ts`; `run.ts` (benda uji virtual, `advance`, `measure`, `computeFits`) diuji di
+  `run.test.ts`; `stage.ts` kotak geser/sel triaksial + diagram τ–σn/Mohr, `charts.ts` τ–δ, q–ε, u–ε/lintasan s′–t.
+  Room Cable & Arch (`rooms/cable-arch/`, slug `cable-arch`, Zone Struktur): `physics.ts` kabel (parabola/katenari/poligon
+  funikular, `measureCable` memakai frame2d) dan pelengkung tiga sendi (`solveArch`, `archNumeric`), diuji di `physics.test.ts`;
+  `stage.ts` gambar kabel (beban & sag bisa diseret) dan pelengkung (diagram N/V/M, garis tekan vs sumbu); `model.ts` query URL.
 - `ui/` — `Lobby.tsx`, `controls.tsx` (Slider, Segmented, Check).
 
 ## Menambah Room baru
@@ -159,7 +173,15 @@ Preview Claude: konfigurasi `labs` di `.claude/launch.json`.
   piezometer, paradoks hidrostatis, pintu persegi/lingkaran/segitiga miring dengan air hilir & berat, pintu poros otomatis
   (muka air buka), pintu radial (momen thd poros = 0), badan tekanan khayal. Lanjutan: manometer U / diferensial, pintu
   berengsel dengan pemberat (counterweight), gaya pada dinding bejana (paradoks lengkap), tekanan pada bendung/dam gravitasi.
-- Belum: Room lain (Fluida selain Hydrostatic, Tanah), teks UI EN, deploy Cloudflare + SSO Supabase,
+- Live: **Room Buoyancy** (tab Archimedes / Stabilitas): sarat, Fb vs W, ketinggian muncul, beban maks. sebelum tenggelam, kotak
+  berongga; B/M/G, GM, kurva GZ(φ) teori vs integral tekanan, uji miring dengan beban samping, loll/terguling. Lanjutan: lambung
+  berisi air (free surface), stabilitas dinamis (luas kurva GZ), kriteria IMO.
+- Live: **Room Mohr–Coulomb** (tab Geser Langsung / Triaksial): pasir lepas/padat, lempung NC/OC, τ–δ puncak vs residu, regresi
+  c & φ vs input, CD/CU dengan tekanan pori, lingkaran Mohr total & efektif. Lanjutan: dilatansi/perubahan volume, uji UU,
+  selubung tak linear, jembatan ke Room Element.
+- Live: **Room Cable & Arch** (tab Kabel / Pelengkung Tiga Sendi): kabel parabola/katenari/poligon, pelengkung parabola/lingkaran
+  dengan garis tekan, teori vs frame2d.
+- Belum: Room lain (Fluida: Pipe Flow, Open Channel; Tanah selain Mohr–Coulomb; Equilibrium), teks UI EN, deploy Cloudflare + SSO Supabase,
   Worksheet/akses Free–Premium (lihat KONSEP.md, Fase 1–3).
 - Cacat visual kecil: label "-180°" di setup rotasi menimpa arsir tanah; label Fk di setup tekan dekat garis "panjang bebas".
 - Repo GitHub berstatus publik, sementara README menyebut proprietary.

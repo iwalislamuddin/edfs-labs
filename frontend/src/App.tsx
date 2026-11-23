@@ -17,6 +17,9 @@ const ROOMS: Record<string, React.LazyExoticComponent<React.ComponentType<{ quer
   machine: lazy(() => import('./rooms/machine/MachineRoom')),
   resonance: lazy(() => import('./rooms/resonance/ResonanceRoom')),
   hydrostatic: lazy(() => import('./rooms/hydrostatic/HydrostaticRoom')),
+  buoyancy: lazy(() => import('./rooms/buoyancy/BuoyancyRoom')),
+  'mohr-coulomb': lazy(() => import('./rooms/mohr-coulomb/MohrCoulombRoom')),
+  'cable-arch': lazy(() => import('./rooms/cable-arch/CableArchRoom')),
 }
 
 /** Rute hash: #/<room>?<query>. (Saat deploy: pindah ke path /<room> dengan fallback SPA.) */

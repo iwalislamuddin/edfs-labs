@@ -39,7 +39,7 @@ export const zones: Zone[] = [
       { slug: 'structure', name: 'Structure Model', desc: 'Balok, portal, gable, truss: reaksi, diagram N-V-M, lendutan.', state: 'live' },
       { slug: 'equilibrium', name: 'Equilibrium', desc: 'Diagram benda bebas, resultan gaya, momen dan tuas.', state: 'soon' },
       { slug: 'influence-line', name: 'Influence Line', desc: 'Beban berjalan, garis pengaruh balok & rangka, Müller–Breslau, truk T dan beban lajur.', state: 'live' },
-      { slug: 'cable-arch', name: 'Cable & Arch', desc: 'Kabel, pelengkung tiga sendi, garis tekan.', state: 'soon' },
+      { slug: 'cable-arch', name: 'Cable & Arch', desc: 'Kabel parabola, katenari, poligon funikular; pelengkung tiga sendi dan garis tekan.', state: 'live' },
     ],
   },
   {
@@ -61,7 +61,7 @@ export const zones: Zone[] = [
     color: '#1f6f8b',
     rooms: [
       { slug: 'hydrostatic', name: 'Hydrostatic', desc: 'Tekanan fluida berlapis & piezometer, gaya dan pusat tekanan pada pintu air, permukaan lengkung & pintu radial.', state: 'live' },
-      { slug: 'buoyancy', name: 'Buoyancy', desc: 'Archimedes dan stabilitas benda apung.', state: 'soon' },
+      { slug: 'buoyancy', name: 'Buoyancy', desc: 'Archimedes, sarat, metasentrum, kurva lengan penegak GZ, loll dan terguling.', state: 'live' },
       { slug: 'pipe-flow', name: 'Pipe Flow', desc: 'Bernoulli, garis energi, kehilangan tinggi tekan.', state: 'soon' },
       { slug: 'open-channel', name: 'Open Channel', desc: 'Manning, energi spesifik, loncatan hidrolis.', state: 'soon' },
     ],
@@ -73,7 +73,7 @@ export const zones: Zone[] = [
     color: '#661414',
     rooms: [
       { slug: 'soil-stress', name: 'Soil Stress', desc: 'Tegangan efektif, tekanan pori, bulb tekanan Boussinesq.', state: 'soon' },
-      { slug: 'mohr-coulomb', name: 'Mohr–Coulomb', desc: 'Uji geser virtual dan selubung keruntuhan.', state: 'soon' },
+      { slug: 'mohr-coulomb', name: 'Mohr–Coulomb', desc: 'Geser langsung dan triaksial virtual, selubung keruntuhan, c dan φ, tekanan pori.', state: 'live' },
       { slug: 'consolidation', name: 'Consolidation', desc: 'Konsolidasi 1D Terzaghi, isokron tekanan pori.', state: 'soon' },
       { slug: 'seepage', name: 'Seepage', desc: 'Rembesan dan flow net di bawah bendung.', state: 'soon' },
       { slug: 'slope', name: 'Slope', desc: 'Lingkaran gelincir dan faktor keamanan lereng.', state: 'soon' },

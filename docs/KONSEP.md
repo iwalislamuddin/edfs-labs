@@ -62,7 +62,7 @@ Dasar dinamika struktur dan gempa.
 | **Structure Model** | Model 2D sederhana: balok (sederhana, kantilever, menerus), portal, gable, truss. Beban titik/merata yang bisa digeser, reaksi, diagram N/V/M, lendutan dibesarkan | **MVP — live** |
 | Equilibrium | Diagram benda bebas, resultan gaya, tuas & momen, katrol | Fase 2 |
 | Influence Line | Beban berjalan di atas balok (sederhana, menerus)/truss, garis pengaruh reaksi, geser, momen, gaya batang; Müller–Breslau, truk T, beban lajur | **live** |
-| Cable & Arch | Kabel parabola/katenari, pelengkung tiga sendi, garis tekan | Fase 3 |
+| Cable & Arch | Kabel parabola/katenari, pelengkung tiga sendi, garis tekan | **live** |
 
 ### Zone 3 — Material & Elemen *(Mekanika Bahan)*
 | Room | Isi | Prioritas |
@@ -76,7 +76,7 @@ Dasar dinamika struktur dan gempa.
 | Room | Isi | Prioritas |
 |---|---|---|
 | Hydrostatic | Tekanan vs kedalaman (berlapis, piezometer, paradoks), gaya & titik tangkap pada pintu air (tegak/miring, poros otomatis), permukaan lengkung & pintu radial | **live** |
-| Buoyancy | Archimedes, stabilitas benda apung (metasentrum) | Fase 2 |
+| Buoyancy | Archimedes, stabilitas benda apung (metasentrum) | **live** |
 | Pipe Flow | Bernoulli, garis energi & hidrolis, kehilangan tinggi tekan | Fase 3 |
 | Open Channel | Manning, energi spesifik, aliran kritis, loncatan hidrolis | Fase 3 |
 
@@ -84,7 +84,7 @@ Dasar dinamika struktur dan gempa.
 | Room | Isi | Prioritas |
 |---|---|---|
 | Soil Stress | Tegangan efektif & tekanan pori vs muka air; Boussinesq (bulb tekanan) di bawah beban titik/lajur | Fase 2 |
-| Mohr–Coulomb | Uji geser langsung / triaksial virtual, selubung keruntuhan, c dan φ | Fase 2 |
+| Mohr–Coulomb | Uji geser langsung / triaksial virtual, selubung keruntuhan, c dan φ | **live** |
 | Consolidation | Terzaghi 1D: isokron tekanan pori berlebih, derajat konsolidasi vs waktu | Fase 3 |
 | Seepage | Rembesan di bawah bendung/turap, flow net, gradien keluar | Fase 3 |
 | Earth Pressure | Rankine aktif/pasif pada dinding penahan, irisan Coulomb | Fase 3 |
