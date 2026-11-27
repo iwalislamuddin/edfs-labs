@@ -82,6 +82,12 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 - Lobby & navigasi: `ui/Lobby.tsx`, `App.tsx`, `catalog.ts`. Kontrol: `ui/controls.tsx`. Gaya: `styles.css` + `lab/theme.ts`.
 - Tidak perlu membaca kode fisika Room untuk pekerjaan UI kecuali menyentuh panel kontrol Room itu.
 
+## Akses pengguna (keputusan, belum ditegakkan — menunggu login Supabase)
+- **Guest** (tanpa login): sebagian Room — flag `guest: true` di `catalog.ts`, 2 Room per Zone:
+  Spring, Resonance · Structure Model, Equilibrium · Element, Section · Hydrostatic, Pipe Flow · Soil Stress, Mohr–Coulomb.
+- **Free** : semua Room. **Premium**: sama dengan Free (pembeda nanti: Worksheet dsb.).
+- Saat gating dibuat: Room non-guest untuk Guest tampil di Lobby dengan penanda kunci + ajakan login.
+
 ## Terbuka (lintas Room)
 - Belum: Room lain (semua Room di katalog sudah live), teks UI EN, deploy Cloudflare + SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3).
 - **Repo GitHub berstatus Publik (keputusan final)**; lisensi tetap proprietary/UNLICENSED (kode terlihat, bukan open source). Jangan commit rahasia/kunci/data pribadi.
