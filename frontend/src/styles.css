@@ -50,13 +50,35 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .room-card {
   position: relative; display: block; text-decoration: none; background: var(--card);
-  border: 1px solid var(--line); border-top: 3px solid var(--zone); border-radius: 12px; padding: 16px 16px 18px;
-  min-height: 128px;
+  border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 18px;
+  min-height: 120px; box-shadow: none; overflow: hidden;
+  transition: transform 0.22s cubic-bezier(.2,.8,.2,1), border-color 0.22s, background 0.22s;
 }
-.room-card h3 { font-size: 16px; margin: 0 70px 6px 0; }
-.room-card p { color: var(--mute); font-size: 13.5px; }
+.room-card h3 { font-size: 16px; margin: 14px 0 0; }
+.room-ico {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; color: var(--zone);
+  background: color-mix(in srgb, var(--zone) 10%, transparent);
+  transition: transform 0.28s cubic-bezier(.2,.8,.2,1), background 0.22s, color 0.22s;
+}
+.room-icon { width: 30px; height: 30px; }
 .room-card:not(.live) { opacity: 0.62; }
-.room-card.live:hover { border-color: #c9c6ba; border-top-color: var(--zone); box-shadow: 0 4px 16px rgba(43, 49, 37, 0.07); }
+.room-card.live::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--zone) 16%, transparent), transparent 65%);
+  transition: opacity 0.25s;
+}
+.room-card.live:hover, .room-card.live:focus-visible {
+  transform: translateY(-3px) scale(1.035); border-color: var(--zone);
+  box-shadow: 0 0 0 1px var(--zone), 0 0 22px color-mix(in srgb, var(--zone) 38%, transparent);
+}
+.room-card.live:hover::after, .room-card.live:focus-visible::after { opacity: 1; }
+.room-card.live:hover .room-ico, .room-card.live:focus-visible .room-ico {
+  transform: scale(1.18) rotate(-6deg); background: var(--zone); color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-card, .room-ico, .room-card.live::after { transition: none; }
+  .room-card.live:hover, .room-card.live:hover .room-ico { transform: none; }
+}
 .room-state { position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.05em; color: #fff; background: var(--green); padding: 2px 8px; border-radius: 999px; }
 .room-state.soon { background: #ebe9e1; color: var(--mute); }
@@ -130,3 +152,8 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   .crumb-path { display: none; }
   .stage-tip.wide-only { display: none; }
 }
+
+/* Sakelar bahasa ID/EN */
+.lang-switch { position: fixed; bottom: 12px; right: 12px; z-index: 50; display: inline-flex; background: #ebe9e1; padding: 2px; border-radius: 8px; gap: 2px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.lang-switch button { border: 0; background: transparent; padding: 3px 9px; border-radius: 6px; cursor: pointer; font: inherit; font-weight: 600; color: var(--mute); }
+.lang-switch button.on { background: #fff; color: var(--ink, #0d304b); cursor: default; }

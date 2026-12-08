@@ -1,4 +1,6 @@
 import { zones } from '../catalog'
+import { t } from '../i18n'
+import { RoomIcon } from './roomIcons'
 
 export default function Lobby() {
   return (
@@ -7,14 +9,13 @@ export default function Lobby() {
         <div className="brand">
           <span className="brand-mark">EDFS</span> Labs
         </div>
-        <h1>Laboratorium virtual untuk dasar-dasar teknik sipil</h1>
+        <h1>{t('Laboratorium virtual untuk dasar-dasar teknik sipil', 'A virtual lab for the fundamentals of civil engineering')}</h1>
         <p>
-          Ubah parameter, tarik benda, lepaskan, dan lihat akibatnya langsung — lengkap dengan grafik dan angka. Untuk pelajar yang
-          ingin paham, dan pengajar yang ingin menunjukkan.
+          {t(
+            'Pegang parameternya, ubah, lalu amati responsnya secara langsung lewat grafik dan angka. Tempat belajar yang menyenangkan bagi mahasiswa, dan alat peraga yang praktis bagi dosen.',
+            'Grab a parameter, tweak it, and watch the response unfold live in graphs and numbers. A hands-on place for students to learn, and a practical teaching aid for lecturers.',
+          )}
         </p>
-        <a className="btn primary" href="#/spring">
-          Masuk Room Spring →
-        </a>
       </header>
 
       {zones.map((z) => (
@@ -28,15 +29,14 @@ export default function Lobby() {
             {z.rooms.map((r) =>
               r.state === 'live' ? (
                 <a key={r.slug} className="room-card live" href={`#/${r.slug}`}>
-                  <span className="room-state">Buka</span>
+                  <span className="room-ico"><RoomIcon slug={r.slug} /></span>
                   <h3>Room {r.name}</h3>
-                  <p>{r.desc}</p>
                 </a>
               ) : (
                 <div key={r.slug} className="room-card" aria-disabled>
-                  <span className="room-state soon">Segera</span>
+                  <span className="room-ico"><RoomIcon slug={r.slug} /></span>
+                  <span className="room-state soon">{t('Segera', 'Soon')}</span>
                   <h3>Room {r.name}</h3>
-                  <p>{r.desc}</p>
                 </div>
               ),
             )}
@@ -44,7 +44,7 @@ export default function Lobby() {
         </section>
       ))}
       <footer className="foot">
-        © PT Dunia Teknik Sipil Engineering (Edifisia) · Prototipe v0.1
+        © PT Dunia Teknik Sipil Engineering (Edifisia) · {t('Prototipe', 'Prototype')} v0.1
       </footer>
     </div>
   )
