@@ -1,6 +1,7 @@
 // Grafik respons frekuensi: rasio amplitudo (Rd atau TR) dan sudut fase φ terhadap β = ω/ωn.
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { ISOLATION_BETA, phase, phaseTR, Rd, rdPeak, TR, type Excite } from './physics'
+import { t } from '../../i18n'
 
 export interface Point {
   beta: number
@@ -133,7 +134,7 @@ export function drawFreq(ctx: CanvasRenderingContext2D, w: number, h: number, o:
     ctx.fillStyle = C.green
     ctx.textAlign = 'left'
     ctx.textBaseline = 'top'
-    ctx.fillText('isolasi: TR < 1', X(ISOLATION_BETA) + 6, yA0 + 4)
+    ctx.fillText(t('isolasi: TR < 1', 'isolation: TR < 1'), X(ISOLATION_BETA) + 6, yA0 + 4)
   }
   ctx.setLineDash([4, 4])
   ctx.strokeStyle = C.mute
@@ -236,7 +237,7 @@ export function drawFreq(ctx: CanvasRenderingContext2D, w: number, h: number, o:
     ctx.fillStyle = C.navy
     ctx.textAlign = 'right'
     ctx.textBaseline = 'top'
-    ctx.fillText(`puncak ${sym} = ${Number.isFinite(pk) ? pk.toFixed(1) : '∞'} (terpotong)`, L + pw - 6, yA0 + (o.excite === 'base' ? 20 : 4))
+    ctx.fillText(t(`puncak ${sym} = ${Number.isFinite(pk) ? pk.toFixed(1) : '∞'} (terpotong)`, `peak ${sym} = ${Number.isFinite(pk) ? pk.toFixed(1) : '∞'} (clipped)`), L + pw - 6, yA0 + (o.excite === 'base' ? 20 : 4))
   }
   return { L, pw, bMax: B_MAX }
 }

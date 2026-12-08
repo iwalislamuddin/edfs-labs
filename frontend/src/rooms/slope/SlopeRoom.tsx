@@ -5,6 +5,7 @@ import { Segmented, Slider } from '../../ui/controls'
 import { clampParams, parseQuery, RANGES, slopeOf, TABS, toQuery, type Params, type Tab } from './model'
 import { analyze, circleOf, search } from './slope'
 import { drawChart, drawStage, sweepXc } from './stage'
+import { t } from '../../i18n'
 
 export default function SlopeRoom({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
   const init = useMemo(() => parseQuery(query), []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -57,7 +58,7 @@ export default function SlopeRoom({ query, onQuery }: { query: string; onQuery: 
     <Slider label={label} symbol={symbol} unit={unit} value={p[key]} {...RANGES[key]} onChange={set(key)} hint={hint} />
   )
   const best = sr?.best
-  const state = (v: number) => (!Number.isFinite(v) ? '—' : v < 1 ? 'tidak stabil' : v < 1.3 ? 'kritis' : v < 1.5 ? 'cukup' : 'aman')
+  const state = (v: number) => (!Number.isFinite(v) ? '—' : v < 1 ? t('tidak stabil', 'unstable') : v < 1.3 ? t('kritis', 'critical') : v < 1.5 ? t('cukup', 'marginal') : t('aman', 'safe'))
 
   return (
     <div className="room">
@@ -66,11 +67,11 @@ export default function SlopeRoom({ query, onQuery }: { query: string; onQuery: 
           ← Lobby
         </a>
         <span className="crumb-path">
-          Zone Tanah › <b>Room Slope</b>
+          {t('Zone Tanah', 'Zone Soil')} › <b>Room Slope</b>
         </span>
         <Segmented value={tab} options={TABS.map((x) => ({ id: x.id, label: x.label, title: x.hint }))} onChange={setTab} />
-        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title="Salin tautan eksperimen ini (parameter tersimpan di URL)">
-          Salin tautan
+        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy the link to this experiment (parameters are stored in the URL)')}>
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -80,14 +81,14 @@ export default function SlopeRoom({ query, onQuery }: { query: string; onQuery: 
             <canvas ref={stageRef} className="stage" style={{ height: 480 }} />
             <div className="stage-tip wide-only">
               {tab === 'kritis'
-                ? 'Setiap petak peta adalah satu pusat lingkaran; titik hitam FS minimum. Lingkaran kritis digambar merah.'
-                : 'Geser pusat O dan kedalaman Df: massa tanah di atas busur dibagi irisan vertikal; FS = momen tahanan / momen penggerak.'}
+                ? t('Setiap petak peta adalah satu pusat lingkaran; titik hitam FS minimum. Lingkaran kritis digambar merah.', 'Each map cell is one circle center; the black dot is the minimum FS. The critical circle is drawn in red.')
+                : t('Geser pusat O dan kedalaman Df: massa tanah di atas busur dibagi irisan vertikal; FS = momen tahanan / momen penggerak.', 'Move the center O and the depth Df: the soil mass above the arc is divided into vertical slices; FS = resisting moment / driving moment.')}
             </div>
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>{tab === 'lingkaran' ? 'Gaya per irisan dan FS terhadap posisi pusat' : tab === 'kritis' ? 'Peta FS Bishop pada grid pusat lingkaran' : 'Sensitivitas FS terhadap tekanan pori dan gempa'}</b>
-              <span style={{ color: 'var(--mute)', fontSize: 13 }}>FS = Σ tahanan / Σ W sinα</span>
+              <b>{tab === 'lingkaran' ? t('Gaya per irisan dan FS terhadap posisi pusat', 'Force per slice and FS versus center position') : tab === 'kritis' ? t('Peta FS Bishop pada grid pusat lingkaran', 'Bishop FS map over the circle-center grid') : t('Sensitivitas FS terhadap tekanan pori dan gempa', 'FS sensitivity to pore pressure and earthquake')}</b>
+              <span style={{ color: 'var(--mute)', fontSize: 13 }}>{t('FS = Σ tahanan / Σ W sinα', 'FS = Σ resistance / Σ W sinα')}</span>
             </div>
             <canvas ref={plotRef} className="plot" style={{ height: tab === 'kritis' ? 300 : 270 }} />
           </div>
@@ -95,39 +96,39 @@ export default function SlopeRoom({ query, onQuery }: { query: string; onQuery: 
 
         <aside className="side-col">
           <div className="card">
-            <h3>Lereng dan tanah</h3>
-            {sl('H', 'Tinggi lereng', 'H', 'm')}
-            {sl('beta', 'Sudut lereng', 'β', '°')}
-            {sl('c', 'Kohesi efektif', "c′", 'kPa')}
-            {sl('phi', 'Sudut geser', "φ′", '°')}
-            {sl('gam', 'Berat isi', 'γ', 'kN/m³')}
-            {sl('ru', 'Rasio tekanan pori', 'ru', '', 'u = ru · γ · h irisan')}
-            {sl('kh', 'Koefisien gempa horizontal', 'kh', '', 'pseudo-statik')}
+            <h3>{t('Lereng dan tanah', 'Slope and soil')}</h3>
+            {sl('H', t('Tinggi lereng', 'Slope height'), 'H', 'm')}
+            {sl('beta', t('Sudut lereng', 'Slope angle'), 'β', '°')}
+            {sl('c', t('Kohesi efektif', 'Effective cohesion'), "c′", 'kPa')}
+            {sl('phi', t('Sudut geser', 'Friction angle'), "φ′", '°')}
+            {sl('gam', t('Berat isi', 'Unit weight'), 'γ', 'kN/m³')}
+            {sl('ru', t('Rasio tekanan pori', 'Pore pressure ratio'), 'ru', '', t('u = ru · γ · h irisan', 'u = ru · γ · h of slice'))}
+            {sl('kh', t('Koefisien gempa horizontal', 'Horizontal seismic coefficient'), 'kh', '', t('pseudo-statik', 'pseudo-static'))}
           </div>
           <div className="card">
-            <h3>Lingkaran gelincir</h3>
-            {sl('xc', 'Pusat x', 'xc', 'm')}
-            {sl('yc', 'Pusat y (di atas kaki)', 'yc', 'm')}
-            {sl('Df', 'Kedalaman dasar busur', 'Df', 'm', 'busur menyinggung garis y = −Df')}
+            <h3>{t('Lingkaran gelincir', 'Slip circle')}</h3>
+            {sl('xc', t('Pusat x', 'Center x'), 'xc', 'm')}
+            {sl('yc', t('Pusat y (di atas kaki)', 'Center y (above toe)'), 'yc', 'm')}
+            {sl('Df', t('Kedalaman dasar busur', 'Arc base depth'), 'Df', 'm', t('busur menyinggung garis y = −Df', 'arc is tangent to the line y = −Df'))}
             {tab === 'kritis' && best && (
               <button className="btn sm primary" onClick={() => setP((o) => clampParams({ ...o, xc: best.xc, yc: best.yc }))}>
-                Pakai pusat kritis
+                {t('Pakai pusat kritis', 'Use critical center')}
               </button>
             )}
           </div>
           <div className="card">
-            <h3>Hasil</h3>
+            <h3>{t('Hasil', 'Results')}</h3>
             <table className="readout">
               <tbody>
                 <tr><th>FS Bishop</th><td><b>{r.ok ? fmt(r.fsB, 2) : '—'}</b> <small>{state(r.fsB)}</small></td></tr>
                 <tr><th>FS Fellenius</th><td>{r.ok ? fmt(r.fs, 2) : '—'}</td></tr>
-                <tr><th>Panjang busur</th><td>{r.ok ? fmt(r.arc, 1) : '—'} <small>m</small></td></tr>
-                <tr><th>Jumlah irisan</th><td>{r.slices.length}</td></tr>
-                {best && <tr><th>FS minimum grid</th><td>{fmt(best.fs, 2)} <small>di ({fmt(best.xc, 1)}; {fmt(best.yc, 1)})</small></td></tr>}
+                <tr><th>{t('Panjang busur', 'Arc length')}</th><td>{r.ok ? fmt(r.arc, 1) : '—'} <small>m</small></td></tr>
+                <tr><th>{t('Jumlah irisan', 'Number of slices')}</th><td>{r.slices.length}</td></tr>
+                {best && <tr><th>{t('FS minimum grid', 'Grid minimum FS')}</th><td>{fmt(best.fs, 2)} <small>{t('di', 'at')} ({fmt(best.xc, 1)}; {fmt(best.yc, 1)})</small></td></tr>}
               </tbody>
             </table>
             <small className="slider-hint" style={{ marginTop: 6 }}>
-              Fellenius mengabaikan gaya antar-irisan (lebih konservatif); Bishop sederhana memenuhi kesetimbangan momen. FS ≥ 1,5 (statis), ≥ 1,1 (gempa) umum dipakai.
+              {t('Fellenius mengabaikan gaya antar-irisan (lebih konservatif); Bishop sederhana memenuhi kesetimbangan momen. FS ≥ 1,5 (statis), ≥ 1,1 (gempa) umum dipakai.', 'Fellenius ignores inter-slice forces (more conservative); simplified Bishop satisfies moment equilibrium. FS ≥ 1.5 (static) and ≥ 1.1 (seismic) are commonly used.')}
             </small>
           </div>
         </aside>
@@ -135,21 +136,21 @@ export default function SlopeRoom({ query, onQuery }: { query: string; onQuery: 
 
       <div className="notes">
         <div className="card">
-          <h3>Catatan konsep</h3>
+          <h3>{t('Catatan konsep', 'Concept notes')}</h3>
           <ul>
-            <li>Keruntuhan lereng dimodelkan sebagai rotasi massa tanah pada permukaan lingkaran; massa dibagi irisan vertikal.</li>
-            <li>Fellenius: FS = Σ[c′l + (W cosα − u l) tanφ′] / Σ W sinα. Bishop sederhana: tahanan dibagi mα = cosα(1 + tanα tanφ′/FS), dipecahkan iteratif.</li>
-            <li>Tekanan pori (ru) mengurangi tegangan normal efektif dan FS; gempa pseudo-statik menambah momen penggerak khW.</li>
-            <li>Lingkaran kritis adalah yang FS-nya terkecil: dicari dengan memindai pusat lingkaran di grid.</li>
+            <li>{t('Keruntuhan lereng dimodelkan sebagai rotasi massa tanah pada permukaan lingkaran; massa dibagi irisan vertikal.', 'Slope failure is modeled as rotation of a soil mass on a circular surface; the mass is divided into vertical slices.')}</li>
+            <li>{t('Fellenius: FS = Σ[c′l + (W cosα − u l) tanφ′] / Σ W sinα. Bishop sederhana: tahanan dibagi mα = cosα(1 + tanα tanφ′/FS), dipecahkan iteratif.', 'Fellenius: FS = Σ[c′l + (W cosα − u l) tanφ′] / Σ W sinα. Simplified Bishop: resistance is divided by mα = cosα(1 + tanα tanφ′/FS), solved iteratively.')}</li>
+            <li>{t('Tekanan pori (ru) mengurangi tegangan normal efektif dan FS; gempa pseudo-statik menambah momen penggerak khW.', 'Pore pressure (ru) reduces effective normal stress and FS; pseudo-static earthquake loading adds a driving moment khW.')}</li>
+            <li>{t('Lingkaran kritis adalah yang FS-nya terkecil: dicari dengan memindai pusat lingkaran di grid.', 'The critical circle is the one with the smallest FS: found by scanning circle centers over a grid.')}</li>
           </ul>
         </div>
         <div className="card">
-          <h3>Coba ini</h3>
+          <h3>{t('Coba ini', 'Try this')}</h3>
           <ol>
-            <li>Naikkan ru dari 0 ke 0,4: FS turun tajam; kenali bahaya muka air tinggi setelah hujan.</li>
-            <li>Pilih tab Lingkaran Kritis dan klik Pakai pusat kritis: lingkaran itu paling lemah.</li>
-            <li>Atur φ′ = 0 (lempung jenuh tak terdrainase): FS hanya bergantung pada c dan kedalaman busur.</li>
-            <li>Beri kh = 0,15: bandingkan penurunan FS dengan kurva di tab Sensitivitas.</li>
+            <li>{t('Naikkan ru dari 0 ke 0,4: FS turun tajam; kenali bahaya muka air tinggi setelah hujan.', 'Raise ru from 0 to 0.4: FS drops sharply; note the danger of a high water table after rain.')}</li>
+            <li>{t('Pilih tab Lingkaran Kritis dan klik Pakai pusat kritis: lingkaran itu paling lemah.', 'Choose the Critical Circle tab and click Use critical center: that circle is the weakest.')}</li>
+            <li>{t('Atur φ′ = 0 (lempung jenuh tak terdrainase): FS hanya bergantung pada c dan kedalaman busur.', 'Set φ′ = 0 (saturated undrained clay): FS depends only on c and the arc depth.')}</li>
+            <li>{t('Beri kh = 0,15: bandingkan penurunan FS dengan kurva di tab Sensitivitas.', 'Set kh = 0.15: compare the drop in FS with the curve in the Sensitivity tab.')}</li>
           </ol>
         </div>
       </div>

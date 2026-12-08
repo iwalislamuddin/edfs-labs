@@ -8,6 +8,7 @@ import { COLS } from './charts'
 import type { Drain, Tab } from './model'
 import { endOf, measure, type Fits, type Spec } from './run'
 import { dsPeak, failureAngle, noise, phiRes, tangentPoint, triFail, triState, type Params } from './soil'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 interface Rect {
@@ -178,10 +179,10 @@ export function drawStage(ctx: Ctx, w: number, h: number, st: StageIn) {
 }
 
 function phaseOf(x: number) {
-  if (x <= 0) return 'Siap — benda uji terpasang'
-  if (x < 0.999) return 'Pra-puncak: kekuatan termobilisasi'
-  if (x < 1.4) return 'Puncak — runtuh Mohr–Coulomb'
-  return 'Pasca-puncak: menuju kuat residu'
+  if (x <= 0) return t('Siap — benda uji terpasang', 'Ready — specimen installed')
+  if (x < 0.999) return t('Pra-puncak: kekuatan termobilisasi', 'Pre-peak: strength mobilising')
+  if (x < 1.4) return t('Puncak — runtuh Mohr–Coulomb', 'Peak — Mohr–Coulomb failure')
+  return t('Pasca-puncak: menuju kuat residu', 'Post-peak: heading to residual strength')
 }
 
 function drawShearBox(ctx: Ctx, r: Rect, st: StageIn) {
@@ -202,7 +203,7 @@ function drawShearBox(ctx: Ctx, r: Rect, st: StageIn) {
   ctx.fillStyle = C.ink
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText(f ? `Benda uji ${f.k + 1} dari ${specs.length}` : 'Kotak geser langsung', r.x + 10, r.y + 8)
+  ctx.fillText(f ? t(`Benda uji ${f.k + 1} dari ${specs.length}`, `Specimen ${f.k + 1} of ${specs.length}`) : t('Kotak geser langsung', 'Direct shear box'), r.x + 10, r.y + 8)
   ctx.font = FONT
   ctx.fillStyle = C.mute
   if (f) ctx.fillText(`σn = ${fmt(sn, 0)} kPa  ·  δ = ${fmt(delta, 1)} mm  ·  τ = ${fmt(tau, 0)} kPa`, r.x + 10, r.y + 26)
@@ -263,7 +264,7 @@ function drawShearBox(ctx: Ctx, r: Rect, st: StageIn) {
   ctx.fillStyle = C.mute
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText('bidang geser dipaksa horizontal', x0, y0 + 2 * bh + 34)
+  ctx.fillText(t('bidang geser dipaksa horizontal', 'shear plane forced horizontal'), x0, y0 + 2 * bh + 34)
 }
 const deltaPeakOf = (p: Params, sn: number) => p.dp * (1 + (0.4 * sn) / 300)
 
@@ -271,7 +272,7 @@ function drawShearPlane(ctx: Ctx, r: Rect, st: StageIn) {
   const { p, specs, fits } = st
   const smax = Math.max(...specs.map((s) => s.s)) * 1.12
   const ymax = dsPeak(p, specs[specs.length - 1].s) * 1.25 + 4
-  const pl = plane(ctx, r, smax, ymax, 'tegangan normal σn (kPa)', 'kuat geser τ (kPa)')
+  const pl = plane(ctx, r, smax, ymax, t('tegangan normal σn (kPa)', 'normal stress σn (kPa)'), t('kuat geser τ (kPa)', 'shear strength τ (kPa)'))
   envelope(ctx, pl, p.c, p.phi, smax, C.green, 1.5, [6, 4])
   envelope(ctx, pl, 0, phiRes(p), smax, '#f2c39a', 1.5, [6, 4])
   if (fits.main) envelope(ctx, pl, fits.main.c, fits.main.phi, smax, C.navy, 2.5, [])
@@ -317,9 +318,9 @@ function drawShearPlane(ctx: Ctx, r: Rect, st: StageIn) {
   }
   // legenda
   const items: [string, string][] = [
-    [C.navy, 'puncak (titik, regresi)'],
-    [C.orange, 'residu (titik, regresi)'],
-    [C.green, 'input teori'],
+    [C.navy, t('puncak (titik, regresi)', 'peak (points, regression)')],
+    [C.orange, t('residu (titik, regresi)', 'residual (points, regression)')],
+    [C.green, t('input teori', 'theory input')],
   ]
   ctx.font = FONT
   items.forEach(([col, tx], i) => {
@@ -350,7 +351,7 @@ function drawTriCell(ctx: Ctx, r: Rect, st: StageIn) {
   ctx.fillStyle = C.ink
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText(f ? `Benda uji ${f.k + 1} dari ${specs.length} — ${cu ? 'CU (tak terdrainase)' : 'CD (terdrainase)'}` : 'Sel triaksial', r.x + 10, r.y + 8)
+  ctx.fillText(f ? t(`Benda uji ${f.k + 1} dari ${specs.length} — ${cu ? 'CU (tak terdrainase)' : 'CD (terdrainase)'}`, `Specimen ${f.k + 1} of ${specs.length} — ${cu ? 'CU (undrained)' : 'CD (drained)'}`) : t('Sel triaksial', 'Triaxial cell'), r.x + 10, r.y + 8)
   ctx.font = FONT
   ctx.fillStyle = C.mute
   if (f && sNow) {
@@ -434,7 +435,7 @@ function drawTriCell(ctx: Ctx, r: Rect, st: StageIn) {
   ctx.fillStyle = C.orange
   ctx.textAlign = 'center'
   ctx.textBaseline = 'bottom'
-  ctx.fillText(`σ3 = ${fmt(s3, 0)} kPa (tetap)`, cx, top + ch - 14 - sh - 20)
+  ctx.fillText(t(`σ3 = ${fmt(s3, 0)} kPa (tetap)`, `σ3 = ${fmt(s3, 0)} kPa (constant)`), cx, top + ch - 14 - sh - 20)
   ctx.font = FONT
   // katup / pengukur tekanan pori di dasar
   const vy = top + ch + 20
@@ -449,7 +450,7 @@ function drawTriCell(ctx: Ctx, r: Rect, st: StageIn) {
   ctx.fillStyle = C.mute
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText(cu ? 'katup tertutup: ukur u' : 'katup terbuka: u = 0', cx - cw / 2, vy + 10)
+  ctx.fillText(cu ? t('katup tertutup: ukur u', 'valve closed: measure u') : t('katup terbuka: u = 0', 'valve open: u = 0'), cx - cw / 2, vy + 10)
   if (cu && sNow) {
     const gx = cx + cw / 2 - 12
     dot(ctx, gx, vy, C.navy, 11, true)
@@ -469,7 +470,7 @@ function drawMohr(ctx: Ctx, r: Rect, st: StageIn) {
   const fl = triFail(p, last.s, cu, last.k)
   const xmax = fl.s1 * 1.1
   const ymax = Math.max(...specs.map((s) => triFail(p, s.s, cu, s.k).q / 2)) * 1.25
-  const pl = plane(ctx, r, xmax, ymax, 'tegangan normal σ (kPa)', 'tegangan geser τ (kPa)')
+  const pl = plane(ctx, r, xmax, ymax, t('tegangan normal σ (kPa)', 'normal stress σ (kPa)'), t('tegangan geser τ (kPa)', 'shear stress τ (kPa)'))
   envelope(ctx, pl, p.c, p.phi, xmax, C.green, 1.5, [6, 4])
   if (cu && fits.total) envelope(ctx, pl, fits.total.c, fits.total.phi, xmax, C.mute, 1.5, [2, 3])
   if (fits.main) envelope(ctx, pl, fits.main.c, fits.main.phi, xmax, C.navy, 2.5, [])
@@ -549,15 +550,15 @@ function drawMohr(ctx: Ctx, r: Rect, st: StageIn) {
   ctx.font = FONT
   if (cu) {
     ctx.fillStyle = C.mute
-    ctx.fillText('penuh = total · putus-putus = efektif', tx, ty)
+    ctx.fillText(t('penuh = total · putus-putus = efektif', 'solid = total · dashed = effective'), tx, ty)
     ty += 16
   }
   // legenda (di blok teks kiri atas)
   const items: [string, string][] = [
-    [C.navy, cu ? 'selubung efektif (regresi)' : 'selubung (regresi)'],
-    [C.green, 'selubung input teori'],
+    [C.navy, cu ? t('selubung efektif (regresi)', 'effective envelope (regression)') : t('selubung (regresi)', 'envelope (regression)')],
+    [C.green, t('selubung input teori', 'theory input envelope')],
   ]
-  if (cu) items.push([C.mute, 'selubung total (regresi)'])
+  if (cu) items.push([C.mute, t('selubung total (regresi)', 'total envelope (regression)')])
   ctx.font = FONT
   items.forEach(([col, lt], i) => {
     const y = ty + 6 + i * 14

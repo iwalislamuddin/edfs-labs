@@ -1,6 +1,7 @@
 // Model Room Machine Foundation: setup (jenis mesin) + jenis pondasi + parameter (tersimpan di URL).
 import { type Machine, type MachineKind } from './physics'
 import { blockSystem, tableSystem, type Sys3 } from './rocking'
+import { t } from '../../i18n'
 
 export type Setup = MachineKind
 export type FndKind = 'tanah' | 'meja'
@@ -29,13 +30,13 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'rotasi', label: 'Mesin Rotasi', hint: 'turbin, pompa, motor, kipas: gaya akibat massa tak seimbang m·e·ω²' },
-  { id: 'torak', label: 'Mesin Torak', hint: 'kompresor/genset torak: gaya bolak-balik primer (ω) dan sekunder (2ω)' },
+  { id: 'rotasi', label: t('Mesin Rotasi', 'Rotating Machine'), hint: t('turbin, pompa, motor, kipas: gaya akibat massa tak seimbang m·e·ω²', 'turbine, pump, motor, fan: force from unbalanced mass m·e·ω²') },
+  { id: 'torak', label: t('Mesin Torak', 'Reciprocating Machine'), hint: t('kompresor/genset torak: gaya bolak-balik primer (ω) dan sekunder (2ω)', 'reciprocating compressor/generator: primary (ω) and secondary (2ω) inertia forces') },
 ]
 
 export const FNDS: { id: FndKind; label: string; hint: string }[] = [
-  { id: 'tanah', label: 'Blok di atas tanah', hint: 'pegas & peredam tanah (analog Lysmer): redaman radiasi' },
-  { id: 'meja', label: 'Meja / struktur', hint: 'pelat beton di atas 4 kolom jepit–jepit (table-top): sway, vertikal, rocking; redaman struktur kecil' },
+  { id: 'tanah', label: t('Blok di atas tanah', 'Block on soil'), hint: t('pegas & peredam tanah (analog Lysmer): redaman radiasi', 'soil springs & dashpots (Lysmer analog): radiation damping') },
+  { id: 'meja', label: t('Meja / struktur', 'Table / structure'), hint: t('pelat beton di atas 4 kolom jepit–jepit (table-top): sway, vertikal, rocking; redaman struktur kecil', 'concrete slab on 4 fixed–fixed columns (table-top): sway, vertical, rocking; low structural damping') },
 ]
 
 export interface Range {
@@ -116,10 +117,10 @@ export function foundationOf(p: Params): Sys3 {
 
 /** Kategori getaran indikatif dari kecepatan puncak (mm/s) — bukan pengganti kriteria pabrikan/standar. */
 export function severity(vPeak: number): { label: string; color: string } {
-  if (vPeak <= 2.5) return { label: 'baik', color: 'var(--green)' }
-  if (vPeak <= 6.3) return { label: 'dapat diterima', color: '#8a9a3a' }
-  if (vPeak <= 16) return { label: 'kurang baik', color: 'var(--orange)' }
-  return { label: 'berbahaya', color: '#b5452f' }
+  if (vPeak <= 2.5) return { label: t('baik', 'good'), color: 'var(--green)' }
+  if (vPeak <= 6.3) return { label: t('dapat diterima', 'acceptable'), color: '#8a9a3a' }
+  if (vPeak <= 16) return { label: t('kurang baik', 'poor'), color: 'var(--orange)' }
+  return { label: t('berbahaya', 'dangerous'), color: '#b5452f' }
 }
 
 // ---- URL ----

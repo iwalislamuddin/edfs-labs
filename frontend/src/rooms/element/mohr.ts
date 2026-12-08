@@ -1,6 +1,7 @@
 // Fisika Room Element: transformasi tegangan/regangan bidang, tegangan utama, lingkaran Mohr, kriteria leleh.
 // Konvensi: tarik +, τxy + bila bekerja ke arah +y pada muka +x. Sudut θ diukur berlawanan jarum jam dari sumbu x.
 // Satuan: tegangan MPa, E dalam GPa (→ regangan = MPa / (1000·E)), regangan tanpa satuan.
+import { t } from '../../i18n'
 
 export interface Stress {
   sx: number
@@ -112,10 +113,10 @@ export interface Preset {
 }
 
 export const PRESETS: Preset[] = [
-  { id: 'umum', label: 'Umum', hint: 'σx, σy, τ sembarang', s: { sx: 80, sy: -40, txy: 30 } },
-  { id: 'uniaksial', label: 'Tarik uniaksial', hint: 'batang tarik: geser maks = σ/2 pada 45°', s: { sx: 100, sy: 0, txy: 0 } },
-  { id: 'geser', label: 'Geser murni', hint: 'torsi poros: σ1 = −σ2 = τ pada 45°', s: { sx: 0, sy: 0, txy: 60 } },
-  { id: 'pipa', label: 'Pipa bertekanan', hint: 'σ keliling = 2 × σ memanjang (pr/t, pr/2t)', s: { sx: 40, sy: 80, txy: 0 } },
-  { id: 'hidro', label: 'Hidrostatik bidang', hint: 'σx = σy, τ = 0: lingkaran Mohr menjadi titik', s: { sx: 50, sy: 50, txy: 0 } },
-  { id: 'balok', label: 'Balok (lentur + geser)', hint: 'serat balok: σx dari M, τ dari V, σy ≈ 0', s: { sx: -60, sy: 0, txy: 25 } },
+  { id: 'umum', label: t('Umum', 'General'), hint: t('σx, σy, τ sembarang', 'arbitrary σx, σy, τ'), s: { sx: 80, sy: -40, txy: 30 } },
+  { id: 'uniaksial', label: t('Tarik uniaksial', 'Uniaxial tension'), hint: t('batang tarik: geser maks = σ/2 pada 45°', 'tension bar: max shear = σ/2 at 45°'), s: { sx: 100, sy: 0, txy: 0 } },
+  { id: 'geser', label: t('Geser murni', 'Pure shear'), hint: t('torsi poros: σ1 = −σ2 = τ pada 45°', 'shaft torsion: σ1 = −σ2 = τ at 45°'), s: { sx: 0, sy: 0, txy: 60 } },
+  { id: 'pipa', label: t('Pipa bertekanan', 'Pressurised pipe'), hint: t('σ keliling = 2 × σ memanjang (pr/t, pr/2t)', 'hoop σ = 2 × longitudinal σ (pr/t, pr/2t)'), s: { sx: 40, sy: 80, txy: 0 } },
+  { id: 'hidro', label: t('Hidrostatik bidang', 'Plane hydrostatic'), hint: t('σx = σy, τ = 0: lingkaran Mohr menjadi titik', 'σx = σy, τ = 0: Mohr’s circle becomes a point'), s: { sx: 50, sy: 50, txy: 0 } },
+  { id: 'balok', label: t('Balok (lentur + geser)', 'Beam (bending + shear)'), hint: t('serat balok: σx dari M, τ dari V, σy ≈ 0', 'beam fibre: σx from M, τ from V, σy ≈ 0'), s: { sx: -60, sy: 0, txy: 25 } },
 ]

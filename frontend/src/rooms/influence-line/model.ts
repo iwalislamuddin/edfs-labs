@@ -1,5 +1,6 @@
 // Model Room Influence Line: setup + parameter → geometri jalur beban, struktur (Frame) untuk solver kekakuan,
 // daftar fungsi respons, beban kendaraan, query URL. Satuan kN, m. Beban berjalan selalu ke bawah.
+import { t } from '../../i18n'
 import { analyze, type Frame, type FMember, type FPointLoad, type FSupport } from '../../lab/frame2d'
 import { build as buildStructure, defaults as structDefaults, TRUSS_TYPES } from '../structure/model'
 
@@ -30,15 +31,15 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'sederhana', label: 'Balok Sederhana', hint: 'sendi – rol, kantilever ujung opsional (statis tertentu)' },
-  { id: 'menerus', label: 'Balok Menerus', hint: '2–3 bentang, statis tak tentu: garis pengaruh melengkung' },
-  { id: 'truss', label: 'Rangka Batang', hint: 'Pratt, Howe, Warren — lantai kendaraan di batang bawah' },
+  { id: 'sederhana', label: t('Balok Sederhana', 'Simple Beam'), hint: t('sendi – rol, kantilever ujung opsional (statis tertentu)', 'pin – roller, optional end cantilevers (statically determinate)') },
+  { id: 'menerus', label: t('Balok Menerus', 'Continuous Beam'), hint: t('2–3 bentang, statis tak tentu: garis pengaruh melengkung', '2–3 spans, statically indeterminate: curved influence lines') },
+  { id: 'truss', label: t('Rangka Batang', 'Truss'), hint: t('Pratt, Howe, Warren — lantai kendaraan di batang bawah', 'Pratt, Howe, Warren — vehicle deck on the bottom chord') },
 ]
 
 export const VEHICLES: { id: Vehicle; label: string; title: string }[] = [
-  { id: 'satuan', label: 'Beban satuan', title: 'Satu beban 1 kN berjalan: nilainya = ordinat garis pengaruh' },
-  { id: 'truk', label: 'Truk T', title: 'Truk tiga gandar 50 / 225 / 225 kN (pola SNI 1725)' },
-  { id: 'lajur', label: 'Beban lajur', title: 'Beban merata parsial q + beban garis p (pola BTR + BGT)' },
+  { id: 'satuan', label: t('Beban satuan', 'Unit load'), title: t('Satu beban 1 kN berjalan: nilainya = ordinat garis pengaruh', 'A single 1 kN moving load: its value = the influence-line ordinate') },
+  { id: 'truk', label: t('Truk T', 'T-truck'), title: t('Truk tiga gandar 50 / 225 / 225 kN (pola SNI 1725)', 'Three-axle truck 50 / 225 / 225 kN (SNI 1725 pattern)') },
+  { id: 'lajur', label: t('Beban lajur', 'Lane load'), title: t('Beban merata parsial q + beban garis p (pola BTR + BGT)', 'Partial uniform load q + line load p (BTR + BGT pattern)') },
 ]
 
 export const KEYS: Record<Setup, (keyof Params)[]> = {
@@ -121,8 +122,8 @@ const SUP = ['A', 'B', 'C', 'D']
 
 export function responses(s: Setup, p: Params): Resp[] {
   const r: Resp[] = supportsX(s, p).map((_, i) => ({ id: `R${i}`, label: `R${SUP[i]}`, unit: 'kN/kN' }))
-  if (s === 'truss') r.push({ id: 'N', label: 'Gaya batang', unit: 'kN/kN' })
-  else r.push({ id: 'V', label: 'Geser V', unit: 'kN/kN' }, { id: 'M', label: 'Momen M', unit: 'kN·m/kN' })
+  if (s === 'truss') r.push({ id: 'N', label: t('Gaya batang', 'Member force'), unit: 'kN/kN' })
+  else r.push({ id: 'V', label: t('Geser V', 'Shear V'), unit: 'kN/kN' }, { id: 'M', label: t('Momen M', 'Moment M'), unit: 'kN·m/kN' })
   return r
 }
 

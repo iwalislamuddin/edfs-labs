@@ -1,15 +1,16 @@
 // Model Room Soil Stress: tab, profil bawaan, rentang parameter, query URL.
+import { t } from '../../i18n'
 import { DMAX, type Layer, type Load, type Profile } from './stress'
 
 export type Tab = 'efektif' | 'boussinesq'
 export const TABS: { id: Tab; label: string; hint: string }[] = [
-  { id: 'efektif', label: 'Tegangan Efektif', hint: 'σv, u, σ′ pada tanah berlapis; muka air, kapiler, beban merata' },
-  { id: 'boussinesq', label: 'Boussinesq', hint: 'tegangan tambahan di bawah beban titik, lajur, persegi: bulb tekanan' },
+  { id: 'efektif', label: t('Tegangan Efektif', 'Effective Stress'), hint: t('σv, u, σ′ pada tanah berlapis; muka air, kapiler, beban merata', 'σv, u, σ′ in layered soil; water table, capillary rise, surcharge') },
+  { id: 'boussinesq', label: 'Boussinesq', hint: t('tegangan tambahan di bawah beban titik, lajur, persegi: bulb tekanan', 'additional stress under point, strip, and rectangular loads: pressure bulb') },
 ]
 export const LOADS: { id: Load; label: string; hint: string }[] = [
-  { id: 'titik', label: 'Titik', hint: 'beban terpusat Q' },
-  { id: 'lajur', label: 'Lajur', hint: 'beban merata lebar B, panjang tak hingga (regangan bidang)' },
-  { id: 'persegi', label: 'Persegi', hint: 'beban merata B × L; penampang melalui sumbu' },
+  { id: 'titik', label: t('Titik', 'Point'), hint: t('beban terpusat Q', 'concentrated load Q') },
+  { id: 'lajur', label: t('Lajur', 'Strip'), hint: t('beban merata lebar B, panjang tak hingga (regangan bidang)', 'uniform load of width B, infinite length (plane strain)') },
+  { id: 'persegi', label: t('Persegi', 'Rectangle'), hint: t('beban merata B × L; penampang melalui sumbu', 'uniform load B × L; section through the axis') },
 ]
 
 const L = (name: string, gam: number, gsat: number, color: string): Layer => ({ name, gam, gsat, color })
@@ -22,21 +23,21 @@ export interface Soil {
 export const SOILS: Soil[] = [
   {
     id: 'pasir-lempung',
-    label: 'Pasir – lempung lunak – pasir',
-    note: 'pasir (γ 16,5 / γsat 19,5), lempung lunak (16 / 16,5), pasir padat (18 / 20,5)',
-    layers: [L('Pasir', 16.5, 19.5, '#e3d3a1'), L('Lempung lunak', 16, 16.5, '#b9a58a'), L('Pasir padat', 18, 20.5, '#cdb87e')],
+    label: t('Pasir – lempung lunak – pasir', 'Sand – soft clay – sand'),
+    note: t('pasir (γ 16,5 / γsat 19,5), lempung lunak (16 / 16,5), pasir padat (18 / 20,5)', 'sand (γ 16.5 / γsat 19.5), soft clay (16 / 16.5), dense sand (18 / 20.5)'),
+    layers: [L(t('Pasir', 'Sand'), 16.5, 19.5, '#e3d3a1'), L(t('Lempung lunak', 'Soft clay'), 16, 16.5, '#b9a58a'), L(t('Pasir padat', 'Dense sand'), 18, 20.5, '#cdb87e')],
   },
   {
     id: 'timbunan',
-    label: 'Timbunan di atas lempung',
-    note: 'timbunan (17 / 18,5), lempung NC (15,5 / 16), lanau lempungan (17 / 18)',
-    layers: [L('Timbunan', 17, 18.5, '#d9c9a0'), L('Lempung NC', 15.5, 16, '#a89279'), L('Lanau lempungan', 17, 18, '#c2b296')],
+    label: t('Timbunan di atas lempung', 'Fill over clay'),
+    note: t('timbunan (17 / 18,5), lempung NC (15,5 / 16), lanau lempungan (17 / 18)', 'fill (17 / 18.5), NC clay (15.5 / 16), clayey silt (17 / 18)'),
+    layers: [L(t('Timbunan', 'Fill'), 17, 18.5, '#d9c9a0'), L(t('Lempung NC', 'NC clay'), 15.5, 16, '#a89279'), L(t('Lanau lempungan', 'Clayey silt'), 17, 18, '#c2b296')],
   },
   {
     id: 'homogen',
-    label: 'Pasir homogen',
-    note: 'tiga lapis sama: γ 17 / γsat 20 — γ′ = γsat − γw ≈ 10,2',
-    layers: [L('Pasir', 17, 20, '#e3d3a1'), L('Pasir', 17, 20, '#ddcc98'), L('Pasir', 17, 20, '#d6c28d')],
+    label: t('Pasir homogen', 'Homogeneous sand'),
+    note: t('tiga lapis sama: γ 17 / γsat 20 — γ′ = γsat − γw ≈ 10,2', 'three identical layers: γ 17 / γsat 20 — γ′ = γsat − γw ≈ 10.2'),
+    layers: [L(t('Pasir', 'Sand'), 17, 20, '#e3d3a1'), L(t('Pasir', 'Sand'), 17, 20, '#ddcc98'), L(t('Pasir', 'Sand'), 17, 20, '#d6c28d')],
   },
 ]
 export const soilById = (id: string) => SOILS.find((s) => s.id === id) ?? SOILS[0]

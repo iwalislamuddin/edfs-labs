@@ -1,5 +1,6 @@
 // Model Room Shear Building: parameter → massa & kekakuan tiap lantai.
 import { modes, type Modes } from '../../lab/mdof'
+import { t } from '../../i18n'
 
 export type Setup = 'bebas' | 'tanah'
 
@@ -15,8 +16,8 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'bebas', label: 'Getaran Bebas', hint: 'tarik satu lantai lalu lepas, atau getarkan satu mode' },
-  { id: 'tanah', label: 'Gerak Tanah Harmonik', hint: 'tanah bergoyang ug₀·sin ωt — resonansi di setiap mode' },
+  { id: 'bebas', label: t('Getaran Bebas', 'Free Vibration'), hint: t('tarik satu lantai lalu lepas, atau getarkan satu mode', 'pull one floor and release, or excite one mode') },
+  { id: 'tanah', label: t('Gerak Tanah Harmonik', 'Harmonic Ground Motion'), hint: t('tanah bergoyang ug₀·sin ωt — resonansi di setiap mode', 'ground shakes as ug₀·sin ωt — resonance at every mode') },
 ]
 
 export interface Range {

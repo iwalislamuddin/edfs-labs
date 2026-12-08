@@ -4,6 +4,7 @@ import type { FrameResult, MemberResult, Station } from '../../lab/frame2d'
 import { sampleAt } from '../../lab/frame2d'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { bounds, type Built, type Params, type Setup } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -189,7 +190,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, v: View, o: DrawOpts):
         const placed: [number, number][] = [] // dipakai bersama agar label di simpul sambungan tidak dobel
         res.members.forEach((mr) => drawDiagram(ctx, v, mr, key, dScale, o.values, placed))
       }
-    else if (isTruss) label(ctx, 'Rangka ideal (sendi di tiap simpul): V = 0 dan M = 0, hanya gaya aksial N.', w / 2, 24, C.mute)
+    else if (isTruss) label(ctx, t('Rangka ideal (sendi di tiap simpul): V = 0 dan M = 0, hanya gaya aksial N.', 'Ideal truss (pinned at every joint): V = 0 and M = 0, axial force N only.'), w / 2, 24, C.mute)
   }
   if (isTruss && key === 'N' && o.values) {
     res.members.forEach((mr) => {
@@ -292,7 +293,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, v: View, o: DrawOpts):
     })
   }
 
-  if (!res.ok) label(ctx, 'Struktur labil — matriks kekakuan singular', w / 2, 24, C.red, 'center', 'middle', true)
+  if (!res.ok) label(ctx, t('Struktur labil — matriks kekakuan singular', 'Unstable structure — singular stiffness matrix'), w / 2, 24, C.red, 'center', 'middle', true)
 
   // penanda hover
   if (o.hover) {
@@ -334,19 +335,19 @@ export function drawStage(ctx: Ctx, w: number, h: number, v: View, o: DrawOpts):
     ctx.fillStyle = C.mute
     ctx.textAlign = 'left'
     ctx.textBaseline = 'top'
-    ctx.fillText(`Lendutan diperbesar ×${fmtScale(defScale / v.s)}`, 14, 12)
+    ctx.fillText(t(`Lendutan diperbesar ×${fmtScale(defScale / v.s)}`, `Deflection magnified ×${fmtScale(defScale / v.s)}`), 14, 12)
   } else if (key && w >= 560) {
     ctx.font = FONT
     ctx.fillStyle = C.mute
     ctx.textAlign = 'left'
     ctx.textBaseline = 'top'
-    const t =
+    const msg =
       key === 'M'
-        ? 'Momen M (kN·m) digambar di sisi serat tertarik · biru = positif (sagging), merah = negatif'
+        ? t('Momen M (kN·m) digambar di sisi serat tertarik · biru = positif (sagging), merah = negatif', 'Moment M (kN·m) drawn on the tension side · blue = positive (sagging), red = negative')
         : key === 'V'
-          ? 'Gaya geser V (kN) · biru = positif, merah = negatif'
-          : 'Gaya aksial N (kN) · biru = tarik (+), merah = tekan (−)'
-    ctx.fillText(t, 14, 12)
+          ? t('Gaya geser V (kN) · biru = positif, merah = negatif', 'Shear force V (kN) · blue = positive, red = negative')
+          : t('Gaya aksial N (kN) · biru = tarik (+), merah = tekan (−)', 'Axial force N (kN) · blue = tension (+), red = compression (−)')
+    ctx.fillText(msg, 14, 12)
   }
 
   return { view: v, handle }
@@ -486,15 +487,15 @@ function drawLoads(ctx: Ctx, v: View, o: DrawOpts): Layout['handle'] {
     }
     if (!qLabelDone) {
       qLabelDone = true
-      const txt = setup === 'gable' ? `q = ${fmt(p.q)} kN/m (per proyeksi horizontal)` : `q = ${fmt(p.q)} kN/m`
+      const txt = setup === 'gable' ? t(`q = ${fmt(p.q)} kN/m (per proyeksi horizontal)`, `q = ${fmt(p.q)} kN/m (per horizontal projection)`) : `q = ${fmt(p.q)} kN/m`
       // hindari label P: pilih seperempat batang yang jauh dari P
-      let t = 0.5
+      let tt = 0.5
       if (built.track && p.P && setup !== 'truss') {
         const px = X(v, built.track.x0 + p.a)
         // label P ada di kanan panah → condongkan pilihan ke kiri
-        t = Math.abs(x1 + (x2 - x1) * 0.25 - px) + 60 > Math.abs(x1 + (x2 - x1) * 0.75 - px) ? 0.25 : 0.75
+        tt = Math.abs(x1 + (x2 - x1) * 0.25 - px) + 60 > Math.abs(x1 + (x2 - x1) * 0.75 - px) ? 0.25 : 0.75
       }
-      const lx = setup === 'gable' ? X(v, p.L / 2) : x1 + (x2 - x1) * t
+      const lx = setup === 'gable' ? X(v, p.L / 2) : x1 + (x2 - x1) * tt
       const ly = setup === 'gable' ? Y(v, p.h + p.f) - off - 12 : Math.min(y1, y2) - off - 10
       label(ctx, txt, lx, ly, LOAD)
     }
@@ -516,7 +517,7 @@ function drawLoads(ctx: Ctx, v: View, o: DrawOpts): Layout['handle'] {
   }
   if (setup === 'truss' && p.w) {
     const x = X(v, p.L / (Math.round(p.n / 2) * 2))
-    label(ctx, `w = ${fmt(p.w)} kN tiap simpul`, x, Y(v, 0) + 46, LOAD, 'left', 'top')
+    label(ctx, t(`w = ${fmt(p.w)} kN tiap simpul`, `w = ${fmt(p.w)} kN per joint`), x, Y(v, 0) + 46, LOAD, 'left', 'top')
   }
 
   // beban terpusat P (bisa digeser)

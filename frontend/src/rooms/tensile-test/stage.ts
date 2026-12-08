@@ -4,6 +4,7 @@ import { arrow, dimV, hatchH } from '../../lab/draw'
 import { fmt } from '../../lab/chart'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import type { Point } from './material'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -228,7 +229,7 @@ export function drawSteelStage(ctx: Ctx, w: number, h: number, st: SteelStage) {
   ctx.font = FONT
   ctx.textAlign = 'center'
   ctx.textBaseline = 'bottom'
-  ctx.fillText('kepala tetap', cx, 16)
+  ctx.fillText(t('kepala tetap', 'fixed head'), cx, 16)
 
   const d = drawSpecimen(ctx, cx, yB, s, st.spec)
 
@@ -312,8 +313,8 @@ export function drawSteelStage(ctx: Ctx, w: number, h: number, st: SteelStage) {
     ctx.fillText(unit, px + tw + 5, y + big + 2)
     y += big + 24
   }
-  line('Gaya P', fmt(st.P, 2), 'kN', C.orange)
-  line('Pertambahan panjang ΔL', fmt(st.e * st.spec.L0, 2), 'mm')
+  line(t('Gaya P', 'Force P'), fmt(st.P, 2), 'kN', C.orange)
+  line(t('Pertambahan panjang ΔL', 'Elongation ΔL'), fmt(st.e * st.spec.L0, 2), 'mm')
   line('σ = P / A0', fmt(st.sigma, 1), 'MPa', C.navy)
   line('ε = ΔL / L0', fmt(st.e * 100, 2), '%', C.navy)
 
@@ -508,7 +509,7 @@ export function drawConcreteStage(ctx: Ctx, w: number, h: number, st: ConcStage)
     ctx.font = FONT
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
-    ctx.fillText(`D ${st.D} × L ${st.H} mm (L tegak lurus layar)`, cx, 2)
+    ctx.fillText(t(`D ${st.D} × L ${st.H} mm (L tegak lurus layar)`, `D ${st.D} × L ${st.H} mm (L perpendicular to screen)`), cx, 2)
   }
 
   // panel bacaan
@@ -519,7 +520,7 @@ export function drawConcreteStage(ctx: Ctx, w: number, h: number, st: ConcStage)
   ctx.font = FONT_B
   ctx.fillStyle = st.broken ? C.red : C.green
   ctx.fillText(
-    st.broken ? (st.mode === 'tekan' ? 'Hancur' : 'Terbelah') : st.mode === 'tekan' ? (st.crack > 0 ? 'Retak mikro menjalar' : 'Elastis–tak linear') : 'Tarik merata di bidang belah',
+    st.broken ? (st.mode === 'tekan' ? t('Hancur', 'Crushed') : t('Terbelah', 'Split')) : st.mode === 'tekan' ? (st.crack > 0 ? t('Retak mikro menjalar', 'Micro-cracks propagating') : t('Elastis–tak linear', 'Elastic–nonlinear')) : t('Tarik merata di bidang belah', 'Uniform tension on the splitting plane'),
     px,
     y,
   )
@@ -538,13 +539,13 @@ export function drawConcreteStage(ctx: Ctx, w: number, h: number, st: ConcStage)
     ctx.fillText(unit, px + tw + 5, y + big + 2)
     y += big + 24
   }
-  line('Gaya P', fmt(st.P, 1), 'kN', C.orange)
+  line(t('Gaya P', 'Force P'), fmt(st.P, 1), 'kN', C.orange)
   if (st.mode === 'tekan') {
     line('σ = P / A', fmt(st.sigma, 2), 'MPa', C.navy)
-    line('ε (perpendekan)', fmt(st.e * 1000, 3), '‰', C.navy)
+    line(t('ε (perpendekan)', 'ε (shortening)'), fmt(st.e * 1000, 3), '‰', C.navy)
     ctx.font = FONT
     ctx.fillStyle = C.mute
-    ctx.fillText('gambar perpendekan & gembung diperbesar', px, y)
+    ctx.fillText(t('gambar perpendekan & gembung diperbesar', 'shortening & bulging drawn magnified'), px, y)
   } else {
     line('fct = 2P / (π·L·D)', fmt(st.sigma, 2), 'MPa', C.navy)
   }
@@ -605,8 +606,8 @@ export function drawCompareStage(ctx: Ctx, w: number, h: number, list: Broken[])
   ctx.font = FONT
   ctx.textAlign = 'center'
   ctx.textBaseline = 'bottom'
-  ctx.fillText('panjang', slot, yB - L0px - 3)
+  ctx.fillText(t('panjang', 'original'), slot, yB - L0px - 3)
   ctx.textBaseline = 'top'
-  ctx.fillText('semula', slot, yB - L0px + 3)
+  ctx.fillText(t('semula', 'length'), slot, yB - L0px + 3)
   return hits
 }

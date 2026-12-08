@@ -1,5 +1,6 @@
 // Model Room Element: setup, parameter, rentang slider, query URL.
 import type { Stress } from './mohr'
+import { t } from '../../i18n'
 
 export type Setup = 'tegangan' | 'regangan' | 'tiga'
 
@@ -19,9 +20,9 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'tegangan', label: 'Tegangan & Mohr', hint: 'rotasi elemen, tegangan utama, lingkaran Mohr' },
-  { id: 'regangan', label: 'Regangan & Poisson', hint: 'deformasi elemen, hukum Hooke, strain gauge' },
-  { id: 'tiga', label: 'Tiga Dimensi', hint: 'σz, tiga lingkaran Mohr, geser maks mutlak' },
+  { id: 'tegangan', label: t('Tegangan & Mohr', 'Stress & Mohr'), hint: t('rotasi elemen, tegangan utama, lingkaran Mohr', 'element rotation, principal stresses, Mohr’s circle') },
+  { id: 'regangan', label: t('Regangan & Poisson', 'Strain & Poisson'), hint: t('deformasi elemen, hukum Hooke, strain gauge', 'element deformation, Hooke’s law, strain gauge') },
+  { id: 'tiga', label: t('Tiga Dimensi', 'Three Dimensions'), hint: t('σz, tiga lingkaran Mohr, geser maks mutlak', 'σz, three Mohr circles, absolute maximum shear') },
 ]
 
 export const KEYS: Record<Setup, (keyof Params)[]> = {

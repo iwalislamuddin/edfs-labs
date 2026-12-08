@@ -1,5 +1,6 @@
 // Grafik bawah Room Hydrostatic: p terhadap ketinggian (Tekanan), F & P serta letak pusat tekanan terhadap muka air
 // (Pintu Bidang), FH/FV/R dan momen terhadap pusat vs ambang (Permukaan Lengkung).
+import { t } from '../../i18n'
 import { chart, fmt, type Dot, type Mark, type Series } from '../../lab/chart'
 import { C } from '../../lab/theme'
 import { pressure } from './hydro'
@@ -69,13 +70,13 @@ export function drawChart(ctx: Ctx, w: number, h: number, S: ChartState) {
     const dots: Dot[] = S.dots.map((d) => ({ x: d.p / 1e3, y: Ht - d.d, color: COL.meas, r: 3.5 }))
     const pc = pressure(p.p0 * 1e3, Ls, p.g, p.pd) / 1e3
     dots.push({ x: pc, y: Ht - p.pd, color: C.orange, r: 5, label: `${fmt(pc, 2)} kPa` })
-    const hmarks: Mark[] = [{ v: Ht, color: COL.waterEdge, label: 'muka' }]
-    if (p.h1 > 1e-9) hmarks.push({ v: p.h2, color: COL.oilEdge, label: 'antarmuka' })
+    const hmarks: Mark[] = [{ v: Ht, color: COL.waterEdge, label: t('muka', 'surface') }]
+    if (p.h1 > 1e-9) hmarks.push({ v: p.h2, color: COL.oilEdge, label: t('antarmuka', 'interface') })
     chart(ctx, 0, 0, w, h, {
       x: range([...xs, ...dots.map((d) => d.x)]),
       y: [0, Math.max(Ht * 1.08, 0.5)],
-      xlabel: 'tekanan relatif p (kPa)',
-      ylabel: 'tinggi dari dasar z (m)',
+      xlabel: t('tekanan relatif p (kPa)', 'gauge pressure p (kPa)'),
+      ylabel: t('tinggi dari dasar z (m)', 'height above bottom z (m)'),
       series: [{ pts, color: COL.p, label: 'p = p₀ + Σρgh' }],
       vmarks: [{ v: 0, color: C.mute }],
       hmarks,
@@ -90,16 +91,16 @@ export function drawChart(ctx: Ctx, w: number, h: number, S: ChartState) {
     const F = kN(G.F)
     const P = kN(G.P)
     const series: Series[] = [
-      { pts: G.h.map((x, i) => [x, F[i]]), color: COL.force, label: 'F hulu' },
-      { pts: G.h.map((x, i) => [x, P[i]]), color: C.green, label: 'P penahan' },
+      { pts: G.h.map((x, i) => [x, F[i]]), color: COL.force, label: t('F hulu', 'F upstream') },
+      { pts: G.h.map((x, i) => [x, P[i]]), color: C.green, label: t('P penahan', 'P restraining') },
     ]
     const vmarks: Mark[] = [{ v: p.hu, color: C.orange }]
-    if (G.hOpen !== null) vmarks.push({ v: G.hOpen, color: C.red, label: `buka ${fmt(G.hOpen, 2)} m` })
+    if (G.hOpen !== null) vmarks.push({ v: G.hOpen, color: C.red, label: t(`buka ${fmt(G.hOpen, 2)} m`, `opens ${fmt(G.hOpen, 2)} m`) })
     chart(ctx, 0, 0, wl, h, {
       x: [0, G.h[G.h.length - 1]],
       y: range([...F, ...P]),
-      xlabel: 'muka air hulu h₁ (m)',
-      ylabel: 'gaya (kN)',
+      xlabel: t('muka air hulu h₁ (m)', 'upstream water level h₁ (m)'),
+      ylabel: t('gaya (kN)', 'force (kN)'),
       series,
       vmarks,
       hmarks: [{ v: 0, color: C.mute }],
@@ -115,14 +116,14 @@ export function drawChart(ctx: Ctx, w: number, h: number, S: ChartState) {
     G.h.forEach((x, i) => {
       if (G.F[i] > 0) pts.push([x, up(G.sp[i])])
     })
-    const hmarks: Mark[] = [{ v: up(G.sc), color: C.ink, label: 'G pintu' }]
-    if (p.hinge === 'poros') hmarks.push({ v: up(p.piv * G.L), color: C.red, label: 'poros' })
+    const hmarks: Mark[] = [{ v: up(G.sc), color: C.ink, label: t('G pintu', 'G gate') }]
+    if (p.hinge === 'poros') hmarks.push({ v: up(p.piv * G.L), color: C.red, label: t('poros', 'pivot') })
     chart(ctx, wl, 0, w - wl, h, {
       x: [0, G.h[G.h.length - 1]],
       y: [0, G.L],
       xlabel: 'h₁ (m)',
-      ylabel: 'letak CP dari tepi bawah (m)',
-      series: [{ pts, color: COL.cp, label: 'pusat tekanan' }],
+      ylabel: t('letak CP dari tepi bawah (m)', 'CP position from bottom edge (m)'),
+      series: [{ pts, color: COL.cp, label: t('pusat tekanan', 'centre of pressure') }],
       vmarks: [{ v: p.hu, color: C.orange }],
       hmarks,
       dots: G.meas.F > 0 ? [{ x: p.hu, y: up(G.meas.sp), color: COL.meas, r: 4.5 }] : [],
@@ -139,8 +140,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, S: ChartState) {
     chart(ctx, 0, 0, wl, h, {
       x: [0, K.H[K.H.length - 1]],
       y: range([...FH, ...FV, ...R]),
-      xlabel: 'muka air H (m)',
-      ylabel: 'gaya (kN)',
+      xlabel: t('muka air H (m)', 'water level H (m)'),
+      ylabel: t('gaya (kN)', 'force (kN)'),
       series: [
         { pts: K.H.map((x, i) => [x, FH[i]]), color: COL.p, label: 'FH' },
         { pts: K.H.map((x, i) => [x, FV[i]]), color: C.orange, label: 'FV' },
@@ -159,10 +160,10 @@ export function drawChart(ctx: Ctx, w: number, h: number, S: ChartState) {
       x: [0, K.H[K.H.length - 1]],
       y: range([...Mc, ...Mo]),
       xlabel: 'H (m)',
-      ylabel: 'momen air (kN·m)',
+      ylabel: t('momen air (kN·m)', 'water moment (kN·m)'),
       series: [
-        { pts: K.H.map((x, i) => [x, Mo[i]]), color: C.steel, label: 'thd ambang' },
-        { pts: K.H.map((x, i) => [x, Mc[i]]), color: COL.force, label: 'thd pusat O' },
+        { pts: K.H.map((x, i) => [x, Mo[i]]), color: C.steel, label: t('thd ambang', 'about sill') },
+        { pts: K.H.map((x, i) => [x, Mc[i]]), color: COL.force, label: t('thd pusat O', 'about centre O') },
       ],
       vmarks: [{ v: p.H, color: C.mute }],
       hmarks: [{ v: 0, color: C.mute }],

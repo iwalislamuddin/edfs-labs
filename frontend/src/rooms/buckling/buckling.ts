@@ -5,15 +5,16 @@
 import { agm } from '../pendulum/physics'
 import { jacobiEigen, solve, type Mat } from '../../lab/mdof'
 import { rk4Vec } from '../../lab/ode'
+import { t } from '../../i18n'
 
 export type Support = 'sendi' | 'jepit-bebas' | 'jepit-sendi' | 'jepit'
 
 /** Dasar selalu di x = 0. base/top: 'fix' (w = 0, θ = 0), 'pin' (w = 0), 'free'. */
 export const SUPPORTS: { id: Support; label: string; base: 'fix' | 'pin'; top: 'fix' | 'pin' | 'free'; K: number; Krec: number }[] = [
-  { id: 'sendi', label: 'Sendi–sendi', base: 'pin', top: 'pin', K: 1, Krec: 1 },
-  { id: 'jepit-bebas', label: 'Jepit–bebas', base: 'fix', top: 'free', K: 2, Krec: 2.1 },
-  { id: 'jepit-sendi', label: 'Jepit–sendi', base: 'fix', top: 'pin', K: Math.PI / 4.493409457909064, Krec: 0.8 },
-  { id: 'jepit', label: 'Jepit–jepit', base: 'fix', top: 'fix', K: 0.5, Krec: 0.65 },
+  { id: 'sendi', label: t('Sendi–sendi', 'Pinned–pinned'), base: 'pin', top: 'pin', K: 1, Krec: 1 },
+  { id: 'jepit-bebas', label: t('Jepit–bebas', 'Fixed–free'), base: 'fix', top: 'free', K: 2, Krec: 2.1 },
+  { id: 'jepit-sendi', label: t('Jepit–sendi', 'Fixed–pinned'), base: 'fix', top: 'pin', K: Math.PI / 4.493409457909064, Krec: 0.8 },
+  { id: 'jepit', label: t('Jepit–jepit', 'Fixed–fixed'), base: 'fix', top: 'fix', K: 0.5, Krec: 0.65 },
 ]
 export const support = (s: Support) => SUPPORTS.find((x) => x.id === s)!
 

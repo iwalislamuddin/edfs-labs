@@ -4,6 +4,7 @@ import { dashpot, hatchH, spring } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import type { FndKind, Setup } from './model'
 import { crank } from './physics'
+import { lang, t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -110,7 +111,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     ctx.font = FONT
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillText('kz, kψ, kx + peredam radiasi', cx + bw / 2 + 14, h - 30)
+    ctx.fillText(t('kz, kψ, kx + peredam radiasi', 'kz, kψ, kx + radiation dashpots'), cx + bw / 2 + 14, h - 30)
 
     // benda kaku: translasi CG + rotasi ψ (diperbesar konsisten: sudut gambar = ψ·s/gs)
     const cgX = cx
@@ -129,7 +130,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
     ctx.textAlign = 'left'
-    if (bh > 24) ctx.fillText('blok beton', cx - bw / 2 + 8, gy - bh / 2)
+    if (bh > 24) ctx.fillText(t('blok beton', 'concrete block'), cx - bw / 2 + 8, gy - bh / 2)
     const mx = cx + o.ex * gs
     const top = gy - bh
     const cy = top - Math.max(30, o.hs * gs)
@@ -185,7 +186,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     ctx.font = FONT
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillText('kolom jepit–jepit', cx + bw / 2 + 14, gy - hcPx / 2)
+    ctx.fillText(t('kolom jepit–jepit', 'fixed–fixed columns'), cx + bw / 2 + 14, gy - hcPx / 2)
     // pelat kaku + mesin: translasi CG + rotasi ψ (sudut gambar = ψ·s/gs)
     const cgX = cx
     const cgY = soffit - o.zc * gs
@@ -202,7 +203,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     ctx.font = FONT
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    if (bh > 18) ctx.fillText('pelat meja', cx - bw / 2 + 8, soffit - bh / 2)
+    if (bh > 18) ctx.fillText(t('pelat meja', 'table slab'), cx - bw / 2 + 8, soffit - bh / 2)
     const mx = cx + o.ex * gs
     const top = soffit - bh
     const cy = top - Math.max(30, o.hs * gs)
@@ -238,7 +239,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     ctx.textAlign = 'left'
     ctx.textBaseline = 'bottom'
     ctx.textAlign = 'right'
-    ctx.fillText('orbit bantalan', bx - 36, by - 30)
+    ctx.fillText(t('orbit bantalan', 'bearing orbit'), bx - 36, by - 30)
   }
 
   // panah gaya (horizontal & vertikal) di sisi kanan
@@ -256,12 +257,12 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
   ctx.font = FONT
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText(`simpangan & rotasi: skala ${o.fixed ? 'tetap' : 'auto'} — 1 µm = ${fmtPx(o.scale / 1e6)} px`, 12, 10)
+  ctx.fillText(t(`simpangan & rotasi: skala ${o.fixed ? 'tetap' : 'auto'} — 1 µm = ${fmtPx(o.scale / 1e6)} px`, `displacement & rotation: ${o.fixed ? 'fixed' : 'auto'} scale — 1 µm = ${fmtPx(o.scale / 1e6)} px`), 12, 10)
   drawScaleBar(ctx, 12, 30, o.scale)
   if (o.fixed && o.ampMax * o.scale > 40) {
     ctx.fillStyle = C.orange
     ctx.font = FONT_B
-    ctx.fillText('simpangan melebihi skala tampilan — perkecil skala', 12, 44)
+    ctx.fillText(t('simpangan melebihi skala tampilan — perkecil skala', 'displacement exceeds the display scale — reduce the scale'), 12, 44)
   }
 
   drawTacho(ctx, narrow ? w - 64 : w * 0.82, narrow ? 76 : h * 0.34, narrow ? 50 : Math.min(80, w * 0.1), o)
@@ -379,7 +380,8 @@ function drawMachine(ctx: Ctx, o: StageInput, mx: number, top: number, cy: numbe
   ctx.stroke()
 }
 
-const fmtPx = (v: number) => (v >= 10 ? Math.round(v).toString() : v >= 1 ? v.toFixed(1).replace('.', ',') : v.toPrecision(2).replace('.', ','))
+const dc = (s: string) => (lang === 'en' ? s : s.replace('.', ','))
+const fmtPx = (v: number) => (v >= 10 ? Math.round(v).toString() : v >= 1 ? dc(v.toFixed(1)) : dc(v.toPrecision(2)))
 
 /** Batang skala: panjang 'bulat' (1-2-5 µm) sekitar 40–100 px. */
 function drawScaleBar(ctx: Ctx, x: number, y: number, scale: number) {
@@ -402,7 +404,7 @@ function drawScaleBar(ctx: Ctx, x: number, y: number, scale: number) {
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   const lab = um >= 1000 ? `${um / 1000} mm` : um >= 1 ? `${um} µm` : `${um.toPrecision(1)} µm`
-  ctx.fillText(lab.replace('.', ','), x + len + 6, y - 1)
+  ctx.fillText(dc(lab), x + len + 6, y - 1)
 }
 
 /** Takometer: busur 240° untuk 0..rpmMax, pita resonansi ±20% tiap mode. */
@@ -460,5 +462,5 @@ function drawTacho(ctx: Ctx, cx: number, cy: number, R: number, o: StageInput) {
   ctx.fillText(`${Math.round(o.rpm)} rpm`, cx, cy + R * 0.45)
   ctx.font = FONT
   ctx.fillStyle = C.red
-  ctx.fillText('pita resonansi', cx, cy + R * 0.45 + 15)
+  ctx.fillText(t('pita resonansi', 'resonance band'), cx, cy + R * 0.45 + 15)
 }

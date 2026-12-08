@@ -1,4 +1,5 @@
 // Parameter Room Cable & Arch, rentang slider, dan penyimpanan di URL hash.
+import { t } from '../../i18n'
 import type { ArchIn, ArchShape, CableIn, CableKind, Loading } from './physics'
 
 export type Tab = 'kabel' | 'arch'
@@ -30,21 +31,21 @@ export interface ArchP {
 }
 
 export const CABLE_KINDS: { id: CableKind; label: string; title: string }[] = [
-  { id: 'merata', label: 'Merata → parabola', title: 'Beban merata per satuan panjang horizontal → kabel berbentuk parabola' },
-  { id: 'berat', label: 'Berat sendiri → katenari', title: 'Berat per satuan panjang kabel → kurva katenari (cosh)' },
-  { id: 'terpusat', label: 'Terpusat → poligon', title: 'Beban terpusat → poligon funikular (segmen lurus)' },
+  { id: 'merata', label: t('Merata → parabola', 'Uniform → parabola'), title: t('Beban merata per satuan panjang horizontal → kabel berbentuk parabola', 'Load uniform per unit horizontal length → parabolic cable') },
+  { id: 'berat', label: t('Berat sendiri → katenari', 'Self-weight → catenary'), title: t('Berat per satuan panjang kabel → kurva katenari (cosh)', 'Weight per unit cable length → catenary curve (cosh)') },
+  { id: 'terpusat', label: t('Terpusat → poligon', 'Point loads → polygon'), title: t('Beban terpusat → poligon funikular (segmen lurus)', 'Point loads → funicular polygon (straight segments)') },
 ]
 export const ARCH_LOADS: { id: ArchLoad; label: string; title: string }[] = [
-  { id: 'merata', label: 'Merata penuh', title: 'q per satuan panjang horizontal di seluruh bentang' },
-  { id: 'setengah', label: 'Merata setengah', title: 'q hanya di setengah bentang kiri' },
-  { id: 'terpusat', label: 'Terpusat P', title: 'Satu beban terpusat vertikal yang bisa digeser' },
+  { id: 'merata', label: t('Merata penuh', 'Full uniform'), title: t('q per satuan panjang horizontal di seluruh bentang', 'q per unit horizontal length over the whole span') },
+  { id: 'setengah', label: t('Merata setengah', 'Half uniform'), title: t('q hanya di setengah bentang kiri', 'q on the left half of the span only') },
+  { id: 'terpusat', label: t('Terpusat P', 'Point load P'), title: t('Satu beban terpusat vertikal yang bisa digeser', 'A single vertical point load that can be moved') },
 ]
 export const SHAPES: { id: ArchShape; label: string }[] = [
-  { id: 'parabola', label: 'Parabola' },
-  { id: 'lingkaran', label: 'Busur lingkaran' },
+  { id: 'parabola', label: t('Parabola', 'Parabola') },
+  { id: 'lingkaran', label: t('Busur lingkaran', 'Circular arc') },
 ]
 export const DIAGS: { id: Diag; label: string }[] = [
-  { id: 'tekan', label: 'Garis tekan' },
+  { id: 'tekan', label: t('Garis tekan', 'Thrust line') },
   { id: 'N', label: 'N' },
   { id: 'V', label: 'V' },
   { id: 'M', label: 'M' },

@@ -1,5 +1,6 @@
 // Tabel hasil dua kolom (rumus vs hitung lain) dan kartu "Catatan konsep / Coba ini" — dipakai Room Fluida baru.
 import { fmt } from '../lab/chart'
+import { t } from '../i18n'
 
 export type Row = [label: string, a: number | null, b: number | null, unit: string, decimals?: number]
 
@@ -32,7 +33,7 @@ export function NotesCards({ concept, tryThis }: { concept: React.ReactNode[]; t
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         <ul>
           {concept.map((c, i) => (
             <li key={i}>{c}</li>
@@ -40,7 +41,7 @@ export function NotesCards({ concept, tryThis }: { concept: React.ReactNode[]; t
         </ul>
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
           {tryThis.map((c, i) => (
             <li key={i}>{c}</li>

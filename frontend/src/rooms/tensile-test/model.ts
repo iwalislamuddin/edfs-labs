@@ -1,14 +1,15 @@
 // Model Room Tensile Test: setup, parameter, rentang, material bawaan, query URL.
 import { clampSteel, presetById, STEELS, type Steel } from './material'
+import { t } from '../../i18n'
 
 export type Setup = 'tarik' | 'siklus' | 'banding' | 'beton'
 export type ConcMode = 'tekan' | 'belah'
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'tarik', label: 'Uji Tarik', hint: 'kurva tegangan–regangan sampai putus: leleh, pengerasan, necking' },
-  { id: 'siklus', label: 'Bongkar-Muat', hint: 'bongkar di tengah uji: pemulihan elastis, regangan permanen, pengerasan dingin' },
-  { id: 'banding', label: 'Bandingkan', hint: 'baja struktur, tulangan, mutu tinggi, aluminium, besi cor' },
-  { id: 'beton', label: 'Beton', hint: 'uji tekan silinder dan uji tarik belah' },
+  { id: 'tarik', label: t('Uji Tarik', 'Tensile Test'), hint: t('kurva tegangan–regangan sampai putus: leleh, pengerasan, necking', 'stress–strain curve to fracture: yielding, hardening, necking') },
+  { id: 'siklus', label: t('Bongkar-Muat', 'Unload-Reload'), hint: t('bongkar di tengah uji: pemulihan elastis, regangan permanen, pengerasan dingin', 'unload mid-test: elastic recovery, permanent strain, cold working') },
+  { id: 'banding', label: t('Bandingkan', 'Compare'), hint: t('baja struktur, tulangan, mutu tinggi, aluminium, besi cor', 'structural steel, rebar, high-strength steel, aluminium, cast iron') },
+  { id: 'beton', label: t('Beton', 'Concrete'), hint: t('uji tekan silinder dan uji tarik belah', 'cylinder compression and split tension tests') },
 ]
 
 /**
@@ -78,9 +79,9 @@ export function steelOf(mat: string, p: Params): Steel {
 
 /** Panjang ukur standar (EN ISO 6892-1 / SNI 8389): L0 = 5,65√S0 = 5d0, L0 = 11,3√S0 = 10d0, tulangan 200 mm. */
 export const GAUGES = (d: number) => [
-  { label: '5d0', k: 5, title: 'L0 = 5,65√S0 (proporsional pendek)' },
-  { label: '10d0', k: 10, title: 'L0 = 11,3√S0 (proporsional panjang)' },
-  { label: '200 mm', k: Math.min(20, 200 / d), title: 'panjang ukur tetap 200 mm (mis. ASTM A370 untuk tulangan)' },
+  { label: '5d0', k: 5, title: t('L0 = 5,65√S0 (proporsional pendek)', 'L0 = 5.65√S0 (short proportional)') },
+  { label: '10d0', k: 10, title: t('L0 = 11,3√S0 (proporsional panjang)', 'L0 = 11.3√S0 (long proportional)') },
+  { label: t('200 mm', '200 mm'), k: Math.min(20, 200 / d), title: t('panjang ukur tetap 200 mm (mis. ASTM A370 untuk tulangan)', 'fixed 200 mm gauge length (e.g. ASTM A370 for rebar)') },
 ]
 
 // ---- URL ----

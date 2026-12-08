@@ -4,6 +4,7 @@ import { arrow } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { contour, DN, DX, UP, upliftProfile, type Field, type Weir } from './seep'
 import type { Params, Tab } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 export interface Sweep {
@@ -101,10 +102,10 @@ export function drawStage(ctx: Ctx, w: number, h: number, i: In) {
   text(ctx, `Hu = ${fmt(wr.Hu, 1)} m`, X(2), Y(-wr.Hu) - 9, { color: WATER, bold: true })
   text(ctx, `Hd = ${fmt(wr.Hd, 1)} m`, X(Wm - 2), Y(-Math.max(wr.Hd, 0.4)) - 9, { color: WATER, bold: true, align: 'right' })
   text(ctx, `b = ${fmt(wr.b, 0)} m`, X(UP + wr.b / 2), Y(-1.6) - 9, { align: 'center', color: C.steel, bold: true })
-  text(ctx, 'dasar kedap', X(Wm / 2), Y(wr.T) + 12, { align: 'center', color: C.mute })
+  text(ctx, t('dasar kedap', 'impermeable base'), X(Wm / 2), Y(wr.T) + 12, { align: 'center', color: C.mute })
   if (!faint) {
-    text(ctx, `Nf = ${p.nf} pipa aliran, ΔH = ${fmt(dH, 1)} m`, X(Wm) - 4, Y(wr.T) - 12, { align: 'right', color: C.navy, bold: true })
-    text(ctx, 'biru: ekipotensial · oranye: garis aliran', X(2), Y(wr.T) - 12, { color: C.mute })
+    text(ctx, t(`Nf = ${p.nf} pipa aliran, ΔH = ${fmt(dH, 1)} m`, `Nf = ${p.nf} flow channels, ΔH = ${fmt(dH, 1)} m`), X(Wm) - 4, Y(wr.T) - 12, { align: 'right', color: C.navy, bold: true })
+    text(ctx, t('biru: ekipotensial · oranye: garis aliran', 'blue: equipotentials · orange: flow lines'), X(2), Y(wr.T) - 12, { color: C.mute })
     return
   }
   // gaya angkat: diagram tinggi tekan di bawah dasar bendung
@@ -121,11 +122,11 @@ export function drawStage(ctx: Ctx, w: number, h: number, i: In) {
   ctx.fill()
   ctx.stroke()
   for (let k = 0; k < prof.length; k += 3) arrow(ctx, X(UP + prof[k].x), Y(0) + prof[k].h * lenPerM, X(UP + prof[k].x), Y(0) + 2, C.red, 1.3)
-  text(ctx, 'gaya angkat U', X(UP + wr.b / 2), Y(0) + Math.max(...prof.map((q) => q.h)) * lenPerM + 14, { align: 'center', color: C.red, bold: true })
+  text(ctx, t('gaya angkat U', 'uplift force U'), X(UP + wr.b / 2), Y(0) + Math.max(...prof.map((q) => q.h)) * lenPerM + 14, { align: 'center', color: C.red, bold: true })
   // gradien keluar
   const xe = UP + wr.b + 0.5
   arrow(ctx, X(xe), Y(1.6), X(xe), Y(0.1), C.green, 2.4)
-  text(ctx, `i keluar ≈ ${fmt(i.iexit, 2)} · icr = ${fmt(i.icr, 2)}`, X(xe) + 8, Y(1.4), { color: C.green, bold: true })
+  text(ctx, t(`i keluar ≈ ${fmt(i.iexit, 2)} · icr = ${fmt(i.icr, 2)}`, `exit i ≈ ${fmt(i.iexit, 2)} · icr = ${fmt(i.icr, 2)}`), X(xe) + 8, Y(1.4), { color: C.green, bold: true })
 }
 
 export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
@@ -139,8 +140,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
     chart(ctx, 0, 0, wl, h, {
       x: [0, 6],
       y: [0, Math.max(...s.q) * 1.15],
-      xlabel: 'kedalaman turap hulu su (m)',
-      ylabel: 'faktor bentuk q / (k ΔH)',
+      xlabel: t('kedalaman turap hulu su (m)', 'upstream sheet pile depth su (m)'),
+      ylabel: t('faktor bentuk q / (k ΔH)', 'shape factor q / (k ΔH)'),
       series: [{ pts: s.xs.map((x, k) => [x, s.q[k]] as [number, number]), color: C.navy, width: 2.5 }],
       dots: [{ x: wr.su, y: f.q / (wr.Hu - wr.Hd), color: C.red, r: 5 }],
     })
@@ -149,8 +150,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
       chart(ctx, wl, 0, w - wl, h, {
         x: [6, 16],
         y: [0, Math.max(...s2.q) * 1.15],
-        xlabel: 'ketebalan lapisan permeabel T (m)',
-        ylabel: 'faktor bentuk q / (k ΔH)',
+        xlabel: t('ketebalan lapisan permeabel T (m)', 'permeable layer thickness T (m)'),
+        ylabel: t('faktor bentuk q / (k ΔH)', 'shape factor q / (k ΔH)'),
         series: [{ pts: s2.xs.map((x, k) => [x, s2.q[k]] as [number, number]), color: C.green, width: 2.5 }],
         dots: [{ x: wr.T, y: f.q / (wr.Hu - wr.Hd), color: C.red, r: 5 }],
       })
@@ -162,11 +163,11 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
   chart(ctx, 0, 0, wl, h, {
     x: [0, wr.b],
     y: [0, wr.Hu * 1.1],
-    xlabel: 'x di dasar bendung dari tumit hulu (m)',
-    ylabel: 'tinggi tekan di dasar (m)',
+    xlabel: t('x di dasar bendung dari tumit hulu (m)', 'x along weir base from upstream toe (m)'),
+    ylabel: t('tinggi tekan di dasar (m)', 'pressure head at base (m)'),
     series: [
-      { pts: prof.map((q) => [q.x, q.h] as [number, number]), color: C.red, label: 'hasil jaring', width: 2.5 },
-      { pts: lin, color: C.mute, label: 'linier (Bligh)', width: 1.6, dash: [6, 4] },
+      { pts: prof.map((q) => [q.x, q.h] as [number, number]), color: C.red, label: t('hasil jaring', 'flow-net result'), width: 2.5 },
+      { pts: lin, color: C.mute, label: t('linier (Bligh)', 'linear (Bligh)'), width: 1.6, dash: [6, 4] },
     ],
   })
   if (split) {
@@ -174,8 +175,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
     chart(ctx, wl, 0, w - wl, h, {
       x: [0, 6],
       y: [0, Math.min(8, Math.max(...s.fs, 1.2) * 1.1)],
-      xlabel: 'kedalaman turap hilir sd (m)',
-      ylabel: 'faktor aman piping FS = icr / i',
+      xlabel: t('kedalaman turap hilir sd (m)', 'downstream sheet pile depth sd (m)'),
+      ylabel: t('faktor aman piping FS = icr / i', 'piping safety factor FS = icr / i'),
       series: [{ pts: s.xs.map((x, k) => [x, Math.min(8, s.fs[k])] as [number, number]), color: C.green, width: 2.5 }],
       hmarks: [{ v: 1, color: C.red, label: 'FS = 1' }, { v: 2, color: C.orange, label: 'FS = 2' }],
       dots: [{ x: wr.sd, y: Math.min(8, i.icr / i.iexit), color: C.red, r: 5 }],

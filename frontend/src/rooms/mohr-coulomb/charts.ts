@@ -4,6 +4,7 @@ import { C } from '../../lab/theme'
 import type { Drain, Tab } from './model'
 import { endOf, measure, type Spec } from './run'
 import { dsPeak, type Params } from './soil'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -38,7 +39,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     }
     const act = specs[i.active]
     if (act) dots.push({ x: act.pos, y: act.data[act.data.length - 1][1], color: COLS[act.k], r: 5 })
-    chart(ctx, 0, 0, w, h, { x: [0, xmax], y: [0, ymax], xlabel: 'perpindahan geser δ (mm)', ylabel: 'tegangan geser τ (kPa)', series: seriesOf(i, (s) => s.data), dots })
+    chart(ctx, 0, 0, w, h, { x: [0, xmax], y: [0, ymax], xlabel: t('perpindahan geser δ (mm)', 'shear displacement δ (mm)'), ylabel: t('tegangan geser τ (kPa)', 'shear stress τ (kPa)'), series: seriesOf(i, (s) => s.data), dots })
     return
   }
   const cu = i.drain === 'cu'
@@ -52,7 +53,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     if (m) dots.push({ x: m.xPeak, y: m.peak, color: C.red, r: 4 })
   }
   if (act) dots.push({ x: act.pos, y: act.data[act.data.length - 1][1], color: COLS[act.k], r: 5 })
-  chart(ctx, 0, 0, wl, h, { x: [0, xmax], y: [0, Math.max(qmax, p.c)], xlabel: 'regangan aksial ε (%)', ylabel: 'tegangan deviator q = σ1 − σ3 (kPa)', series: seriesOf(i, (s) => s.data), dots })
+  chart(ctx, 0, 0, wl, h, { x: [0, xmax], y: [0, Math.max(qmax, p.c)], xlabel: t('regangan aksial ε (%)', 'axial strain ε (%)'), ylabel: t('tegangan deviator q = σ1 − σ3 (kPa)', 'deviator stress q = σ1 − σ3 (kPa)'), series: seriesOf(i, (s) => s.data), dots })
   if (!split) return
   if (cu) {
     const us = specs.flatMap((s) => s.data2.map((q) => q[1]))
@@ -61,8 +62,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     chart(ctx, wl, 0, w - wl, h, {
       x: [0, xmax],
       y: [lo, hi],
-      xlabel: 'regangan aksial ε (%)',
-      ylabel: 'tekanan pori berlebih u (kPa)',
+      xlabel: t('regangan aksial ε (%)', 'axial strain ε (%)'),
+      ylabel: t('tekanan pori berlebih u (kPa)', 'excess pore pressure u (kPa)'),
       series: seriesOf(i, (s) => s.data2),
       hmarks: [{ v: 0, color: C.mute }],
     })
@@ -72,7 +73,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     const pmax = Math.max(...specs.map((s) => s.s + (s.data.length > 1 ? Math.max(...s.data.map((q) => q[1])) : 0) / 2), 1) * 1.1
     const sinp = Math.sin((p.phi * Math.PI) / 180)
     const a = p.c * Math.cos((p.phi * Math.PI) / 180)
-    const kf: Series = { pts: [[0, a], [pmax, a + pmax * sinp]], color: C.green, width: 1.5, dash: [5, 4], label: 'Kf teori' }
+    const kf: Series = { pts: [[0, a], [pmax, a + pmax * sinp]], color: C.green, width: 1.5, dash: [5, 4], label: t('Kf teori', 'Kf theory') }
     chart(ctx, wl, 0, w - wl, h, {
       x: [0, pmax],
       y: [0, Math.max(qmax / 2, a + pmax * sinp * 0.7)],

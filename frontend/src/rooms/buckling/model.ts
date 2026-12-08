@@ -2,25 +2,26 @@
 import { buildParts, clampParams as clampSec, defaults as secDefaults, DIM_LABEL, type Params as SecParams, type Shape } from '../section/model'
 import { hull, props, type Part, type Props } from '../section/section'
 import { quarters, SUPPORTS, type Support } from './buckling'
+import { t } from '../../i18n'
 
 export type Setup = 'euler' | 'imperfeksi' | 'kurva' | 'elastica'
 export type Axis = 'min' | 'x' | 'y'
 export { DIM_LABEL, type SecParams, type Shape }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'euler', label: 'Euler', hint: 'beban kritis, panjang efektif, mode tekuk 1–3' },
-  { id: 'imperfeksi', label: 'Imperfeksi', hint: 'lengkung awal & eksentrisitas, uji tekan, plot Southwell' },
-  { id: 'kurva', label: 'Kurva Kolom', hint: 'Euler vs SNI 1729 vs Perry–Robertson, tekuk inelastis' },
-  { id: 'elastica', label: 'Elastica', hint: 'pasca-tekuk lendutan besar (integral eliptik)' },
+  { id: 'euler', label: 'Euler', hint: t('beban kritis, panjang efektif, mode tekuk 1–3', 'critical load, effective length, buckling modes 1–3') },
+  { id: 'imperfeksi', label: t('Imperfeksi', 'Imperfection'), hint: t('lengkung awal & eksentrisitas, uji tekan, plot Southwell', 'initial curvature & eccentricity, compression test, Southwell plot') },
+  { id: 'kurva', label: t('Kurva Kolom', 'Column Curve'), hint: t('Euler vs SNI 1729 vs Perry–Robertson, tekuk inelastis', 'Euler vs SNI 1729 vs Perry–Robertson, inelastic buckling') },
+  { id: 'elastica', label: 'Elastica', hint: t('pasca-tekuk lendutan besar (integral eliptik)', 'large-deflection post-buckling (elliptic integral)') },
 ]
 
 export const SHAPES: { id: Shape; label: string }[] = [
   { id: 'wf', label: 'I / WF' },
-  { id: 'kotak', label: 'Kotak' },
-  { id: 'pipa', label: 'Pipa / bulat' },
-  { id: 'persegi', label: 'Persegi' },
-  { id: 'siku', label: 'Siku L' },
-  { id: 'kanal', label: 'Kanal C' },
+  { id: 'kotak', label: t('Kotak', 'Box') },
+  { id: 'pipa', label: t('Pipa / bulat', 'Pipe / round') },
+  { id: 'persegi', label: t('Persegi', 'Rectangle') },
+  { id: 'siku', label: t('Siku L', 'Angle L') },
+  { id: 'kanal', label: t('Kanal C', 'Channel C') },
 ]
 export const SHAPE_DIMS: Record<string, (keyof SecParams)[]> = {
   persegi: ['b', 'h'],
@@ -41,9 +42,9 @@ const DIMS: Record<string, Partial<SecParams>> = {
 }
 
 export const AXES: { id: Axis; label: string; title: string }[] = [
-  { id: 'min', label: 'Terlemah', title: 'sumbu utama dengan I minimum (yang menentukan)' },
-  { id: 'x', label: 'Sumbu x', title: 'tekuk ke arah y (lentur terhadap sumbu x)' },
-  { id: 'y', label: 'Sumbu y', title: 'tekuk ke arah x (lentur terhadap sumbu y)' },
+  { id: 'min', label: t('Terlemah', 'Weakest'), title: t('sumbu utama dengan I minimum (yang menentukan)', 'principal axis with minimum I (governing)') },
+  { id: 'x', label: t('Sumbu x', 'x-axis'), title: t('tekuk ke arah y (lentur terhadap sumbu x)', 'buckles in the y direction (bending about the x-axis)') },
+  { id: 'y', label: t('Sumbu y', 'y-axis'), title: t('tekuk ke arah x (lentur terhadap sumbu y)', 'buckles in the x direction (bending about the y-axis)') },
 ]
 
 /**
@@ -89,9 +90,9 @@ export const RANGES: Record<keyof Params, Range> = {
 }
 
 export const MATERIALS = [
-  { label: 'Baja', E: 200, fy: 250 },
+  { label: t('Baja', 'Steel'), E: 200, fy: 250 },
   { label: 'Aluminium', E: 70, fy: 240 },
-  { label: 'Kayu', E: 10, fy: 40 },
+  { label: t('Kayu', 'Timber'), E: 10, fy: 40 },
 ]
 
 /** Tumpuan yang tersedia per setup (Elastica hanya yang tersusun dari seperempat gelombang). */

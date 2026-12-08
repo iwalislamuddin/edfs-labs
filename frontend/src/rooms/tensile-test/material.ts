@@ -1,4 +1,5 @@
 // Model material Room Tensile Test.
+import { t } from '../../i18n'
 // Baja: kurva teknik (engineering) σ–ε dengan leleh atas/bawah + plateau (pita Lüders) atau Ramberg–Osgood (tanpa
 // plateau), pengerasan regangan sampai Rm di εu, lalu necking: leher mengikuti kurva sebenarnya Hollomon
 // σt = K·εt^n dengan n = ln(1+εu) (kriteria Considère), bagian seragam membongkar elastis. Panjang zona leher
@@ -329,49 +330,49 @@ export const STEELS: Preset[] = [
     id: 'bj37',
     label: 'BJ 37',
     short: 'BJ37',
-    note: 'baja struktur lunak (SNI 1729), leleh atas jelas',
+    note: t('baja struktur lunak (SNI 1729), leleh atas jelas', 'mild structural steel (SNI 1729), distinct upper yield'),
     m: { E: 200000, fy: 240, up: 1.1, fu: 370, esh: 0.018, Esh: 3500, eu: 0.2, A5: 0.3, Z: 0.62, kind: 'plateau' },
   },
   {
     id: 'bj41',
     label: 'BJ 41',
     short: 'BJ41',
-    note: 'baja struktur umum',
+    note: t('baja struktur umum', 'general structural steel'),
     m: { E: 200000, fy: 250, up: 1.08, fu: 410, esh: 0.015, Esh: 4000, eu: 0.17, A5: 0.26, Z: 0.58, kind: 'plateau' },
   },
   {
     id: 'bj50',
     label: 'BJ 50',
     short: 'BJ50',
-    note: 'baja struktur mutu lebih tinggi',
+    note: t('baja struktur mutu lebih tinggi', 'higher-grade structural steel'),
     m: { E: 200000, fy: 290, up: 1.06, fu: 500, esh: 0.013, Esh: 4500, eu: 0.15, A5: 0.22, Z: 0.55, kind: 'plateau' },
   },
   {
     id: 'bjts420',
     label: 'BjTS 420B',
     short: 'BjTS',
-    note: 'tulangan ulir (SNI 2052), syarat gempa fu/fy ≥ 1,25',
+    note: t('tulangan ulir (SNI 2052), syarat gempa fu/fy ≥ 1,25', 'deformed rebar (SNI 2052), seismic requirement fu/fy ≥ 1.25'),
     m: { E: 200000, fy: 420, up: 1.0, fu: 560, esh: 0.009, Esh: 6000, eu: 0.11, A5: 0.17, Z: 0.45, kind: 'plateau' },
   },
   {
     id: 'hs',
-    label: 'Mutu tinggi',
+    label: t('Mutu tinggi', 'High strength'),
     short: 'Q&T',
-    note: 'baja quenched & tempered, tanpa titik leleh jelas (Rp0,2)',
+    note: t('baja quenched & tempered, tanpa titik leleh jelas (Rp0,2)', 'quenched & tempered steel, no distinct yield point (Rp0.2)'),
     m: { E: 205000, fy: 690, up: 1, fu: 790, esh: 0, Esh: 0, eu: 0.07, A5: 0.15, Z: 0.6, kind: 'round' },
   },
   {
     id: 'al',
-    label: 'Aluminium',
+    label: t('Aluminium', 'Aluminium'),
     short: 'Al',
-    note: 'paduan 6061-T6, E sepertiga baja',
+    note: t('paduan 6061-T6, E sepertiga baja', 'alloy 6061-T6, E one third of steel'),
     m: { E: 69000, fy: 276, up: 1, fu: 310, esh: 0, Esh: 0, eu: 0.09, A5: 0.13, Z: 0.4, kind: 'round' },
   },
   {
     id: 'ci',
-    label: 'Besi cor',
-    short: 'Cor',
-    note: 'besi cor kelabu: getas, putus tanpa necking',
+    label: t('Besi cor', 'Cast iron'),
+    short: t('Cor', 'Cast'),
+    note: t('besi cor kelabu: getas, putus tanpa necking', 'grey cast iron: brittle, fractures without necking'),
     m: { E: 100000, fy: 140, up: 1, fu: 200, esh: 0, Esh: 0, eu: 0.006, A5: 0.004, Z: 0, kind: 'round' },
   },
 ]

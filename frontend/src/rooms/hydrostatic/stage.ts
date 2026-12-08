@@ -1,5 +1,6 @@
 // Panggung Room Hydrostatic: bejana berlapis + piezometer + diagram tekanan (Tekanan), pintu bidang miring dengan prisma
 // tekanan & tampak depan (Pintu Bidang), permukaan lengkung dengan badan tekanan & proyeksi tegak (Permukaan Lengkung).
+import { t } from '../../i18n'
 import { fmt } from '../../lab/chart'
 import { arrow, dimV } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
@@ -293,7 +294,7 @@ function drawPressure(ctx: Ctx, w: number, h: number, p: Params): Layout {
   ctx.moveTo(X(v, xd), Y(v, Ht + 0.3))
   ctx.lineTo(X(v, xd), Y(v, 0))
   ctx.stroke()
-  label(ctx, 'diagram p', X(v, xd - diagW / 2), Y(v, Ht + 0.55), COL.p, 'center', true)
+  label(ctx, t('diagram p', 'p diagram'), X(v, xd - diagW / 2), Y(v, Ht + 0.55), COL.p, 'center', true)
   label(ctx, `${fmt(pb / 1e3, 1)} kPa`, X(v, xd - k * pb), Y(v, 0) - 10, COL.p, 'center')
   if (closed) label(ctx, `${fmt(p.p0, 1)}`, X(v, xd - k * p0), Y(v, Ht) - 10, COL.p, 'center')
   if (p.h1 > 1e-9) {
@@ -335,12 +336,12 @@ function drawPressure(ctx: Ctx, w: number, h: number, p: Params): Layout {
     ctx.moveTo(X(v, xt - tw), Y(v, zTop))
     ctx.lineTo(X(v, xt + tw), Y(v, zTop))
     ctx.stroke()
-    const txt = rise < 0 ? 'vakum' : z + rise > zClip ? `↑ ${fmt(rise, 2)} m` : `${fmt(rise, 2)} m`
+    const txt = rise < 0 ? t('vakum', 'vacuum') : z + rise > zClip ? `↑ ${fmt(rise, 2)} m` : `${fmt(rise, 2)} m`
     const clipped = rise > 0 && z + rise > zClip
     const ly = clipped ? Y(v, zClip) + 14 + 16 * i : Math.min(Y(v, zTop) - 12, Y(v, z) - 14) - 16 * i
     label(ctx, txt, X(v, xt) + 8, Math.max(30, ly), edge, 'left')
   })
-  label(ctx, 'piezometer: naik p/(ρg)', X(v, xt0 + dxT), Y(v, zClip) - 12, C.mute, 'center')
+  label(ctx, t('piezometer: naik p/(ρg)', 'piezometer: rise p/(ρg)'), X(v, xt0 + dxT), Y(v, zClip) - 12, C.mute, 'center')
 
   // probe
   const zp = Ht - p.pd
@@ -376,7 +377,7 @@ function drawPressure(ctx: Ctx, w: number, h: number, p: Params): Layout {
   // gaya di dasar vs berat
   const Fb = pb * VB
   ctx.font = FONT_B
-  label(ctx, `F dasar = p·A = ${fmt(Fb / 1e3, 1)} kN/m`, X(v, 0), Y(v, 0) + 22, C.ink, 'center', true)
+  label(ctx, t(`F dasar = p·A = ${fmt(Fb / 1e3, 1)} kN/m`, `F bottom = p·A = ${fmt(Fb / 1e3, 1)} kN/m`), X(v, 0), Y(v, 0) + 22, C.ink, 'center', true)
   return { view: v, handles }
 }
 
@@ -384,7 +385,7 @@ function drawPressure(ctx: Ctx, w: number, h: number, p: Params): Layout {
 // Pintu bidang
 // ======================================================================================
 
-function drawGate(ctx: Ctx, w: number, h: number, p: Params, t: number): Layout {
+function drawGate(ctx: Ctx, w: number, h: number, p: Params, tm: number): Layout {
   const sys = gateSystem(p)
   const g = gateOf(p)
   const res = gateSolve(sys)
@@ -433,7 +434,7 @@ function drawGate(ctx: Ctx, w: number, h: number, p: Params, t: number): Layout 
   const H0 = P(sh)
   let rot = 0
   if (res.open) {
-    const target = 0.16 + 0.02 * Math.sin(t * 2)
+    const target = 0.16 + 0.02 * Math.sin(tm * 2)
     // pilih arah: bagian atas bergerak ke hilir
     const d: [number, number] = [T[0] - H0[0], T[1] - H0[1]]
     const test = (r: number) => {
@@ -566,7 +567,7 @@ function drawGate(ctx: Ctx, w: number, h: number, p: Params, t: number): Layout 
   }
 
   if (res.open) {
-    label(ctx, w < 560 ? 'PINTU TERBUKA' : 'PINTU TERBUKA — pusat tekanan di atas poros', 14, 16, C.red, 'left', true)
+    label(ctx, w < 560 ? t('PINTU TERBUKA', 'GATE OPEN') : t('PINTU TERBUKA — pusat tekanan di atas poros', 'GATE OPEN — centre of pressure above the pivot'), 14, 16, C.red, 'left', true)
   }
 
   // ukuran muka air
@@ -590,7 +591,7 @@ function drawGate(ctx: Ctx, w: number, h: number, p: Params, t: number): Layout 
   ctx.lineWidth = 1
   ctx.fillRect(ix, iy, inset, inset + 22)
   ctx.strokeRect(ix, iy, inset, inset + 22)
-  label(ctx, inset < 130 ? 'Tampak depan' : 'Tampak depan pintu', ix + 6, iy + 10, C.mute, 'left')
+  label(ctx, inset < 130 ? t('Tampak depan', 'Front view') : t('Tampak depan pintu', 'Gate front view'), ix + 6, iy + 10, C.mute, 'left')
   const bmax = g.shape === 'lingkaran' ? g.L : g.b
   const sc2 = (inset - 30) / Math.max(g.L, bmax)
   const cx = ix + inset / 2
@@ -797,7 +798,7 @@ function drawCurved(ctx: Ctx, w: number, h: number, p: Params): Layout {
   handles.push({ id: 'H', x: xh, y: Y(v, p.H) })
 
   if (!f || pe === null) {
-    label(ctx, 'Muka air di bawah permukaan lengkung', w / 2, 20, C.mute, 'center', true)
+    label(ctx, t('Muka air di bawah permukaan lengkung', 'Water level below the curved surface'), w / 2, 20, C.mute, 'center', true)
     return { view: v, handles }
   }
   const dir = Math.sign(arc.p1 - arc.p0)
@@ -836,7 +837,7 @@ function drawCurved(ctx: Ctx, w: number, h: number, p: Params): Layout {
     if (pp * kP * v.s < 7) continue
     arrow(ctx, X(v, xProj - sx * kP * pp), Y(v, z), X(v, xProj), Y(v, z), COL.p, 1)
   }
-  label(ctx, 'proyeksi tegak', X(v, xProj), Y(v, f.zHi) - 12, C.mute, 'center')
+  label(ctx, t('proyeksi tegak', 'vertical projection'), X(v, xProj), Y(v, f.zHi) - 12, C.mute, 'center')
   const Fh = Math.abs(f.Fx)
   const Fv = Math.abs(f.Fz)
   const Fm = Math.max(Fh, Fv, 1)
@@ -869,6 +870,6 @@ function drawCurved(ctx: Ctx, w: number, h: number, p: Params): Layout {
     arrow(ctx, X(v, q[0]) - ux * l, Y(v, q[1]) + uz * l, X(v, q[0]), Y(v, q[1]), '#7a1f12', 3.5)
     label(ctx, `R = ${fmt(Fr / 1e3, 1)} kN`, X(v, q[0]) - ux * (l + 8), Y(v, q[1]) + uz * (l + 8) - 10, '#7a1f12', 'right', true)
   }
-  label(ctx, up ? 'badan tekanan khayal (air di bawah permukaan)' : 'badan tekanan (air di atas permukaan)', X(v, xlv) + 40, Y(v, zTop) + 14, COL.bodyEdge, 'left')
+  label(ctx, up ? t('badan tekanan khayal (air di bawah permukaan)', 'imaginary pressure body (water below the surface)') : t('badan tekanan (air di atas permukaan)', 'pressure body (water above the surface)'), X(v, xlv) + 40, Y(v, zTop) + 14, COL.bodyEdge, 'left')
   return { view: v, handles }
 }

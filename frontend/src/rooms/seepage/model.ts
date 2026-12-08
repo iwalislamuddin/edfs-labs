@@ -1,10 +1,11 @@
 // Model Room Seepage: tab, rentang, query URL.
 import type { Weir } from './seep'
+import { t } from '../../i18n'
 
 export type Tab = 'jaring' | 'angkat'
 export const TABS: { id: Tab; label: string; hint: string }[] = [
-  { id: 'jaring', label: 'Jaring Aliran', hint: 'garis ekipotensial dan garis aliran, debit rembesan' },
-  { id: 'angkat', label: 'Gaya Angkat & Piping', hint: 'tekanan angkat di dasar bendung, gradien keluar, faktor aman piping' },
+  { id: 'jaring', label: t('Jaring Aliran', 'Flow Net'), hint: t('garis ekipotensial dan garis aliran, debit rembesan', 'equipotential and flow lines, seepage discharge') },
+  { id: 'angkat', label: t('Gaya Angkat & Piping', 'Uplift & Piping'), hint: t('tekanan angkat di dasar bendung, gradien keluar, faktor aman piping', 'uplift pressure under the weir, exit gradient, piping safety factor') },
 ]
 export interface Params {
   Hu: number

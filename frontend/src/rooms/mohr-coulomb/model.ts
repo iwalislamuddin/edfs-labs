@@ -1,13 +1,14 @@
 // Model Room Mohr–Coulomb: tab, tanah bawaan, rentang parameter, query URL.
 import type { Params } from './soil'
+import { t } from '../../i18n'
 
 export type Tab = 'geser' | 'triaksial'
 /** CD = terkonsolidasi–terdrainase (u = 0), CU = terkonsolidasi–tak terdrainase dengan ukur tekanan pori. */
 export type Drain = 'cd' | 'cu'
 
 export const TABS: { id: Tab; label: string; hint: string }[] = [
-  { id: 'geser', label: 'Geser Langsung', hint: 'kotak geser: σn bertahap, τ–δ, puncak vs residu, regresi c dan φ' },
-  { id: 'triaksial', label: 'Triaksial', hint: 'σ3 tetap, σ1 naik sampai runtuh: lingkaran Mohr, selubung, drained/undrained' },
+  { id: 'geser', label: t('Geser Langsung', 'Direct Shear'), hint: t('kotak geser: σn bertahap, τ–δ, puncak vs residu, regresi c dan φ', 'shear box: stepped σn, τ–δ, peak vs residual, c and φ regression') },
+  { id: 'triaksial', label: t('Triaksial', 'Triaxial'), hint: t('σ3 tetap, σ1 naik sampai runtuh: lingkaran Mohr, selubung, drained/undrained', 'σ3 constant, σ1 raised to failure: Mohr circles, envelope, drained/undrained') },
 ]
 
 export interface Soil {
@@ -22,29 +23,29 @@ export interface Soil {
 export const SOILS: Soil[] = [
   {
     id: 'pasir-lepas',
-    label: 'Pasir lepas',
-    note: 'c ≈ 0, tanpa puncak berarti (φr = φ), kontraktif bila tak terdrainase (A besar)',
+    label: t('Pasir lepas', 'Loose sand'),
+    note: t('c ≈ 0, tanpa puncak berarti (φr = φ), kontraktif bila tak terdrainase (A besar)', 'c ≈ 0, no significant peak (φr = φ), contractive when undrained (large A)'),
     p: { c: 0, phi: 30, phir: 30, dp: 6, af: 0.8, ef: 12 },
     drain: 'cd',
   },
   {
     id: 'pasir-padat',
-    label: 'Pasir padat',
-    note: 'c ≈ 0, puncak jelas lalu turun ke φr (kritis), dilatan: A negatif saat runtuh',
+    label: t('Pasir padat', 'Dense sand'),
+    note: t('c ≈ 0, puncak jelas lalu turun ke φr (kritis), dilatan: A negatif saat runtuh', 'c ≈ 0, clear peak then drops to φr (critical), dilatant: negative A at failure'),
     p: { c: 0, phi: 40, phir: 32, dp: 3, af: -0.1, ef: 4 },
     drain: 'cd',
   },
   {
     id: 'lempung-nc',
-    label: 'Lempung NC',
-    note: 'terkonsolidasi normal: c′ kecil, φ′ ≈ 20–28°, tekanan pori naik besar saat geser tak terdrainase',
+    label: t('Lempung NC', 'NC clay'),
+    note: t('terkonsolidasi normal: c′ kecil, φ′ ≈ 20–28°, tekanan pori naik besar saat geser tak terdrainase', 'normally consolidated: small c′, φ′ ≈ 20–28°, large pore pressure rise in undrained shear'),
     p: { c: 5, phi: 24, phir: 22, dp: 5, af: 0.9, ef: 8 },
     drain: 'cu',
   },
   {
     id: 'lempung-oc',
-    label: 'Lempung OC',
-    note: 'terkonsolidasi lebih: c′ lebih besar, puncak tajam, residu jauh lebih rendah, A kecil',
+    label: t('Lempung OC', 'OC clay'),
+    note: t('terkonsolidasi lebih: c′ lebih besar, puncak tajam, residu jauh lebih rendah, A kecil', 'overconsolidated: larger c′, sharp peak, much lower residual, small A'),
     p: { c: 25, phi: 22, phir: 14, dp: 3.5, af: 0.2, ef: 5 },
     drain: 'cu',
   },

@@ -36,6 +36,7 @@ import {
 } from './material'
 import { clampParams, fromPreset, GAUGES, parseQuery, RANGES, SETUPS, steelOf, toQuery, type ConcMode, type Params, type Setup } from './model'
 import { drawCompareStage, drawConcreteStage, drawSteelStage, steelLayout, type Broken } from './stage'
+import { t } from '../../i18n'
 
 type XY = [number, number]
 const MAT_COL: Record<string, string> = {
@@ -474,12 +475,12 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
   const meas = steelSetup ? analyze(R.data, R.broken) : null
   const tip =
     setup === 'banding'
-      ? 'Klik benda uji untuk memilih material. Semua digambar setelah patah pada panjang ukur yang sama.'
+      ? t('Klik benda uji untuk memilih material. Semua digambar setelah patah pada panjang ukur yang sama.', 'Click a specimen to choose the material. All are drawn after fracture at the same gauge length.')
       : setup === 'beton'
         ? mode === 'tekan'
-          ? 'Silinder 150 × 300 mm ditekan dengan laju regangan tetap sampai hancur.'
-          : 'Silinder dibaringkan dan dibebani garis: tarik merata memecah silinder di bidang vertikal.'
-        : 'Seret ke atas/bawah untuk menarik/membongkar (perlahan di daerah elastis), atau pakai tombol.'
+          ? t('Silinder 150 × 300 mm ditekan dengan laju regangan tetap sampai hancur.', 'A 150 × 300 mm cylinder is compressed at a constant strain rate until crushing.')
+          : t('Silinder dibaringkan dan dibebani garis: tarik merata memecah silinder di bidang vertikal.', 'The cylinder is laid on its side and line-loaded: uniform tension splits it along the vertical plane.')
+        : t('Seret ke atas/bawah untuk menarik/membongkar (perlahan di daerah elastis), atau pakai tombol.', 'Drag up/down to load/unload (slowly in the elastic range), or use the buttons.')
 
   return (
     <div className="room">
@@ -488,11 +489,11 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
           ← Lobby
         </a>
         <span className="crumb-path">
-          Zone Material &amp; Elemen › <b>Room Tensile Test</b>
+          {t('Zone Material & Elemen', 'Zone Materials & Elements')} › <b>Room Tensile Test</b>
         </span>
         <Segmented value={setup} options={SETUPS.map((x) => ({ id: x.id, label: x.label, title: x.hint }))} onChange={setSetup} />
-        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title="Salin tautan eksperimen ini (parameter tersimpan di URL)">
-          Salin tautan
+        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy the link to this experiment (parameters are stored in the URL)')}>
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -514,14 +515,14 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
             <div className="plot-head">
               <b>
                 {setup === 'banding'
-                  ? 'Kurva tegangan–regangan teknik tujuh material'
+                  ? t('Kurva tegangan–regangan teknik tujuh material', 'Engineering stress–strain curves of seven materials')
                   : setup === 'beton'
                     ? mode === 'tekan'
-                      ? 'Kurva tegangan–regangan tekan beton'
-                      : 'Gaya terhadap waktu dan tegangan di bidang belah'
+                      ? t('Kurva tegangan–regangan tekan beton', 'Compressive stress–strain curve of concrete')
+                      : t('Gaya terhadap waktu dan tegangan di bidang belah', 'Force versus time and stress on the splitting plane')
                     : setup === 'siklus'
-                      ? 'Bongkar–muat: garis bongkar sejajar kemiringan elastis'
-                      : 'Kurva tegangan–regangan (σ = P/A0, ε = ΔL/L0)'}
+                      ? t('Bongkar–muat: garis bongkar sejajar kemiringan elastis', 'Unloading–reloading: unloading lines are parallel to the elastic slope')
+                      : t('Kurva tegangan–regangan (σ = P/A0, ε = ΔL/L0)', 'Stress–strain curve (σ = P/A0, ε = ΔL/L0)')}
               </b>
               <span style={{ color: 'var(--mute)', fontSize: 13 }}>
                 {setup === 'beton'
@@ -531,8 +532,8 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
                   : setup === 'banding'
                     ? 'U = ∫σ dε'
                     : showTrue
-                      ? 'σt = σ(1+ε), εt = ln(1+ε) · leher: σt = P/A'
-                      : 'kanan: perbesaran daerah elastis & leleh'}
+                      ? t('σt = σ(1+ε), εt = ln(1+ε) · leher: σt = P/A', 'σt = σ(1+ε), εt = ln(1+ε) · neck: σt = P/A')
+                      : t('kanan: perbesaran daerah elastis & leleh', 'right: magnified elastic & yield region')}
               </span>
             </div>
             <canvas ref={plotRef} className="plot" style={{ height: 290 }} />
@@ -542,61 +543,61 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
         <aside className="side-col">
           {steelSetup && (
             <div className="card">
-              <h3>Uji</h3>
+              <h3>{t('Uji', 'Test')}</h3>
               <div className="btn-row" style={{ marginTop: 0 }}>
                 {R.dir > 0 && !R.broken ? (
                   <button className="btn primary sm" onClick={pause}>
-                    Jeda
+                    {t('Jeda', 'Pause')}
                   </button>
                 ) : (
                   <button className="btn primary sm" onClick={start}>
-                    {R.broken ? 'Benda uji baru & tarik' : R.e > 0 ? 'Lanjut tarik' : 'Mulai tarik'}
+                    {R.broken ? t('Benda uji baru & tarik', 'New specimen & pull') : R.e > 0 ? t('Lanjut tarik', 'Continue pulling') : t('Mulai tarik', 'Start pulling')}
                   </button>
                 )}
                 <button className="btn ghost sm" onClick={unload} disabled={R.broken || R.pt.s <= 0 || R.dir < 0}>
-                  Bongkar
+                  {t('Bongkar', 'Unload')}
                 </button>
                 {setup === 'siklus' && (
-                  <button className="btn ghost sm" onClick={autoCycle} title="tarik–bongkar otomatis di beberapa regangan lalu tarik sampai putus">
-                    Siklus otomatis
+                  <button className="btn ghost sm" onClick={autoCycle} title={t('tarik–bongkar otomatis di beberapa regangan lalu tarik sampai putus', 'automatic load–unload at several strains, then pull to fracture')}>
+                    {t('Siklus otomatis', 'Auto cycle')}
                   </button>
                 )}
                 <button className="btn ghost sm" onClick={resetSteel}>
-                  Reset
+                  {t('Reset', 'Reset')}
                 </button>
               </div>
-              <Slider label="Laju uji" symbol="×" unit="" value={p.v} {...RANGES.v} onChange={set('v')} />
-              {setup === 'tarik' && <Check label="Tampilkan kurva sebenarnya (true stress–strain)" checked={showTrue} onChange={setShowTrue} />}
+              <Slider label={t('Laju uji', 'Test speed')} symbol="×" unit="" value={p.v} {...RANGES.v} onChange={set('v')} />
+              {setup === 'tarik' && <Check label={t('Tampilkan kurva sebenarnya (true stress–strain)', 'Show true stress–strain curve')} checked={showTrue} onChange={setShowTrue} />}
             </div>
           )}
 
           {setup === 'beton' && (
             <div className="card">
-              <h3>Uji beton</h3>
+              <h3>{t('Uji beton', 'Concrete test')}</h3>
               <div style={{ marginBottom: 12 }}>
                 <Segmented
                   value={mode}
                   options={[
-                    { id: 'tekan', label: 'Tekan silinder', title: 'SNI 1974 / ASTM C39' },
-                    { id: 'belah', label: 'Tarik belah', title: 'SNI 2491 / ASTM C496' },
+                    { id: 'tekan', label: t('Tekan silinder', 'Cylinder compression'), title: 'SNI 1974 / ASTM C39' },
+                    { id: 'belah', label: t('Tarik belah', 'Split tension'), title: 'SNI 2491 / ASTM C496' },
                   ]}
                   onChange={setMode}
                 />
               </div>
-              <Slider label="Kuat tekan rencana" symbol="fc′" unit="MPa" value={p.fc} {...RANGES.fc} onChange={set('fc')} hint="K-250 ≈ 21 MPa · K-300 ≈ 25 MPa · beton prategang 40–50 MPa" />
-              <Slider label="Laju uji" symbol="×" unit="" value={p.v} {...RANGES.v} onChange={set('v')} />
+              <Slider label={t('Kuat tekan rencana', 'Design compressive strength')} symbol="fc′" unit="MPa" value={p.fc} {...RANGES.fc} onChange={set('fc')} hint={t('K-250 ≈ 21 MPa · K-300 ≈ 25 MPa · beton prategang 40–50 MPa', 'K-250 ≈ 21 MPa · K-300 ≈ 25 MPa · prestressed concrete 40–50 MPa')} />
+              <Slider label={t('Laju uji', 'Test speed')} symbol="×" unit="" value={p.v} {...RANGES.v} onChange={set('v')} />
               <div className="btn-row" style={{ marginTop: 0 }}>
                 {CR.running ? (
                   <button className="btn primary sm" onClick={() => ((CR.running = false), setTick((t) => t + 1))}>
-                    Jeda
+                    {t('Jeda', 'Pause')}
                   </button>
                 ) : (
                   <button className="btn primary sm" onClick={startConc}>
-                    {CR.broken ? 'Benda uji baru' : CR.e > 0 ? 'Lanjut' : 'Mulai uji'}
+                    {CR.broken ? t('Benda uji baru', 'New specimen') : CR.e > 0 ? t('Lanjut', 'Continue') : t('Mulai uji', 'Start test')}
                   </button>
                 )}
                 <button className="btn ghost sm" onClick={resetConc}>
-                  Reset
+                  {t('Reset', 'Reset')}
                 </button>
               </div>
             </div>
@@ -604,7 +605,7 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
 
           {setup !== 'beton' && (
             <div className="card">
-              <h3>Material</h3>
+              <h3>{t('Material', 'Material')}</h3>
               <div className="btn-row" style={{ marginTop: 0, marginBottom: 8, flexWrap: 'wrap' }}>
                 {STEELS.map((s) => (
                   <button key={s.id} className={`btn sm ${s.id === mat ? 'primary' : 'ghost'}`} onClick={() => choose(s.id)} title={s.note}>
@@ -613,16 +614,16 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
                 ))}
               </div>
               <small className="slider-hint" style={{ marginTop: 0, marginBottom: 10 }}>
-                {preset.note}. {m.kind === 'plateau' ? 'Titik leleh jelas (plateau).' : 'Tanpa plateau: kekuatan leleh pakai offset 0,2%.'}
+                {preset.note}. {m.kind === 'plateau' ? t('Titik leleh jelas (plateau).', 'Distinct yield point (plateau).') : t('Tanpa plateau: kekuatan leleh pakai offset 0,2%.', 'No plateau: yield strength uses the 0.2% offset.')}
               </small>
               {steelSetup && (
                 <>
-                  <Slider label="Modulus elastisitas" symbol="E" unit="GPa" value={p.E} {...RANGES.E} onChange={set('E')} />
-                  <Slider label={m.kind === 'plateau' ? 'Tegangan leleh bawah' : 'Tegangan leleh (offset 0,2%)'} symbol={m.kind === 'plateau' ? 'ReL' : 'Rp0,2'} unit="MPa" value={p.fy} {...RANGES.fy} onChange={set('fy')} />
-                  <Slider label="Kuat tarik" symbol="Rm" unit="MPa" value={p.fu} {...RANGES.fu} onChange={set('fu')} />
-                  <Slider label="Regangan saat Rm (seragam)" symbol="εu" unit="%" value={p.eu} {...RANGES.eu} onChange={set('eu')} />
-                  <Slider label="Perpanjangan putus pada L0 = 5d0" symbol="A5" unit="%" value={p.A} {...RANGES.A} onChange={set('A')} />
-                  <Slider label="Reduksi luas penampang" symbol="Z" unit="%" value={p.Z} {...RANGES.Z} onChange={set('Z')} />
+                  <Slider label={t('Modulus elastisitas', 'Elastic modulus')} symbol="E" unit="GPa" value={p.E} {...RANGES.E} onChange={set('E')} />
+                  <Slider label={m.kind === 'plateau' ? t('Tegangan leleh bawah', 'Lower yield stress') : t('Tegangan leleh (offset 0,2%)', 'Yield stress (0.2% offset)')} symbol={m.kind === 'plateau' ? 'ReL' : t('Rp0,2', 'Rp0.2')} unit="MPa" value={p.fy} {...RANGES.fy} onChange={set('fy')} />
+                  <Slider label={t('Kuat tarik', 'Tensile strength')} symbol="Rm" unit="MPa" value={p.fu} {...RANGES.fu} onChange={set('fu')} />
+                  <Slider label={t('Regangan saat Rm (seragam)', 'Strain at Rm (uniform)')} symbol="εu" unit="%" value={p.eu} {...RANGES.eu} onChange={set('eu')} />
+                  <Slider label={t('Perpanjangan putus pada L0 = 5d0', 'Elongation at fracture at L0 = 5d0')} symbol="A5" unit="%" value={p.A} {...RANGES.A} onChange={set('A')} />
+                  <Slider label={t('Reduksi luas penampang', 'Reduction of area')} symbol="Z" unit="%" value={p.Z} {...RANGES.Z} onChange={set('Z')} />
                 </>
               )}
             </div>
@@ -630,9 +631,9 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
 
           {setup !== 'beton' && (
             <div className="card">
-              <h3>Benda uji</h3>
-              {steelSetup && <Slider label="Diameter" symbol="d0" unit="mm" value={p.d} {...RANGES.d} onChange={set('d')} />}
-              <Slider label="Panjang ukur relatif" symbol="L0/d0" unit="" value={p.k} {...RANGES.k} onChange={set('k')} hint={steelSetup ? `L0 = ${fmt(L0, 1)} mm · A0 = ${fmt(A0, 1)} mm²` : undefined} />
+              <h3>{t('Benda uji', 'Specimen')}</h3>
+              {steelSetup && <Slider label={t('Diameter', 'Diameter')} symbol="d0" unit="mm" value={p.d} {...RANGES.d} onChange={set('d')} />}
+              <Slider label={t('Panjang ukur relatif', 'Relative gauge length')} symbol="L0/d0" unit="" value={p.k} {...RANGES.k} onChange={set('k')} hint={steelSetup ? `L0 = ${fmt(L0, 1)} mm · A0 = ${fmt(A0, 1)} mm²` : undefined} />
               <div className="btn-row" style={{ marginTop: 0 }}>
                 {GAUGES(d0).map((g) => (
                   <button key={g.label} className="btn ghost sm" title={g.title} onClick={() => set('k')(Math.round(g.k * 10) / 10)}>
@@ -644,7 +645,7 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
           )}
 
           <div className="card">
-            <h3>{setup === 'banding' ? 'Perbandingan' : setup === 'siklus' ? 'Siklus bongkar–muat' : setup === 'beton' ? 'Teori vs terukur' : 'Teori vs terukur'}</h3>
+            <h3>{setup === 'banding' ? t('Perbandingan', 'Comparison') : setup === 'siklus' ? t('Siklus bongkar–muat', 'Load–unload cycles') : t('Teori vs terukur', 'Theory vs measured')}</h3>
             {setup === 'tarik' && meas && <TensileTable m={m} k={k} meas={meas} broken={R.broken} A0={A0} d0={d0} mat={mat} nk={nk} />}
             {setup === 'siklus' && meas && <CycleTable m={m} cycles={R.cycles} meas={meas} />}
             {setup === 'banding' && <CompareTable k={k} mat={mat} />}
@@ -659,18 +660,18 @@ export default function TensileRoom({ query, onQuery }: { query: string; onQuery
 }
 
 function phaseOf(m: Steel, R: SteelRun) {
-  if (R.broken) return 'Putus'
-  if (R.e <= 0) return 'Siap — benda uji terpasang'
-  if (R.e < R.emax - 1e-9) return R.pt.s <= 0 ? 'Bongkar penuh — kendur' : 'Bongkar / muat ulang elastis'
+  if (R.broken) return t('Putus', 'Fractured')
+  if (R.e <= 0) return t('Siap — benda uji terpasang', 'Ready — specimen mounted')
+  if (R.e < R.emax - 1e-9) return R.pt.s <= 0 ? t('Bongkar penuh — kendur', 'Fully unloaded — slack') : t('Bongkar / muat ulang elastis', 'Elastic unloading / reloading')
   const pt = R.pt
-  if (pt.t !== null) return 'Necking — leher mengecil, gaya turun'
+  if (pt.t !== null) return t('Necking — leher mengecil, gaya turun', 'Necking — neck narrows, force drops')
   if (m.kind === 'plateau') {
-    if (R.e < eUpper(m)) return 'Elastis (hukum Hooke)'
-    if (pt.luders < 1) return 'Leleh — pita Lüders menjalar'
-    return 'Pengerasan regangan'
+    if (R.e < eUpper(m)) return t('Elastis (hukum Hooke)', 'Elastic (Hooke’s law)')
+    if (pt.luders < 1) return t('Leleh — pita Lüders menjalar', 'Yielding — Lüders band propagates')
+    return t('Pengerasan regangan', 'Strain hardening')
   }
-  if (R.e < m.fy / m.E) return 'Elastis (hukum Hooke)'
-  return 'Plastis — pengerasan regangan'
+  if (R.e < m.fy / m.E) return t('Elastis (hukum Hooke)', 'Elastic (Hooke’s law)')
+  return t('Plastis — pengerasan regangan', 'Plastic — strain hardening')
 }
 
 // ---------- tabel ----------
@@ -712,36 +713,35 @@ function TensileTable(o: { m: Steel; k: number; meas: Measured; broken: boolean;
   const Zmeas = 1 - (dfMeas / o.d0) ** 2
   const rows: Row[] = [
     ['E', m.E / 1000, meas.E ? meas.E / 1000 : null, 'GPa'],
-    ...(plate && m.up > 1 ? ([['ReH (leleh atas)', m.up * m.fy, meas.ReH, 'MPa', 0]] as Row[]) : []),
-    plate ? ['ReL (leleh bawah)', m.fy, meas.ReL ?? meas.Rp02, 'MPa', 0] : ['Rp0,2 (offset)', m.fy, meas.Rp02, 'MPa', 0],
-    ['Rm (kuat tarik)', m.fu, meas.Rm, 'MPa', 0],
+    ...(plate && m.up > 1 ? ([[t('ReH (leleh atas)', 'ReH (upper yield)'), m.up * m.fy, meas.ReH, 'MPa', 0]] as Row[]) : []),
+    plate ? [t('ReL (leleh bawah)', 'ReL (lower yield)'), m.fy, meas.ReL ?? meas.Rp02, 'MPa', 0] : [t('Rp0,2 (offset)', 'Rp0.2 (offset)'), m.fy, meas.Rp02, 'MPa', 0],
+    [t('Rm (kuat tarik)', 'Rm (tensile strength)'), m.fu, meas.Rm, 'MPa', 0],
     ['Rm/Re', m.fu / m.fy, meas.Rm && (meas.ReL ?? meas.Rp02) ? meas.Rm / (meas.ReL ?? meas.Rp02)! : null, '', 3],
-    ['Ag (seragam, plastis)', Ag(m) * 100, meas.Ag !== null ? meas.Ag * 100 : null, '%'],
-    [`A (putus, L0 = ${fmt(o.k, 1)}d0)`, A * 100, o.broken && meas.A !== null ? meas.A * 100 : null, '%'],
-    ['Z (reduksi luas)', (o.nk ? m.Z : 0) * 100, o.broken ? Zmeas * 100 : null, '%'],
+    [t('Ag (seragam, plastis)', 'Ag (uniform, plastic)'), Ag(m) * 100, meas.Ag !== null ? meas.Ag * 100 : null, '%'],
+    [t(`A (putus, L0 = ${fmt(o.k, 1)}d0)`, `A (fracture, L0 = ${fmt(o.k, 1)}d0)`), A * 100, o.broken && meas.A !== null ? meas.A * 100 : null, '%'],
+    [t('Z (reduksi luas)', 'Z (area reduction)'), (o.nk ? m.Z : 0) * 100, o.broken ? Zmeas * 100 : null, '%'],
     ['Pmax = Rm·A0', (m.fu * o.A0) / 1000, meas.Rm ? (meas.Rm * o.A0) / 1000 : null, 'kN', 2],
-    ['Ketangguhan U = ∫σdε', toughness(m, o.k), o.broken ? meas.U : null, 'MJ/m³'],
-    ['Resiliensi fy²/2E', resilience(m), null, 'MJ/m³', 3],
+    [t('Ketangguhan U = ∫σdε', 'Toughness U = ∫σdε'), toughness(m, o.k), o.broken ? meas.U : null, 'MJ/m³'],
+    [t('Resiliensi fy²/2E', 'Resilience fy²/2E'), resilience(m), null, 'MJ/m³', 3],
   ]
   const ratio = meas.Rm && (meas.ReL ?? meas.Rp02) ? meas.Rm / (meas.ReL ?? meas.Rp02)! : null
   return (
     <>
-      <Readout rows={rows} first="Model" second="Terukur" />
+      <Readout rows={rows} first={t('Model', 'Model')} second={t('Terukur', 'Measured')} />
       {o.nk && (
         <small className="slider-hint" style={{ marginTop: 6 }}>
-          Considère: necking mulai saat dσt/dεt = σt, yaitu εt = n = ln(1 + εu) = {fmt(o.nk.n, 3)} (Hollomon σt = {fmt(o.nk.K, 0)}·εt^{fmt(o.nk.n, 3)} MPa).
-          Diameter patahan diukur jangka sorong: {o.broken ? `${fmt(dfMeas, 2)} mm` : '—'}.
+          {t('Considère: necking mulai saat dσt/dεt = σt, yaitu εt = n = ln(1 + εu) =', 'Considère: necking begins when dσt/dεt = σt, i.e. εt = n = ln(1 + εu) =')} {fmt(o.nk.n, 3)} (Hollomon σt = {fmt(o.nk.K, 0)}·εt^{fmt(o.nk.n, 3)} MPa).{' '}
+          {t('Diameter patahan diukur jangka sorong:', 'Fracture diameter measured with calipers:')} {o.broken ? `${fmt(dfMeas, 2)} mm` : '—'}.
         </small>
       )}
       {o.mat === 'bjts420' && ratio !== null && (
         <p style={{ fontSize: 13, margin: '8px 0 0' }}>
-          Syarat tulangan gempa (SNI 2052 BjTS 420B): Rm/Re ≥ 1,25 → <b style={{ color: ratio >= 1.25 ? 'var(--green, #566449)' : '#b5452f' }}>{ratio >= 1.25 ? 'memenuhi' : 'tidak memenuhi'}</b>
-          {meas.ReL ? `, Re ≤ 1,3·420 = 546 MPa → ${meas.ReL <= 546 ? 'memenuhi' : 'tidak memenuhi'}` : ''}.
+          {t('Syarat tulangan gempa (SNI 2052 BjTS 420B): Rm/Re ≥ 1,25 →', 'Seismic reinforcement requirement (SNI 2052 BjTS 420B): Rm/Re ≥ 1.25 →')} <b style={{ color: ratio >= 1.25 ? 'var(--green, #566449)' : '#b5452f' }}>{ratio >= 1.25 ? t('memenuhi', 'satisfied') : t('tidak memenuhi', 'not satisfied')}</b>
+          {meas.ReL ? t(`, Re ≤ 1,3·420 = 546 MPa → ${meas.ReL <= 546 ? 'memenuhi' : 'tidak memenuhi'}`, `, Re ≤ 1.3·420 = 546 MPa → ${meas.ReL <= 546 ? 'satisfied' : 'not satisfied'}`) : ''}.
         </p>
       )}
       <small className="slider-hint" style={{ marginTop: 6 }}>
-        Kolom terukur diolah dari data sel beban (dengan derau) seperti perangkat lunak mesin uji: E dari regresi 10–45% Rm, Rp0,2 dari garis offset, A dari
-        regangan saat putus dikurangi pemulihan elastis.
+        {t('Kolom terukur diolah dari data sel beban (dengan derau) seperti perangkat lunak mesin uji: E dari regresi 10–45% Rm, Rp0,2 dari garis offset, A dari regangan saat putus dikurangi pemulihan elastis.', 'The measured column is processed from load-cell data (with noise) like testing-machine software: E from regression over 10–45% Rm, Rp0.2 from the offset line, A from the strain at fracture minus elastic recovery.')}
       </small>
     </>
   )
@@ -751,16 +751,16 @@ function CycleTable({ m, cycles, meas }: { m: Steel; cycles: Cycle[]; meas: Meas
   return (
     <>
       {cycles.length === 0 ? (
-        <p style={{ fontSize: 13, margin: 0 }}>Tekan "Siklus otomatis", atau tarik lalu "Bongkar" di tengah uji. Tiap bongkar penuh dicatat di sini.</p>
+        <p style={{ fontSize: 13, margin: 0 }}>{t('Tekan "Siklus otomatis", atau tarik lalu "Bongkar" di tengah uji. Tiap bongkar penuh dicatat di sini.', 'Press "Auto cycle", or pull and then "Unload" mid-test. Each full unloading is recorded here.')}</p>
       ) : (
         <table className="readout">
           <thead>
             <tr>
               <th>#</th>
-              <th>εmaks</th>
-              <th>σmaks</th>
-              <th>εelastis</th>
-              <th>εpermanen</th>
+              <th>{t('εmaks', 'εmax')}</th>
+              <th>{t('σmaks', 'σmax')}</th>
+              <th>{t('εelastis', 'εelastic')}</th>
+              <th>{t('εpermanen', 'εpermanent')}</th>
             </tr>
           </thead>
           <tbody>
@@ -787,20 +787,20 @@ function CycleTable({ m, cycles, meas }: { m: Steel; cycles: Cycle[]; meas: Meas
       <table className="readout" style={{ marginTop: 10 }}>
         <tbody>
           <tr>
-            <th>E dari data</th>
+            <th>{t('E dari data', 'E from data')}</th>
             <td>
               {meas.E ? fmt(meas.E / 1000, 1) : '—'} <small>GPa</small>
             </td>
           </tr>
           <tr>
-            <th>Leleh awal (Re / Rp0,2)</th>
+            <th>{t('Leleh awal (Re / Rp0,2)', 'Initial yield (Re / Rp0.2)')}</th>
             <td>
               {meas.ReL ?? meas.Rp02 ? fmt((meas.ReL ?? meas.Rp02)!, 0) : '—'} <small>MPa</small>
             </td>
           </tr>
           {cycles.length > 0 && (
             <tr>
-              <th>Leleh saat muat ulang terakhir</th>
+              <th>{t('Leleh saat muat ulang terakhir', 'Yield at last reload')}</th>
               <td>
                 {fmt(cycles[cycles.length - 1].smax, 0)} <small>MPa</small>
               </td>
@@ -809,8 +809,7 @@ function CycleTable({ m, cycles, meas }: { m: Steel; cycles: Cycle[]; meas: Meas
         </tbody>
       </table>
       <small className="slider-hint" style={{ marginTop: 6 }}>
-        εpermanen = εmaks − σmaks/E: regangan elastis pulih penuh, plastis tetap. Saat dimuat ulang, benda uji elastis sampai σmaks — batas leleh naik
-        (pengerasan dingin), tetapi sisa keuletan berkurang.
+        {t('εpermanen = εmaks − σmaks/E: regangan elastis pulih penuh, plastis tetap. Saat dimuat ulang, benda uji elastis sampai σmaks — batas leleh naik (pengerasan dingin), tetapi sisa keuletan berkurang.', 'εpermanent = εmax − σmax/E: elastic strain is fully recovered, plastic strain remains. On reloading, the specimen is elastic up to σmax — the yield limit rises (cold working), but the remaining ductility decreases.')}
       </small>
     </>
   )
@@ -850,8 +849,7 @@ function CompareTable({ k, mat }: { k: number; mat: string }) {
         </tbody>
       </table>
       <small className="slider-hint" style={{ marginTop: 6 }}>
-        Re dan Rm dalam MPa, U dalam MJ/m³. A berubah dengan panjang ukur: makin panjang L0, makin kecil persentase (leher hanya sepotong pendek) —
-        karena itu standar menetapkan L0 = 5,65√S0.
+        {t('Re dan Rm dalam MPa, U dalam MJ/m³. A berubah dengan panjang ukur: makin panjang L0, makin kecil persentase (leher hanya sepotong pendek) — karena itu standar menetapkan L0 = 5,65√S0.', 'Re and Rm in MPa, U in MJ/m³. A changes with gauge length: the longer L0, the smaller the percentage (the neck is only a short segment) — hence the standard sets L0 = 5.65√S0.')}
       </small>
     </>
   )
@@ -875,16 +873,15 @@ function ConcreteTable({ mode, fc, run, eEnd }: { mode: ConcMode; fc: number; ru
       ['Pmax', (fc * Acyl) / 1000, run.broken ? (smax * Acyl) / 1000 : null, 'kN', 0],
       ['Ec = 4700√fc′', concreteEc(fc) / 1000, null, 'GPa'],
       ['E chord (ASTM C469)', th.E / 1000, meas ? meas.E / 1000 : null, 'GPa'],
-      ['ε0 di puncak', pp.e0 * 1000, run.broken ? eAt * 1000 : null, '‰', 3],
-      ['ε akhir uji', eEnd * 1000, null, '‰', 3],
-      ['n Popovics = 0,8 + fc′/17', pp.n, null, '', 3],
+      [t('ε0 di puncak', 'ε0 at peak'), pp.e0 * 1000, run.broken ? eAt * 1000 : null, '‰', 3],
+      [t('ε akhir uji', 'ε at end of test'), eEnd * 1000, null, '‰', 3],
+      [t('n Popovics = 0,8 + fc′/17', 'Popovics n = 0.8 + fc′/17'), pp.n, null, '', 3],
     ]
     return (
       <>
-        <Readout rows={rows} first="Teori" second="Terukur" />
+        <Readout rows={rows} first={t('Teori', 'Theory')} second={t('Terukur', 'Measured')} />
         <small className="slider-hint" style={{ marginTop: 6 }}>
-          SNI 2847 memakai εcu = 0,003 untuk desain lentur; kurva uji nyata turun setelah puncak di ε0 ≈ 0,002. Beton mutu tinggi lebih getas: cabang turun
-          lebih curam.
+          {t('SNI 2847 memakai εcu = 0,003 untuk desain lentur; kurva uji nyata turun setelah puncak di ε0 ≈ 0,002. Beton mutu tinggi lebih getas: cabang turun lebih curam.', 'SNI 2847 uses εcu = 0.003 for flexural design; the real test curve drops after the peak at ε0 ≈ 0.002. High-strength concrete is more brittle: the descending branch is steeper.')}
         </small>
       </>
     )
@@ -896,13 +893,13 @@ function ConcreteTable({ mode, fc, run, eEnd }: { mode: ConcMode; fc: number; ru
     ['Pmax', (fct * Math.PI * H_CYL * D_CYL) / 2 / 1000, run.broken ? Pmax : null, 'kN', 0],
     ['fct = 2P/(πLD)', fct, run.broken ? splitFromLoad(Pmax * 1000, H_CYL, D_CYL) : null, 'MPa', 2],
     ['fct/fc′', fct / fc, run.broken ? splitFromLoad(Pmax * 1000, H_CYL, D_CYL) / fc : null, '', 3],
-    ['fr = 0,62√fc′ (lentur)', ruptureModulus(fc), null, 'MPa', 2],
+    [t('fr = 0,62√fc′ (lentur)', 'fr = 0.62√fc′ (flexure)'), ruptureModulus(fc), null, 'MPa', 2],
   ]
   return (
     <>
-      <Readout rows={rows} first="Teori" second="Terukur" />
+      <Readout rows={rows} first={t('Teori', 'Theory')} second={t('Terukur', 'Measured')} />
       <small className="slider-hint" style={{ marginTop: 6 }}>
-        Teori fct ≈ 0,56√fc′ (penjelasan SNI 2847 / ACI 318). Kuat tarik beton hanya ±10% kuat tekan — karena itu beton diberi tulangan baja di daerah tarik.
+        {t('Teori fct ≈ 0,56√fc′ (penjelasan SNI 2847 / ACI 318). Kuat tarik beton hanya ±10% kuat tekan — karena itu beton diberi tulangan baja di daerah tarik.', 'Theoretical fct ≈ 0.56√fc′ (SNI 2847 / ACI 318 commentary). The tensile strength of concrete is only about 10% of its compressive strength — hence concrete is reinforced with steel in the tension zone.')}
       </small>
     </>
   )
@@ -916,91 +913,95 @@ function Notes({ setup, mode }: { setup: Setup; mode: ConcMode }) {
   if (setup === 'tarik') {
     concept.push(
       <>
-        <b>Tegangan & regangan teknik</b> σ = P/A0 dan ε = ΔL/L0 memakai ukuran semula. Kemiringan awal adalah modulus elastisitas E (hukum Hooke); di
-        sini regangan pulih penuh bila beban dilepas.
+        <b>{t('Tegangan & regangan teknik', 'Engineering stress & strain')}</b>{' '}
+        {t('σ = P/A0 dan ε = ΔL/L0 memakai ukuran semula. Kemiringan awal adalah modulus elastisitas E (hukum Hooke); di sini regangan pulih penuh bila beban dilepas.', 'σ = P/A0 and ε = ΔL/L0 use the original dimensions. The initial slope is the elastic modulus E (Hooke’s law); here the strain is fully recovered when the load is removed.')}
       </>,
       <>
-        <b>Leleh:</b> baja karbon lunak punya leleh atas ReH lalu turun ke leleh bawah ReL, dan meregang di tegangan tetap (plateau) sementara pita Lüders
-        menjalar di sepanjang batang. Baja mutu tinggi dan aluminium tidak punya plateau — kekuatan leleh ditentukan dengan offset 0,2%.
+        <b>{t('Leleh:', 'Yielding:')}</b>{' '}
+        {t('baja karbon lunak punya leleh atas ReH lalu turun ke leleh bawah ReL, dan meregang di tegangan tetap (plateau) sementara pita Lüders menjalar di sepanjang batang. Baja mutu tinggi dan aluminium tidak punya plateau — kekuatan leleh ditentukan dengan offset 0,2%.', 'mild carbon steel has an upper yield ReH that drops to a lower yield ReL, and stretches at constant stress (plateau) while a Lüders band travels along the bar. High-strength steel and aluminium have no plateau — yield strength is determined by the 0.2% offset.')}
       </>,
       <>
-        <b>Pengerasan regangan</b> menaikkan tegangan sampai kuat tarik Rm. Setelah itu deformasi terpusat di satu tempat (<b>necking</b>): luas leher
-        mengecil lebih cepat daripada material mengeras, sehingga gaya turun walau tegangan sebenarnya di leher terus naik (kriteria Considère).
+        <b>{t('Pengerasan regangan', 'Strain hardening')}</b>{' '}
+        {t('menaikkan tegangan sampai kuat tarik Rm. Setelah itu deformasi terpusat di satu tempat (', 'raises the stress up to the tensile strength Rm. After that, deformation concentrates in one location (')}<b>necking</b>
+        {t('): luas leher mengecil lebih cepat daripada material mengeras, sehingga gaya turun walau tegangan sebenarnya di leher terus naik (kriteria Considère).', '): the neck area shrinks faster than the material hardens, so the force drops even though the true stress in the neck keeps rising (Considère criterion).')}
       </>,
       <>
-        <b>Keuletan</b> dinyatakan dengan perpanjangan putus A dan reduksi luas Z. Patahan ulet berbentuk mangkuk–kerucut; patahan getas datar tanpa leher.
+        <b>{t('Keuletan', 'Ductility')}</b>{' '}
+        {t('dinyatakan dengan perpanjangan putus A dan reduksi luas Z. Patahan ulet berbentuk mangkuk–kerucut; patahan getas datar tanpa leher.', 'is expressed by the elongation at fracture A and the reduction of area Z. A ductile fracture is cup-and-cone shaped; a brittle fracture is flat with no neck.')}
       </>,
     )
-    tryThis.push('Tekan "Mulai tarik" pada BJ 41 dan lihat grafik perbesaran: puncak ReH, jatuh ke ReL, lalu plateau sementara pita Lüders menjalar.')
-    tryThis.push('Centang "kurva sebenarnya": setelah necking kurva teknik turun, tetapi tegangan sebenarnya di leher terus naik sampai putus.')
-    tryThis.push('Ganti panjang ukur dari 5d0 ke 10d0: Rm dan Ag tetap, tetapi perpanjangan putus A mengecil — pembanding A harus pada L0 yang sama.')
-    tryThis.push('Pilih Besi cor: putus tanpa leher dan tanpa leleh jelas, luas di bawah kurva (ketangguhan) sangat kecil.')
-    tryThis.push('Turunkan E ke 70 GPa (aluminium): garis elastis jauh lebih landai, regangan leleh tiga kali baja.')
+    tryThis.push(t('Tekan "Mulai tarik" pada BJ 41 dan lihat grafik perbesaran: puncak ReH, jatuh ke ReL, lalu plateau sementara pita Lüders menjalar.', 'Press "Start pulling" on BJ 41 and watch the magnified chart: the ReH peak, the drop to ReL, then the plateau while the Lüders band travels.'))
+    tryThis.push(t('Centang "kurva sebenarnya": setelah necking kurva teknik turun, tetapi tegangan sebenarnya di leher terus naik sampai putus.', 'Tick "true curve": after necking the engineering curve drops, but the true stress in the neck keeps rising until fracture.'))
+    tryThis.push(t('Ganti panjang ukur dari 5d0 ke 10d0: Rm dan Ag tetap, tetapi perpanjangan putus A mengecil — pembanding A harus pada L0 yang sama.', 'Change the gauge length from 5d0 to 10d0: Rm and Ag stay the same, but the elongation at fracture A decreases — A values must be compared at the same L0.'))
+    tryThis.push(t('Pilih Besi cor: putus tanpa leher dan tanpa leleh jelas, luas di bawah kurva (ketangguhan) sangat kecil.', 'Choose Cast iron: it fractures without a neck or a distinct yield, and the area under the curve (toughness) is very small.'))
+    tryThis.push(t('Turunkan E ke 70 GPa (aluminium): garis elastis jauh lebih landai, regangan leleh tiga kali baja.', 'Lower E to 70 GPa (aluminium): the elastic line is much flatter, and the yield strain is three times that of steel.'))
   } else if (setup === 'siklus') {
     concept.push(
       <>
-        <b>Bongkar elastis:</b> dari titik mana pun di daerah plastis, beban dilepas mengikuti garis lurus berkemiringan E. Regangan elastis σ/E pulih,
-        regangan plastis tetap sebagai <b>regangan permanen</b>.
+        <b>{t('Bongkar elastis:', 'Elastic unloading:')}</b>{' '}
+        {t('dari titik mana pun di daerah plastis, beban dilepas mengikuti garis lurus berkemiringan E. Regangan elastis σ/E pulih, regangan plastis tetap sebagai', 'from any point in the plastic range, the load is removed along a straight line with slope E. The elastic strain σ/E is recovered, while the plastic strain remains as')}{' '}
+        <b>{t('regangan permanen', 'permanent strain')}</b>.
       </>,
       <>
-        <b>Muat ulang</b> mengikuti garis yang sama sampai tegangan sebelumnya, lalu melanjutkan kurva semula. Batas leleh efektif naik — prinsip{' '}
-        <b>pengerasan dingin</b> (cold work) pada baja tarik dingin dan kawat prategang — tetapi sisa perpanjangan sampai putus berkurang.
+        <b>{t('Muat ulang', 'Reloading')}</b>{' '}
+        {t('mengikuti garis yang sama sampai tegangan sebelumnya, lalu melanjutkan kurva semula. Batas leleh efektif naik — prinsip', 'follows the same line up to the previous stress, then continues along the original curve. The effective yield limit rises — the principle of')}{' '}
+        <b>{t('pengerasan dingin', 'cold working')}</b>{' '}
+        {t('(cold work) pada baja tarik dingin dan kawat prategang — tetapi sisa perpanjangan sampai putus berkurang.', 'in cold-drawn steel and prestressing wire — but the remaining elongation to fracture decreases.')}
       </>,
       <>
-        Model ini memakai pengerasan isotropik sederhana: tidak ada efek Bauschinger (leleh tekan lebih rendah setelah tarik) dan tidak ada penuaan regangan
-        (strain ageing) yang memunculkan leleh atas lagi.
+        {t('Model ini memakai pengerasan isotropik sederhana: tidak ada efek Bauschinger (leleh tekan lebih rendah setelah tarik) dan tidak ada penuaan regangan (strain ageing) yang memunculkan leleh atas lagi.', 'This model uses simple isotropic hardening: there is no Bauschinger effect (lower compressive yield after tension) and no strain ageing that brings back the upper yield.')}
       </>,
     )
-    tryThis.push('Tekan "Siklus otomatis" dan perhatikan semua garis bongkar sejajar — kemiringan E tidak berubah oleh deformasi plastis.')
-    tryThis.push('Bongkar di tengah plateau: regangan permanen sudah ada walau tegangan belum naik di atas ReL.')
-    tryThis.push('Bongkar setelah necking: garis bongkar tetap sejajar E, tetapi gaya yang dipulihkan makin kecil.')
+    tryThis.push(t('Tekan "Siklus otomatis" dan perhatikan semua garis bongkar sejajar — kemiringan E tidak berubah oleh deformasi plastis.', 'Press "Auto cycle" and note that all unloading lines are parallel — the slope E is not changed by plastic deformation.'))
+    tryThis.push(t('Bongkar di tengah plateau: regangan permanen sudah ada walau tegangan belum naik di atas ReL.', 'Unload in the middle of the plateau: permanent strain already exists even though the stress has not risen above ReL.'))
+    tryThis.push(t('Bongkar setelah necking: garis bongkar tetap sejajar E, tetapi gaya yang dipulihkan makin kecil.', 'Unload after necking: the unloading line stays parallel to E, but the recovered force becomes smaller.'))
   } else if (setup === 'banding') {
     concept.push(
       <>
-        <b>Kekuatan vs keuletan:</b> baja mutu tinggi punya Rm terbesar tetapi perpanjangan lebih kecil; baja lunak lemah tetapi sangat ulet. Ketangguhan
-        U = luas di bawah kurva = energi per volume yang diserap sampai putus.
+        <b>{t('Kekuatan vs keuletan:', 'Strength vs ductility:')}</b>{' '}
+        {t('baja mutu tinggi punya Rm terbesar tetapi perpanjangan lebih kecil; baja lunak lemah tetapi sangat ulet. Ketangguhan U = luas di bawah kurva = energi per volume yang diserap sampai putus.', 'high-strength steel has the largest Rm but smaller elongation; mild steel is weaker but very ductile. Toughness U = area under the curve = energy absorbed per unit volume up to fracture.')}
       </>,
       <>
-        <b>Rm/Re</b> (rasio kuat tarik terhadap leleh) penting untuk desain gempa: rasio besar berarti sendi plastis dapat menyebar sebelum putus. SNI 2052
-        mensyaratkan ≥ 1,25 untuk tulangan BjTS 420B.
+        <b>Rm/Re</b>{' '}
+        {t('(rasio kuat tarik terhadap leleh) penting untuk desain gempa: rasio besar berarti sendi plastis dapat menyebar sebelum putus. SNI 2052 mensyaratkan ≥ 1,25 untuk tulangan BjTS 420B.', '(ratio of tensile strength to yield) is important for seismic design: a large ratio means plastic hinges can spread before fracture. SNI 2052 requires ≥ 1.25 for BjTS 420B reinforcement.')}
       </>,
       <>
-        <b>Bahan getas</b> (besi cor, beton tarik) putus hampir tanpa regangan plastis: tidak ada peringatan sebelum runtuh, sehingga dirancang dengan
-        faktor keamanan lebih besar.
+        <b>{t('Bahan getas', 'Brittle materials')}</b>{' '}
+        {t('(besi cor, beton tarik) putus hampir tanpa regangan plastis: tidak ada peringatan sebelum runtuh, sehingga dirancang dengan faktor keamanan lebih besar.', '(cast iron, concrete in tension) fracture with almost no plastic strain: there is no warning before failure, so they are designed with larger safety factors.')}
       </>,
     )
-    tryThis.push('Bandingkan BJ 37 dan Mutu tinggi: Rm berlipat dua tetapi batang di panggung jauh lebih pendek setelah putus.')
-    tryThis.push('Perbesar L0/d0 ke 20: semua perpanjangan putus turun — kecuali besi cor, yang tidak punya leher.')
-    tryThis.push('Klik BjTS 420B lalu buka tab Uji Tarik: periksa syarat Rm/Re ≥ 1,25 dari data uji.')
+    tryThis.push(t('Bandingkan BJ 37 dan Mutu tinggi: Rm berlipat dua tetapi batang di panggung jauh lebih pendek setelah putus.', 'Compare BJ 37 and High strength: Rm doubles but the bar on the stage is much shorter after fracture.'))
+    tryThis.push(t('Perbesar L0/d0 ke 20: semua perpanjangan putus turun — kecuali besi cor, yang tidak punya leher.', 'Increase L0/d0 to 20: all elongations at fracture drop — except cast iron, which has no neck.'))
+    tryThis.push(t('Klik BjTS 420B lalu buka tab Uji Tarik: periksa syarat Rm/Re ≥ 1,25 dari data uji.', 'Click BjTS 420B then open the Tensile Test tab: check the Rm/Re ≥ 1.25 requirement from the test data.'))
   } else {
     concept.push(
       <>
-        <b>Beton kuat tekan, lemah tarik.</b> Kuat tekan fc′ diuji dengan silinder 150 × 300 mm umur 28 hari. Kurva naik tak linear (retak mikro antara pasta
-        dan agregat) sampai puncak di ε ≈ 0,002, lalu turun.
+        <b>{t('Beton kuat tekan, lemah tarik.', 'Concrete is strong in compression, weak in tension.')}</b>{' '}
+        {t('Kuat tekan fc′ diuji dengan silinder 150 × 300 mm umur 28 hari. Kurva naik tak linear (retak mikro antara pasta dan agregat) sampai puncak di ε ≈ 0,002, lalu turun.', 'The compressive strength fc′ is tested on 150 × 300 mm cylinders at 28 days. The curve rises nonlinearly (micro-cracking between paste and aggregate) to a peak at ε ≈ 0.002, then descends.')}
       </>,
       <>
-        <b>Modulus elastisitas</b> SNI 2847: Ec = 4700√fc′. Di laboratorium diukur sebagai modulus chord (ASTM C469) antara ε = 50·10⁻⁶ dan 0,4fc′ —
-        sedikit lebih kecil dari kemiringan awal.
+        <b>{t('Modulus elastisitas', 'Elastic modulus')}</b>{' '}
+        {t('SNI 2847: Ec = 4700√fc′. Di laboratorium diukur sebagai modulus chord (ASTM C469) antara ε = 50·10⁻⁶ dan 0,4fc′ — sedikit lebih kecil dari kemiringan awal.', 'SNI 2847: Ec = 4700√fc′. In the laboratory it is measured as the chord modulus (ASTM C469) between ε = 50·10⁻⁶ and 0.4fc′ — slightly smaller than the initial slope.')}
       </>,
       <>
-        <b>Uji tarik belah</b> (Brazil): silinder dibaringkan dan dibebani garis. Teori elastis memberi tarik merata σx = 2P/(πLD) di bidang vertikal,
-        sehingga silinder terbelah dua. Tarik langsung sulit diuji karena jepitan merusak beton.
+        <b>{t('Uji tarik belah', 'Split tension test')}</b>{' '}
+        {t('(Brazil): silinder dibaringkan dan dibebani garis. Teori elastis memberi tarik merata σx = 2P/(πLD) di bidang vertikal, sehingga silinder terbelah dua. Tarik langsung sulit diuji karena jepitan merusak beton.', '(Brazilian): the cylinder is laid on its side and line-loaded. Elastic theory gives uniform tension σx = 2P/(πLD) on the vertical plane, so the cylinder splits in two. Direct tension is hard to test because the grips damage the concrete.')}
       </>,
     )
     if (mode === 'tekan') {
-      tryThis.push('Jalankan uji tekan: titik merah di grafik kanan adalah modulus chord; bandingkan dengan garis Ec = 4700√fc′.')
-      tryThis.push('Naikkan fc′ ke 70 MPa: puncak lebih runcing dan cabang turun lebih curam — beton mutu tinggi lebih getas.')
-      tryThis.push('Bandingkan kurva Popovics (data) dengan parabola Hognestad yang sering dipakai di buku beton bertulang.')
+      tryThis.push(t('Jalankan uji tekan: titik merah di grafik kanan adalah modulus chord; bandingkan dengan garis Ec = 4700√fc′.', 'Run the compression test: the red dot on the right chart is the chord modulus; compare it with the line Ec = 4700√fc′.'))
+      tryThis.push(t('Naikkan fc′ ke 70 MPa: puncak lebih runcing dan cabang turun lebih curam — beton mutu tinggi lebih getas.', 'Raise fc′ to 70 MPa: the peak is sharper and the descending branch steeper — high-strength concrete is more brittle.'))
+      tryThis.push(t('Bandingkan kurva Popovics (data) dengan parabola Hognestad yang sering dipakai di buku beton bertulang.', 'Compare the Popovics curve (data) with the Hognestad parabola often used in reinforced concrete textbooks.'))
     } else {
-      tryThis.push('Jalankan uji belah: fct terukur ≈ 0,56√fc′, hanya sekitar sepersepuluh fc′.')
-      tryThis.push('Lihat grafik kanan: σx konstan di sepanjang diameter, sedangkan σy tekan sangat besar di dekat bilah beban.')
-      tryThis.push('Naikkan fc′ empat kali: kuat tarik hanya naik dua kali (sebanding √fc′).')
+      tryThis.push(t('Jalankan uji belah: fct terukur ≈ 0,56√fc′, hanya sekitar sepersepuluh fc′.', 'Run the splitting test: the measured fct ≈ 0.56√fc′, only about one tenth of fc′.'))
+      tryThis.push(t('Lihat grafik kanan: σx konstan di sepanjang diameter, sedangkan σy tekan sangat besar di dekat bilah beban.', 'See the right chart: σx is constant along the diameter, while the compressive σy is very large near the loading strips.'))
+      tryThis.push(t('Naikkan fc′ empat kali: kuat tarik hanya naik dua kali (sebanding √fc′).', 'Raise fc′ fourfold: the tensile strength only doubles (proportional to √fc′).'))
     }
   }
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         <ul>
           {concept.map((c, i) => (
             <li key={i}>{c}</li>
@@ -1008,7 +1009,7 @@ function Notes({ setup, mode }: { setup: Setup; mode: ConcMode }) {
         </ul>
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
           {tryThis.map((c, i) => (
             <li key={i}>{c}</li>

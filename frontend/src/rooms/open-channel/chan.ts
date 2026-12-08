@@ -1,4 +1,5 @@
 // Fisika Room Open Channel: geometri penampang, Manning, aliran kritis, energi spesifik, fungsi momentum, loncatan hidrolis.
+import { t } from '../../i18n'
 // Satuan SI. y = kedalaman air (m), Q = debit (m³/s).
 
 export const G = 9.81
@@ -201,11 +202,11 @@ export interface Jump {
 }
 
 export function jumpKind(Fr1: number): string {
-  if (Fr1 < 1.7) return 'undular (bergelombang)'
-  if (Fr1 < 2.5) return 'lemah'
-  if (Fr1 < 4.5) return 'berosilasi'
-  if (Fr1 < 9) return 'tetap (stabil)'
-  return 'kuat'
+  if (Fr1 < 1.7) return t('undular (bergelombang)', 'undular')
+  if (Fr1 < 2.5) return t('lemah', 'weak')
+  if (Fr1 < 4.5) return t('berosilasi', 'oscillating')
+  if (Fr1 < 9) return t('tetap (stabil)', 'steady')
+  return t('kuat', 'strong')
 }
 
 export function hydraulicJump(s: Sec, Q: number, y1: number): Jump | null {

@@ -4,6 +4,7 @@ import type { FState } from '../../lab/forced'
 import { fromModal, measureRoof, pushShape, shapeRoof, steadyModal, steadyRel, stepModal, toModal, type Modes } from '../../lab/mdof'
 import { drawPlot, PlotScale, type Sample } from '../../lab/plot'
 import { C } from '../../lab/theme'
+import { t } from '../../i18n'
 import { Check, Segmented, Slider } from '../../ui/controls'
 import { drawFreq, rAt, type FreqLayout, type Point } from './freq'
 import { defaults, masses, modesOf, parseQuery, RANGES, SETUPS, stiffnesses, STORY_H, toQuery, type Params, type Setup } from './model'
@@ -326,7 +327,7 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
         const { w: cw, h: ch, ctx } = fitCanvas(pc)
         const extra: { samples: Sample[]; color: string; dash?: number[]; label: string }[] = []
         if (L.show.floors)
-          for (let j = n - 2; j >= 0; j--) extra.push({ samples: hist.current[j] ?? [], color: FLOOR_COLORS[j % 4], label: `lt ${j + 1}` })
+          for (let j = n - 2; j >= 0; j--) extra.push({ samples: hist.current[j] ?? [], color: FLOOR_COLORS[j % 4], label: t(`lt ${j + 1}`, `fl ${j + 1}`) })
         if (L.setup === 'tanah' && L.show.ground) extra.push({ samples: histG.current, color: C.orange, dash: [6, 4], label: 'ug' })
         drawPlot(
           ctx,
@@ -339,7 +340,7 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
             factor: 100,
             unit: 'cm',
             name: 'u',
-            mainLabel: 'atap',
+            mainLabel: t('atap', 'roof'),
             peaks: [],
             showAmplitude: false,
             showPeriod: false,
@@ -443,15 +444,15 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
           ← Lobby
         </a>
         <span className="crumb-path">
-          Zone Getaran &amp; Dinamika › <b>Room Shear Building</b>
+          {t('Zone Getaran & Dinamika', 'Zone Vibration & Dynamics')} › <b>Room Shear Building</b>
         </span>
         <Segmented value={setup} options={SETUPS.map((s) => ({ id: s.id, label: s.label, title: s.hint }))} onChange={setSetup} />
         <button
           className="btn ghost sm"
           onClick={() => navigator.clipboard?.writeText(location.href)}
-          title="Salin tautan eksperimen ini (parameter tersimpan di URL)"
+          title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy the link to this experiment (parameters are stored in the URL)')}
         >
-          Salin tautan
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -467,17 +468,17 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
               onPointerUp={onUp}
               onPointerCancel={onUp}
             />
-            <div className="stage-tip wide-only">Tarik pelat lantai ke samping lalu lepaskan.</div>
+            <div className="stage-tip wide-only">{t('Tarik pelat lantai ke samping lalu lepaskan.', 'Drag a floor slab sideways, then release.')}</div>
             <div className="stage-live">
               <span>t = {read.t.toFixed(2)} s</span>
-              <span>u atap = {fmtCm(read.roof)}</span>
-              {ground && <span style={{ color: read.steady ? 'var(--green)' : 'var(--orange)' }}>{read.steady ? 'tunak ✓' : 'transien…'}</span>}
+              <span>{t('u atap', 'u roof')} = {fmtCm(read.roof)}</span>
+              {ground && <span style={{ color: read.steady ? 'var(--green)' : 'var(--orange)' }}>{read.steady ? t('tunak ✓', 'steady ✓') : t('transien…', 'transient…')}</span>}
             </div>
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>Mode getar — klik untuk menggetarkan satu mode</b>
-              <small style={{ color: 'var(--mute)' }}>animasi diperlambat, rasio frekuensi dipertahankan</small>
+              <b>{t('Mode getar — klik untuk menggetarkan satu mode', 'Vibration modes — click to excite one mode')}</b>
+              <small style={{ color: 'var(--mute)' }}>{t('animasi diperlambat, rasio frekuensi dipertahankan', 'animation slowed down, frequency ratios preserved')}</small>
             </div>
             <canvas
               ref={modesRef}
@@ -491,10 +492,10 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>Simpangan relatif terhadap waktu</b>
+              <b>{t('Simpangan relatif terhadap waktu', 'Relative displacement vs time')}</b>
               <div className="plot-opts">
-                <Check label="Lantai bawah" checked={show.floors} onChange={(v) => setShow({ ...show, floors: v })} />
-                {ground && <Check label="Gerak tanah" checked={show.ground} onChange={(v) => setShow({ ...show, ground: v })} />}
+                <Check label={t('Lantai bawah', 'Lower floors')} checked={show.floors} onChange={(v) => setShow({ ...show, floors: v })} />
+                {ground && <Check label={t('Gerak tanah', 'Ground motion')} checked={show.ground} onChange={(v) => setShow({ ...show, ground: v })} />}
               </div>
             </div>
             <canvas ref={plotRef} className="plot" />
@@ -502,8 +503,8 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
           {ground && (
             <div className="card plot-card">
               <div className="plot-head">
-                <b>Respons frekuensi — amplitudo tunak u₀/ug₀ tiap lantai</b>
-                <small style={{ color: 'var(--mute)' }}>geser untuk memilih ω</small>
+                <b>{t('Respons frekuensi — amplitudo tunak u₀/ug₀ tiap lantai', 'Frequency response — steady-state amplitude u₀/ug₀ of each floor')}</b>
+                <small style={{ color: 'var(--mute)' }}>{t('geser untuk memilih ω', 'drag to choose ω')}</small>
               </div>
               <canvas
                 ref={freqRef}
@@ -524,37 +525,37 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
 
         <aside className="side-col">
           <div className="card">
-            <h3>Gedung</h3>
-            <Slider label="Jumlah lantai" symbol="N" unit="" value={p.N} {...RANGES.N} onChange={set('N')} />
-            <Slider label="Massa per lantai" symbol="m" unit="ton" value={p.m} {...RANGES.m} onChange={set('m')} />
-            <Slider label="Kekakuan tingkat" symbol="k" unit="kN/m" value={p.k} {...RANGES.k} onChange={set('k')} hint="k = Σ 12EI/h³ kolom satu tingkat" />
+            <h3>{t('Gedung', 'Building')}</h3>
+            <Slider label={t('Jumlah lantai', 'Number of floors')} symbol="N" unit="" value={p.N} {...RANGES.N} onChange={set('N')} />
+            <Slider label={t('Massa per lantai', 'Mass per floor')} symbol="m" unit="ton" value={p.m} {...RANGES.m} onChange={set('m')} />
+            <Slider label={t('Kekakuan tingkat', 'Storey stiffness')} symbol="k" unit="kN/m" value={p.k} {...RANGES.k} onChange={set('k')} hint={t('k = Σ 12EI/h³ kolom satu tingkat', 'k = Σ 12EI/h³ of the columns in one storey')} />
             <Slider
-              label="Kekakuan tingkat dasar"
+              label={t('Kekakuan tingkat dasar', 'Ground storey stiffness')}
               symbol="k₁/k"
               unit=""
               value={p.a1}
               {...RANGES.a1}
               onChange={set('a1')}
-              hint={p.a1 < 0.7 ? 'lantai lunak (soft story)!' : undefined}
+              hint={p.a1 < 0.7 ? t('lantai lunak (soft story)!', 'soft storey!') : undefined}
             />
-            <Slider label="Massa atap" symbol="m_atap/m" unit="" value={p.mr} {...RANGES.mr} onChange={set('mr')} />
-            <Slider label="Rasio redaman" symbol="ζ" unit="" value={p.z} {...RANGES.z} onChange={set('z')} hint="sama untuk semua mode (redaman klasik)" />
+            <Slider label={t('Massa atap', 'Roof mass')} symbol="m_atap/m" unit="" value={p.mr} {...RANGES.mr} onChange={set('mr')} />
+            <Slider label={t('Rasio redaman', 'Damping ratio')} symbol="ζ" unit="" value={p.z} {...RANGES.z} onChange={set('z')} hint={t('sama untuk semua mode (redaman klasik)', 'same for all modes (classical damping)')} />
             <div className="btn-row">
               <button className="btn ghost sm" onClick={() => setP({ ...p, a1: 0.3 })}>
-                Lantai lunak
+                {t('Lantai lunak', 'Soft storey')}
               </button>
               <button className="btn ghost sm" onClick={() => setP({ ...defaults(), f: p.f, ug: p.ug })}>
-                Bawaan
+                {t('Bawaan', 'Default')}
               </button>
             </div>
           </div>
 
           {ground ? (
             <div className="card">
-              <h3>Gerak tanah</h3>
-              <Slider label="Frekuensi" symbol="f" unit="Hz" value={p.f} {...RANGES.f} onChange={set('f')} hint={`ω/ω₁ = ${r.toFixed(3)}`} />
+              <h3>{t('Gerak tanah', 'Ground motion')}</h3>
+              <Slider label={t('Frekuensi', 'Frequency')} symbol="f" unit="Hz" value={p.f} {...RANGES.f} onChange={set('f')} hint={`ω/ω₁ = ${r.toFixed(3)}`} />
               <Slider
-                label="Amplitudo tanah"
+                label={t('Amplitudo tanah', 'Ground amplitude')}
                 symbol="ug₀"
                 unit="cm"
                 value={Number((p.ug * 100).toFixed(1))}
@@ -565,7 +566,7 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
               />
               <div className="btn-row">
                 {md.w.map((wn, k) => (
-                  <button key={k} className="btn ghost sm" onClick={() => setF(wn / (2 * Math.PI))} title={`Resonansi mode ${k + 1}`}>
+                  <button key={k} className="btn ghost sm" onClick={() => setF(wn / (2 * Math.PI))} title={t(`Resonansi mode ${k + 1}`, `Resonance of mode ${k + 1}`)}>
                     f = f{k + 1}
                   </button>
                 ))}
@@ -573,67 +574,67 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
             </div>
           ) : (
             <div className="card">
-              <h3>Getarkan</h3>
+              <h3>{t('Getarkan', 'Excite')}</h3>
               <div className="btn-row">
                 {md.w.map((_, k) => (
                   <button key={k} className={`btn sm ${activeMode === k ? 'primary' : 'ghost'}`} onClick={() => exciteMode(k)}>
-                    Mode {k + 1}
+                    {t('Mode', 'Mode')} {k + 1}
                   </button>
                 ))}
               </div>
               <div className="btn-row">
-                <button className="btn ghost sm" onClick={pushRoof} title="Lendutan statis akibat gaya lateral di atap, lalu dilepas">
-                  Dorong atap
+                <button className="btn ghost sm" onClick={pushRoof} title={t('Lendutan statis akibat gaya lateral di atap, lalu dilepas', 'Static deflection from a lateral force at the roof, then released')}>
+                  {t('Dorong atap', 'Push roof')}
                 </button>
-                <button className="btn ghost sm" onClick={kickGround} title="Tanah tersentak (impuls kecepatan): semua mode ikut bergetar">
-                  Sentak tanah
+                <button className="btn ghost sm" onClick={kickGround} title={t('Tanah tersentak (impuls kecepatan): semua mode ikut bergetar', 'Ground jerk (velocity impulse): all modes vibrate')}>
+                  {t('Sentak tanah', 'Jerk ground')}
                 </button>
               </div>
             </div>
           )}
 
           <div className="card">
-            <h3>Kontrol</h3>
+            <h3>{t('Kontrol', 'Controls')}</h3>
             <div className="btn-row">
               <button className="btn primary sm" onClick={() => setRunning(!running)}>
-                {running ? '❚❚ Jeda' : '▶ Jalan'}
+                {running ? t('❚❚ Jeda', '❚❚ Pause') : t('▶ Jalan', '▶ Run')}
               </button>
               <button className="btn ghost sm" onClick={() => restart(false)}>
-                ⟲ Dari diam
+                {t('⟲ Dari diam', '⟲ From rest')}
               </button>
               {ground && (
-                <button className="btn ghost sm" onClick={() => restart(true)} title="Langsung pada keadaan tunak">
-                  Mulai tunak
+                <button className="btn ghost sm" onClick={() => restart(true)} title={t('Langsung pada keadaan tunak', 'Start directly in steady state')}>
+                  {t('Mulai tunak', 'Start steady')}
                 </button>
               )}
-              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Kecepatan">
+              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label={t('Kecepatan', 'Speed')}>
                 <option value={1}>1×</option>
-                <option value={0.5}>0,5×</option>
-                <option value={0.25}>0,25×</option>
-                <option value={0.1}>0,1×</option>
+                <option value={0.5}>{t('0,5×', '0.5×')}</option>
+                <option value={0.25}>{t('0,25×', '0.25×')}</option>
+                <option value={0.1}>{t('0,1×', '0.1×')}</option>
               </select>
             </div>
             {ground && (
               <div className="btn-row">
-                <button className="btn ghost sm" disabled={sweeping || p.z === 0} onClick={sweep} title="Simulasikan banyak ω sampai tunak dan plot amplitudo atap">
-                  {sweeping ? 'Menyapu…' : 'Sapu frekuensi'}
+                <button className="btn ghost sm" disabled={sweeping || p.z === 0} onClick={sweep} title={t('Simulasikan banyak ω sampai tunak dan plot amplitudo atap', 'Simulate many ω values until steady state and plot the roof amplitude')}>
+                  {sweeping ? t('Menyapu…', 'Sweeping…') : t('Sapu frekuensi', 'Sweep frequency')}
                 </button>
                 <button className="btn ghost sm" onClick={() => setPoints([])} disabled={!points.length}>
-                  Hapus titik ({points.length})
+                  {t('Hapus titik', 'Clear points')} ({points.length})
                 </button>
               </div>
             )}
           </div>
 
           <div className="card">
-            <h3>Mode getar (teori)</h3>
+            <h3>{t('Mode getar (teori)', 'Vibration modes (theory)')}</h3>
             <table className="readout">
               <tbody>
                 <tr>
                   <th>Mode</th>
                   <th>T (s)</th>
                   <th>f (Hz)</th>
-                  <th>Γ·φ atap</th>
+                  <th>{t('Γ·φ atap', 'Γ·φ roof')}</th>
                   <th>Mₑ</th>
                 </tr>
                 {md.w.map((wn, k) => (
@@ -648,7 +649,7 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
               </tbody>
             </table>
             <p className="slider-hint" style={{ marginTop: 6 }}>
-              Bentuk mode (atap = 1):{' '}
+              {t('Bentuk mode (atap = 1):', 'Mode shape (roof = 1):')}{' '}
               {md.w.map((_, k) => (
                 <span key={k}>
                   <b>φ{k + 1}</b> = [{shapeRoof(md, k).map((v) => v.toFixed(2)).join(', ')}]{k < n - 1 ? ' · ' : ''}
@@ -658,35 +659,35 @@ export default function ShearBuildingRoom({ query, onQuery }: { query: string; o
           </div>
 
           <div className="card">
-            <h3>Terukur</h3>
+            <h3>{t('Terukur', 'Measured')}</h3>
             <table className="readout">
               <tbody>
                 <tr>
-                  <th>T atap terukur</th>
+                  <th>{t('T atap terukur', 'Measured roof T')}</th>
                   <td>{read.T ? `${read.T.toFixed(3)} s` : '—'}</td>
-                  <th>{ground ? 'u₀ atap terukur' : 'Puncak atap'}</th>
+                  <th>{ground ? t('u₀ atap terukur', 'Measured roof u₀') : t('Puncak atap', 'Roof peak')}</th>
                   <td>{read.A !== null ? fmtCm(read.A) : '—'}</td>
                 </tr>
                 {ground && steadyAmp && (
                   <tr>
-                    <th>u₀ atap teori</th>
+                    <th>{t('u₀ atap teori', 'Theoretical roof u₀')}</th>
                     <td>{Number.isFinite(steadyAmp[n - 1]) ? fmtCm(steadyAmp[n - 1]) : '∞'}</td>
-                    <th>Rasio u₀/ug₀</th>
+                    <th>{t('Rasio u₀/ug₀', 'Ratio u₀/ug₀')}</th>
                     <td>{read.A !== null ? (read.A / p.ug).toFixed(2) : '—'}</td>
                   </tr>
                 )}
                 <tr>
-                  <th>Drift maks</th>
+                  <th>{t('Drift maks', 'Max drift')}</th>
                   <td>
-                    {maxDriftJ >= 0 ? `${((maxDrift / STORY_H) * 100).toFixed(2)}%` : '—'} <small>{maxDriftJ >= 0 ? `tingkat ${maxDriftJ + 1}` : ''}</small>
+                    {maxDriftJ >= 0 ? `${((maxDrift / STORY_H) * 100).toFixed(2)}%` : '—'} <small>{maxDriftJ >= 0 ? t(t(`tingkat ${maxDriftJ + 1}`, `storey ${maxDriftJ + 1}`), `storey ${maxDriftJ + 1}`) : ''}</small>
                   </td>
-                  <th>Geser dasar maks</th>
+                  <th>{t('Geser dasar maks', 'Max base shear')}</th>
                   <td>{read.drift.length ? `${((k1 * read.drift[0]) / 1000).toFixed(1)} kN` : '—'}</td>
                 </tr>
               </tbody>
             </table>
             <p className="slider-hint" style={{ marginTop: 6 }}>
-              Drift = selisih simpangan dua lantai berurutan / tinggi tingkat ({STORY_H} m). Selubung maks direset setiap parameter berubah.
+              {t('Drift = selisih simpangan dua lantai berurutan / tinggi tingkat', 'Drift = difference in displacement of two consecutive floors / storey height')} ({STORY_H} m). {t('Selubung maks direset setiap parameter berubah.', 'The max envelope resets whenever a parameter changes.')}
             </p>
           </div>
         </aside>
@@ -709,46 +710,43 @@ function Notes({ p, md, ground }: { p: Params; md: Modes; ground: boolean }) {
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         <ul>
           <li>
-            <b>Bangunan geser:</b> pelat lantai dianggap kaku dan memusatkan massa; kolom hanya melentur (ujung jepit) sehingga tiap tingkat
-            berperilaku seperti pegas geser k. Persamaan gerak: <code>M·ü + C·u̇ + K·u = −M·1·üg</code>, dengan K tridiagonal.
+            <b>{t('Bangunan geser:', 'Shear building:')}</b>{t(' pelat lantai dianggap kaku dan memusatkan massa; kolom hanya melentur (ujung jepit) sehingga tiap tingkat berperilaku seperti pegas geser k. Persamaan gerak: ', ' floor slabs are assumed rigid and lump the mass; columns only bend (fixed ends) so each storey behaves like a shear spring k. Equation of motion: ')}<code>M·ü + C·u̇ + K·u = −M·1·üg</code>{t(', dengan K tridiagonal.', ', with K tridiagonal.')}
           </li>
           <li>
-            <b>Mode getar:</b> solusi K·φ = ω²·M·φ memberi {n} frekuensi alami dan bentuk mode. Mode n punya n − 1 titik balik arah (simpul).
-            Gedung yang digetarkan tepat dalam satu bentuk mode bergetar selamanya dalam bentuk itu, pada periode Tn-nya.
+            <b>{t('Mode getar:', 'Vibration modes:')}</b> {t(`solusi K·φ = ω²·M·φ memberi ${n} frekuensi alami dan bentuk mode. Mode n punya n − 1 titik balik arah (simpul). Gedung yang digetarkan tepat dalam satu bentuk mode bergetar selamanya dalam bentuk itu, pada periode Tn-nya.`, `the solution of K·φ = ω²·M·φ gives ${n} natural frequencies and mode shapes. Mode n has n − 1 sign changes (nodes). A building excited exactly in one mode shape vibrates forever in that shape, at its period Tn.`)}
           </li>
           <li>
-            <b>Superposisi modal:</b> gerakan apa pun = jumlah mode, u = Σ φn·qn(t); tiap qn adalah SDOF tersendiri (Room Spring/Resonance).
+            <b>{t('Superposisi modal:', 'Modal superposition:')}</b>{t(' gerakan apa pun = jumlah mode, u = Σ φn·qn(t); tiap qn adalah SDOF tersendiri (Room Spring/Resonance).', ' any motion = a sum of modes, u = Σ φn·qn(t); each qn is its own SDOF system (Room Spring/Resonance).')}
           </li>
           <li>
-            <b>Massa efektif</b> Mₑ = Γn² menunjukkan porsi massa yang “ikut” di tiap mode akibat gerak tanah. Di sini mode 1 = {m1.toFixed(1)}%.
-            SNI 1726 meminta jumlah ragam ≥ 90% massa.
+            <b>{t('Massa efektif', 'Effective mass')}</b> {t(`Mₑ = Γn² menunjukkan porsi massa yang “ikut” di tiap mode akibat gerak tanah. Di sini mode 1 = ${m1.toFixed(1)}%. SNI 1726 meminta jumlah ragam ≥ 90% massa.`, `Mₑ = Γn² shows the portion of mass that “participates” in each mode under ground motion. Here mode 1 = ${m1.toFixed(1)}%. SNI 1726 requires the number of modes to capture ≥ 90% of the mass.`)}
           </li>
           {ground && (
             <li>
-              <b>Gerak tanah harmonik:</b> resonansi terjadi di setiap ωn; puncak pada mode tinggi lebih kecil karena Γn dan Mₑ-nya kecil.
+              <b>{t('Gerak tanah harmonik:', 'Harmonic ground motion:')}</b>{t(' resonansi terjadi di setiap ωn; puncak pada mode tinggi lebih kecil karena Γn dan Mₑ-nya kecil.', ' resonance occurs at every ωn; peaks at higher modes are smaller because their Γn and Mₑ are small.')}
             </li>
           )}
         </ul>
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
-          <li>Klik Mode 2 di panel mode: lantai atas dan bawah bergerak berlawanan. T terukur di atap = T₂ teori.</li>
-          <li>Tarik pelat atap lalu lepas: gerakan didominasi mode 1, dengan “riak” kecil dari mode lain.</li>
-          <li>Klik “Lantai lunak” (k₁ = 0,3k): mode 1 terpusat di tingkat dasar, drift tingkat 1 melonjak — mekanisme runtuh soft story.</li>
-          <li>Tambah jumlah lantai: T₁ naik kira-kira sebanding N (rumus praktis T ≈ 0,1·N detik untuk rangka momen).</li>
+          <li>{t('Klik Mode 2 di panel mode: lantai atas dan bawah bergerak berlawanan. T terukur di atap = T₂ teori.', 'Click Mode 2 in the mode panel: the upper and lower floors move in opposite directions. The measured roof T = theoretical T₂.')}</li>
+          <li>{t('Tarik pelat atap lalu lepas: gerakan didominasi mode 1, dengan “riak” kecil dari mode lain.', 'Drag the roof slab and release: the motion is dominated by mode 1, with small “ripples” from other modes.')}</li>
+          <li>{t('Klik “Lantai lunak” (k₁ = 0,3k): mode 1 terpusat di tingkat dasar, drift tingkat 1 melonjak — mekanisme runtuh soft story.', 'Click “Soft storey” (k₁ = 0.3k): mode 1 concentrates in the ground storey and the storey 1 drift jumps — the soft-storey collapse mechanism.')}</li>
+          <li>{t('Tambah jumlah lantai: T₁ naik kira-kira sebanding N (rumus praktis T ≈ 0,1·N detik untuk rangka momen).', 'Add floors: T₁ increases roughly in proportion to N (rule of thumb T ≈ 0.1·N seconds for moment frames).')}</li>
           {ground ? (
             <>
-              <li>Klik “f = f1”, lalu “f = f2”: bentuk selubung (profil kanan) berubah mengikuti bentuk mode yang beresonansi.</li>
-              <li>“Sapu frekuensi”: titik hijau hasil simulasi jatuh di kurva atap, dengan {n} puncak resonansi.</li>
+              <li>{t('Klik “f = f1”, lalu “f = f2”: bentuk selubung (profil kanan) berubah mengikuti bentuk mode yang beresonansi.', 'Click “f = f1”, then “f = f2”: the envelope shape (right profile) changes to follow the resonating mode shape.')}</li>
+              <li>{t(`“Sapu frekuensi”: titik hijau hasil simulasi jatuh di kurva atap, dengan ${n} puncak resonansi.`, `“Sweep frequency”: the green simulation points fall on the roof curve, with ${n} resonance peaks.`)}</li>
             </>
           ) : (
-            <li>Atur ζ = 0 dan getarkan Mode 1: energi tidak pernah pindah ke mode lain (ortogonalitas mode).</li>
+            <li>{t('Atur ζ = 0 dan getarkan Mode 1: energi tidak pernah pindah ke mode lain (ortogonalitas mode).', 'Set ζ = 0 and excite Mode 1: energy never transfers to other modes (mode orthogonality).')}</li>
           )}
-          {p.mr < 0.5 && <li>Massa atap kecil (seperti menara/penthouse ringan): perhatikan efek cambuk (whiplash) di mode tinggi.</li>}
+          {p.mr < 0.5 && <li>{t('Massa atap kecil (seperti menara/penthouse ringan): perhatikan efek cambuk (whiplash) di mode tinggi.', 'Small roof mass (like a light tower/penthouse): note the whiplash effect in higher modes.')}</li>}
         </ol>
       </div>
     </div>

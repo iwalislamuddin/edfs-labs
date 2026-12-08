@@ -2,6 +2,7 @@
 import { arrow, dashpot, hatchH, hatchV, refLineV, roundRect, spring } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import type { Setup } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -106,7 +107,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     ctx.stroke()
     // label di badan meja (ikut bergerak)
     ctx.font = FONT_B
-    const lab = 'meja getar  ug(t)'
+    const lab = t('meja getar  ug(t)', 'shake table  ug(t)')
     const lw = ctx.measureText(lab).width
     const lx = w - 24 - lw + dx
     ctx.fillStyle = '#e9e6dc'
@@ -175,7 +176,7 @@ function drawPhasor(ctx: Ctx, cx: number, cy: number, r: number, o: StageInput) 
   ctx.textAlign = 'center'
   ctx.textBaseline = 'bottom'
   ctx.fillStyle = C.mute
-  ctx.fillText('fasor tunak', cx, cy - r - 8)
+  ctx.fillText(t('fasor tunak', 'steady-state phasor'), cx, cy - r - 8)
   ctx.textBaseline = 'top'
   ctx.fillStyle = C.orange
   ctx.textAlign = 'right'

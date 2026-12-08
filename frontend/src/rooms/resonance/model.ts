@@ -1,5 +1,6 @@
 // Model Room Resonance: setup + parameter → sistem SDOF dengan eksitasi harmonik.
 import { phase, phaseTR, Rd, TR, type Excite, type Forced } from './physics'
+import { t } from '../../i18n'
 
 export type Setup = 'gaya' | 'dasar'
 
@@ -13,8 +14,8 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'gaya', label: 'Gaya Harmonik', hint: 'gaya p₀·sin ωt bekerja langsung pada massa (mesin, angin berkala)' },
-  { id: 'dasar', label: 'Eksitasi Dasar', hint: 'tanah/meja getar bergerak ug₀·sin ωt (gempa, lalu lintas)' },
+  { id: 'gaya', label: t('Gaya Harmonik', 'Harmonic Force'), hint: t('gaya p₀·sin ωt bekerja langsung pada massa (mesin, angin berkala)', 'force p₀·sin ωt acting directly on the mass (machinery, periodic wind)') },
+  { id: 'dasar', label: t('Eksitasi Dasar', 'Base Excitation'), hint: t('tanah/meja getar bergerak ug₀·sin ωt (gempa, lalu lintas)', 'ground/shake table moves as ug₀·sin ωt (earthquake, traffic)') },
 ]
 
 export const excite = (s: Setup): Excite => (s === 'gaya' ? 'force' : 'base')

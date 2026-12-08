@@ -3,6 +3,7 @@ import { C } from '../../lab/theme'
 import { elasticaRatio, elasticaTheory, fitLine, imperfectTheory, pcr, perry, sniFcr, sniLimit, SUPPORTS, type Support } from './buckling'
 import { fmt } from './stage'
 import { chart, type Dot, type Series } from '../../lab/chart'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -57,12 +58,12 @@ function eulerChart(ctx: Ctx, w: number, h: number, st: ChartState) {
   chart(ctx, 0, 0, w, h, {
     x: [0, xMax],
     y: [0, yMax],
-    xlabel: 'panjang kolom L (m)',
+    xlabel: t('panjang kolom L (m)', 'column length L (m)'),
     ylabel: 'Pcr (kN)',
     series,
     vmarks: [{ v: Lm, color: C.mute }],
     hmarks: [
-      { v: squash, color: C.mute, label: `A·fy = ${fmt(squash, 0)} kN (leleh penampang)` },
+      { v: squash, color: C.mute, label: t(`A·fy = ${fmt(squash, 0)} kN (leleh penampang)`, `A·fy = ${fmt(squash, 0)} kN (section yield)`) },
       ...(st.P > 0 ? [{ v: st.P / 1e3, color: C.orange, label: `P = ${fmt(st.P / 1e3, 1)} kN` }] : []),
     ],
     dots,
@@ -86,15 +87,15 @@ function imperfChart(ctx: Ctx, w: number, h: number, st: ChartState) {
   const dMax = Math.max(1, ...ds, (st.e0 + st.e) * 12) * 1.05
   const dots: Dot[] = st.pts.map((q) => ({ x: q.d, y: q.P / 1e3, color: C.green, r: 3.5 }))
   chart(ctx, 0, 0, cw, ch, {
-    title: 'Beban – lendutan tambahan',
+    title: t('Beban – lendutan tambahan', 'Load – additional deflection'),
     x: [0, dMax],
     y: [0, P1 * 1.15],
     xlabel: 'δ (mm)',
     ylabel: 'P (kN)',
-    series: [{ pts: th, color: C.navy, label: 'teori' }],
+    series: [{ pts: th, color: C.navy, label: t('teori', 'theory') }],
     hmarks: [
       { v: P1, color: C.red, label: `Pcr = ${fmt(P1, 1)} kN` },
-      ...(st.Py ? [{ v: st.Py / 1e3, color: C.orange, label: `leleh pertama ${fmt(st.Py / 1e3, 1)} kN` }] : []),
+      ...(st.Py ? [{ v: st.Py / 1e3, color: C.orange, label: t(`leleh pertama ${fmt(st.Py / 1e3, 1)} kN`, `first yield ${fmt(st.Py / 1e3, 1)} kN`) }] : []),
     ],
     dots: [...dots, { x: 0, y: st.P / 1e3, color: C.orange, r: 4 }],
   })
@@ -107,12 +108,12 @@ function imperfChart(ctx: Ctx, w: number, h: number, st: ChartState) {
   const yM = Math.max(1, ...ys) * 1.15
   const line: [number, number][] = f ? [[0, f.b], [xM, f.a * xM + f.b]] : []
   chart(ctx, wide ? cw : 0, wide ? 0 : ch, cw, ch, {
-    title: f ? `Southwell: kemiringan = Pcr ≈ ${fmt(f.a, 1)} kN` : 'Southwell (δ terhadap δ/P) — jalankan uji tekan',
+    title: f ? t(`Southwell: kemiringan = Pcr ≈ ${fmt(f.a, 1)} kN`, `Southwell: slope = Pcr ≈ ${fmt(f.a, 1)} kN`) : t('Southwell (δ terhadap δ/P) — jalankan uji tekan', 'Southwell (δ vs δ/P) — run the compression test'),
     x: [0, xM],
     y: [Math.min(0, f ? f.b : 0), yM],
     xlabel: 'δ/P (mm/kN)',
     ylabel: 'δ (mm)',
-    series: [{ pts: line, color: C.red, label: f ? 'garis kuadrat terkecil' : undefined, dash: [6, 4] }],
+    series: [{ pts: line, color: C.red, label: f ? t('garis kuadrat terkecil', 'least-squares line') : undefined, dash: [6, 4] }],
     dots: use.map((_, i) => ({ x: xs[i], y: ys[i], color: C.green, r: 3.5 })),
   })
 }
@@ -137,7 +138,7 @@ function curveChart(ctx: Ctx, w: number, h: number, st: ChartState) {
   chart(ctx, 0, 0, w, h, {
     x: [0, xMax],
     y: [0, st.fy * 1.2],
-    xlabel: 'kelangsingan KL/r',
+    xlabel: t('kelangsingan KL/r', 'slenderness KL/r'),
     ylabel: 'σ (MPa)',
     series: [
       { pts: eu, color: C.mute, label: 'Euler π²E/(KL/r)²', dash: [6, 4] },
@@ -147,7 +148,7 @@ function curveChart(ctx: Ctx, w: number, h: number, st: ChartState) {
     ],
     vmarks: [
       { v: sniLimit(st.E, st.fy), color: C.orange, label: '4,71√(E/fy)' },
-      { v: 200, color: C.red, label: 'batas 200' },
+      { v: 200, color: C.red, label: t('batas 200', 'limit 200') },
     ],
     hmarks: [{ v: st.fy, color: C.mute, label: `fy = ${fmt(st.fy, 0)} MPa` }],
     dots: [{ x: lam, y: cur.Fcr, color: C.orange, r: 5, label: `KL/r = ${fmt(lam, 1)} · Fcr = ${fmt(cur.Fcr, 0)} MPa` }],
@@ -169,17 +170,17 @@ function elasticaChart(ctx: Ctx, w: number, h: number, st: ChartState) {
   if (st.ela && st.ela.d > 0) {
     dots.push({ x: st.ela.d, y: st.ratio, color: C.orange, r: 5, label: 'δ/L (RK4)' })
     dots.push({ x: st.ela.short, y: st.ratio, color: C.green, r: 5, label: 'Δ/L (RK4)' })
-  } else dots.push({ x: 0, y: st.ratio, color: C.orange, r: 5, label: st.ratio < 1 ? 'lurus (stabil)' : '' })
+  } else dots.push({ x: 0, y: st.ratio, color: C.orange, r: 5, label: st.ratio < 1 ? t('lurus (stabil)', 'straight (stable)') : '' })
   chart(ctx, 0, 0, w, h, {
     x: [0, st.sup === 'jepit-bebas' ? 2 : 1.4],
     y: [0, Math.max(3, st.ratio + 0.3)],
-    xlabel: 'lendutan δ/L · perpendekan Δ/L',
+    xlabel: t('lendutan δ/L · perpendekan Δ/L', 'deflection δ/L · shortening Δ/L'),
     ylabel: 'P/Pcr',
     series: [
-      { pts: dpts, color: C.orange, label: 'δ/L (eliptik)' },
-      { pts: spts, color: C.green, label: 'Δ/L (eliptik)' },
+      { pts: dpts, color: C.orange, label: t('δ/L (eliptik)', 'δ/L (elliptic)') },
+      { pts: spts, color: C.green, label: t('Δ/L (eliptik)', 'Δ/L (elliptic)') },
     ],
-    hmarks: [{ v: 1, color: C.mute, label: 'teori linear: netral di Pcr' }],
+    hmarks: [{ v: 1, color: C.mute, label: t('teori linear: netral di Pcr', 'linear theory: neutral at Pcr') }],
     dots,
   })
 }

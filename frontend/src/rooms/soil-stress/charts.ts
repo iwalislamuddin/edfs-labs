@@ -1,4 +1,5 @@
 // Grafik Room Soil Stress (di bawah panggung).
+import { t } from '../../i18n'
 import { chart, type Dot, type Series } from '../../lab/chart'
 import { C } from '../../lab/theme'
 import { sigApprox, sigmaEff, sigmaZ, type LoadSpec, type Profile } from './stress'
@@ -29,8 +30,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     chart(ctx, 0, 0, w, h, {
       x: [0, 15],
       y: [0, ymax],
-      xlabel: 'kedalaman muka air tanah zw (m)',
-      ylabel: `σ′ pada z = ${i.p.z} m (kPa)`,
+      xlabel: t('kedalaman muka air tanah zw (m)', 'groundwater depth zw (m)'),
+      ylabel: t(`σ′ pada z = ${i.p.z} m (kPa)`, `σ′ at z = ${i.p.z} m (kPa)`),
       series: [{ pts, color: C.green, label: 'σ′(zw)', width: 2.5 }],
       vmarks: [{ v: i.p.z, color: C.mute, label: 'z' }],
       dots,
@@ -49,15 +50,15 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     return o
   }
   const ex = mk((z) => sigmaZ(spec, 0, z))
-  const s1: Series[] = [{ pts: ex, color: C.navy, label: 'eksak (Boussinesq)', width: 2.5 }]
+  const s1: Series[] = [{ pts: ex, color: C.navy, label: t('eksak (Boussinesq)', 'exact (Boussinesq)'), width: 2.5 }]
   const ap = sigApprox(spec, 1)
-  if (ap !== null) s1.push({ pts: mk((z) => sigApprox(spec, z)), color: C.orange, label: 'sebaran 2:1', width: 2, dash: [6, 4] })
+  if (ap !== null) s1.push({ pts: mk((z) => sigApprox(spec, z)), color: C.orange, label: t('sebaran 2:1', '2:1 spread'), width: 2, dash: [6, 4] })
   const ymax = Math.max(...ex.map((q) => q[1]), 1) * 1.1
   chart(ctx, 0, 0, wl, h, {
     x: [0, zmax],
     y: [0, ymax],
-    xlabel: 'kedalaman z di bawah sumbu (m)',
-    ylabel: 'Δσz di sumbu (kPa)',
+    xlabel: t('kedalaman z di bawah sumbu (m)', 'depth z below axis (m)'),
+    ylabel: t('Δσz di sumbu (kPa)', 'Δσz on axis (kPa)'),
     series: s1,
     vmarks: [{ v: p.zp, color: C.mute, label: 'z' }],
     dots: [{ x: p.zp, y: sigmaZ(spec, 0, p.zp), color: C.red, r: 5 }],
@@ -69,12 +70,12 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     const x = -xr + (k / 160) * 2 * xr
     horiz.push([x, sigmaZ(spec, x, p.zp)])
   }
-  const s2: Series[] = [{ pts: horiz, color: C.navy, label: `eksak z = ${p.zp} m`, width: 2.5 }]
+  const s2: Series[] = [{ pts: horiz, color: C.navy, label: t(`eksak z = ${p.zp} m`, `exact z = ${p.zp} m`), width: 2.5 }]
   const a = sigApprox(spec, p.zp)
   if (a !== null) {
     const hw = (spec.B + p.zp) / 2
-    s2.push({ pts: [[-hw, 0], [-hw, a], [hw, a], [hw, 0]], color: C.orange, label: '2:1 (rata)', width: 2, dash: [6, 4] })
+    s2.push({ pts: [[-hw, 0], [-hw, a], [hw, a], [hw, 0]], color: C.orange, label: t('2:1 (rata)', '2:1 (uniform)'), width: 2, dash: [6, 4] })
   }
   const ymax2 = Math.max(...horiz.map((q) => q[1]), a ?? 0, 1) * 1.1
-  chart(ctx, wl, 0, w - wl, h, { x: [-xr, xr], y: [0, ymax2], xlabel: 'jarak lateral x (m)', ylabel: `Δσz pada z = ${p.zp} m (kPa)`, series: s2 })
+  chart(ctx, wl, 0, w - wl, h, { x: [-xr, xr], y: [0, ymax2], xlabel: t('jarak lateral x (m)', 'lateral distance x (m)'), ylabel: t(`Δσz pada z = ${p.zp} m (kPa)`, `Δσz at z = ${p.zp} m (kPa)`), series: s2 })
 }

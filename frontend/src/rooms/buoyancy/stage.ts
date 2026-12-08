@@ -1,4 +1,5 @@
 // Gambar panggung Room Buoyancy: bak Archimedes (benda bisa ditarik naik-turun) dan penampang kapal miring (drag memutar).
+import { t } from '../../i18n'
 import { fmt } from '../../lab/chart'
 import { arrow, dimV } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
@@ -184,7 +185,7 @@ export function drawArch(ctx: Ctx, w: number, h: number, s: ArchStage): Layout {
     ctx.font = FONT
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillText(`muncul ${fmt(H - d, 2)} m`, dx + 10, (Y(v, H - d) + Y(v, 0)) / 2 - 12)
+    ctx.fillText(t(`muncul ${fmt(H - d, 2)} m`, `freeboard ${fmt(H - d, 2)} m`), dx + 10, (Y(v, H - d) + Y(v, 0)) / 2 - 12)
   }
 
   // legenda angka
@@ -194,15 +195,15 @@ export function drawArch(ctx: Ctx, w: number, h: number, s: ArchStage): Layout {
   const lines: [string, string][] = [
     [`W = ${fmt(W / 1e3, 2)} kN/m`, C.red],
     [`Fb = ${fmt(Fb / 1e3, 2)} kN/m`, C.navy],
-    [rest ? `Reaksi dasar N = ${fmt((W - Fb) / 1e3, 2)} kN/m` : `W − Fb = ${fmt((W - Fb) / 1e3, 2)} kN/m`, rest ? C.green : C.ink],
+    [rest ? t(`Reaksi dasar N = ${fmt((W - Fb) / 1e3, 2)} kN/m`, `Bottom reaction N = ${fmt((W - Fb) / 1e3, 2)} kN/m`) : `W − Fb = ${fmt((W - Fb) / 1e3, 2)} kN/m`, rest ? C.green : C.ink],
   ]
-  lines.forEach(([t, col], i) => {
+  lines.forEach(([tx, col], i) => {
     ctx.fillStyle = col
-    ctx.fillText(t, 12, 8 + i * 16)
+    ctx.fillText(tx, 12, 8 + i * 16)
   })
   if (s.held) {
     ctx.fillStyle = C.orange
-    ctx.fillText(`Gaya tangan ${W - Fb > 0 ? 'menahan ke atas' : 'menekan ke bawah'}: ${fmt(Math.abs(W - Fb) / 1e3, 2)} kN/m`, 12, 8 + 3 * 16)
+    ctx.fillText(t(`Gaya tangan ${W - Fb > 0 ? 'menahan ke atas' : 'menekan ke bawah'}: ${fmt(Math.abs(W - Fb) / 1e3, 2)} kN/m`, `Hand force ${W - Fb > 0 ? 'holding up' : 'pushing down'}: ${fmt(Math.abs(W - Fb) / 1e3, 2)} kN/m`), 12, 8 + 3 * 16)
   }
 
   return { view: v, hit: (x, y) => inside(scr, x, y) || (p.P > 0 && Math.abs(x - X(v, 0)) < 40 && y > Y(v, H - d + 0.5) && y < Y(v, H - d)) }
@@ -339,20 +340,20 @@ export function drawHeel(ctx: Ctx, w: number, h: number, s: HeelStage): Layout {
   ctx.font = FONT_B
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  const state = Math.abs(deg) > 90 ? 'TERGULING' : th.GM > 0 ? 'stabil (GM > 0)' : 'GM < 0: tegak tidak stabil'
+  const state = Math.abs(deg) > 90 ? t('TERGULING', 'CAPSIZED') : th.GM > 0 ? t('stabil (GM > 0)', 'stable (GM > 0)') : t('GM < 0: tegak tidak stabil', 'GM < 0: upright unstable')
   const lines: [string, string][] = [
     [`φ = ${fmt(deg, 1)}°`, C.ink],
     [`GM = ${fmt(th.GM, 3)} m — ${state}`, th.GM > 0 && Math.abs(deg) <= 90 ? C.green : C.red],
-    [`Momen penegak = ${fmt((st.GZ * st.Fy) / 1e3, 1)} kN·m/m`, C.orange],
+    [t(`Momen penegak = ${fmt((st.GZ * st.Fy) / 1e3, 1)} kN·m/m`, `Righting moment = ${fmt((st.GZ * st.Fy) / 1e3, 1)} kN·m/m`), C.orange],
   ]
-  lines.forEach(([t, col], i) => {
+  lines.forEach(([tx, col], i) => {
     ctx.fillStyle = col
-    ctx.fillText(t, 12, 8 + i * 16)
+    ctx.fillText(tx, 12, 8 + i * 16)
   })
   ctx.font = FONT
   ctx.fillStyle = C.mute
   ctx.textAlign = 'right'
-  ctx.fillText(`tinggi H = ${fmt(H, 2)} m`, w - 12, 8)
+  ctx.fillText(t(`tinggi H = ${fmt(H, 2)} m`, `height H = ${fmt(H, 2)} m`), w - 12, 8)
 
   return { view: v, pivot: Gs, hit: (x, y) => inside(scr, x, y) }
 }

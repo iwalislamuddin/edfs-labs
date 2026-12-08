@@ -151,6 +151,12 @@ h1, h2, h3 { letter-spacing: -0.02em; }
   .plot { height: 200px; }
   .crumb-path { display: none; }
   .stage-tip.wide-only { display: none; }
+  /* Lobby: dua kolom di HP */
+  .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .room-card { padding: 12px 12px 14px; min-height: 0; }
+  .room-ico { width: 44px; height: 44px; border-radius: 12px; }
+  .room-icon { width: 26px; height: 26px; }
+  .room-card h3 { font-size: 14px; margin-top: 10px; }
 }
 
 /* Sakelar bahasa ID/EN */

@@ -1,5 +1,6 @@
 // Model Room Pipe Flow: setup, parameter, rentang slider, turunan, query URL.
 import { area, type Pipe, type ResSys, type Venturi } from './pipe'
+import { t } from '../../i18n'
 
 export type Setup = 'reservoir' | 'venturi' | 'paralel'
 
@@ -38,17 +39,17 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'reservoir', label: 'Reservoir–Pipa', hint: 'Bernoulli + Darcy–Weisbach, garis energi (EGL) dan hidrolis (HGL), kavitasi di puncak' },
-  { id: 'venturi', label: 'Venturimeter', hint: 'Persamaan kontinuitas dan Bernoulli, manometer, Cd' },
-  { id: 'paralel', label: 'Pipa Paralel', hint: 'Dua pipa dari A ke B: kehilangan tinggi sama, debit terbagi' },
+  { id: 'reservoir', label: t('Reservoir–Pipa', 'Reservoir–Pipe'), hint: t('Bernoulli + Darcy–Weisbach, garis energi (EGL) dan hidrolis (HGL), kavitasi di puncak', 'Bernoulli + Darcy–Weisbach, energy (EGL) and hydraulic (HGL) grade lines, cavitation at the crest') },
+  { id: 'venturi', label: t('Venturimeter', 'Venturi Meter'), hint: t('Persamaan kontinuitas dan Bernoulli, manometer, Cd', 'Continuity and Bernoulli equations, manometer, Cd') },
+  { id: 'paralel', label: t('Pipa Paralel', 'Parallel Pipes'), hint: t('Dua pipa dari A ke B: kehilangan tinggi sama, debit terbagi', 'Two pipes from A to B: equal head loss, flow is split') },
 ]
 
 export const FLUIDS: { label: string; nu: number }[] = [
-  { label: 'Air 5 °C', nu: 1.52 },
-  { label: 'Air 20 °C', nu: 1.0 },
-  { label: 'Air 60 °C', nu: 0.48 },
-  { label: 'Minyak ringan', nu: 15 },
-  { label: 'Minyak berat', nu: 400 },
+  { label: t('Air 5 °C', 'Water 5 °C'), nu: 1.52 },
+  { label: t('Air 20 °C', 'Water 20 °C'), nu: 1.0 },
+  { label: t('Air 60 °C', 'Water 60 °C'), nu: 0.48 },
+  { label: t('Minyak ringan', 'Light oil'), nu: 15 },
+  { label: t('Minyak berat', 'Heavy oil'), nu: 400 },
 ]
 
 export const DEFAULTS: Params = {

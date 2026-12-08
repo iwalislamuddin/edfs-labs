@@ -5,6 +5,8 @@
 // - Spektrum respons Sd, PSv, PSa dan spektrum desain SNI 1726.
 // Fisika murni tanpa DOM, diuji di ground.test.ts.
 
+import { t } from '../i18n'
+
 export const G = 9.81
 
 /** Rekaman percepatan tanah dengan langkah sampel tetap. */
@@ -164,10 +166,10 @@ export function sniSa(s: DesignSpec, T: number): number {
 export type MotionKind = 'keras' | 'lunak' | 'pulsa' | 'sinus'
 
 export const MOTIONS: { id: MotionKind; label: string; hint: string }[] = [
-  { id: 'keras', label: 'Tanah keras', hint: 'pita lebar, dominan 2–3 Hz, guncangan kuat ±8 s' },
-  { id: 'lunak', label: 'Tanah lunak', hint: 'pita sempit periode panjang (≈1,7 s), guncangan lama — mirip efek cekungan lunak' },
-  { id: 'pulsa', label: 'Pulsa dekat sesar', hint: 'satu pulsa kecepatan besar (Tp ≈ 1,2 s) khas gempa dekat sesar' },
-  { id: 'sinus', label: 'Sinus 1 Hz', hint: '8 siklus sinus 1 Hz — resonansi murni di T = 1 s' },
+  { id: 'keras', label: t('Tanah keras', 'Stiff soil'), hint: t('pita lebar, dominan 2–3 Hz, guncangan kuat ±8 s', 'broadband, dominant 2–3 Hz, strong shaking ±8 s') },
+  { id: 'lunak', label: t('Tanah lunak', 'Soft soil'), hint: t('pita sempit periode panjang (≈1,7 s), guncangan lama — mirip efek cekungan lunak', 'narrow band, long period (≈1.7 s), prolonged shaking — like a soft-basin effect') },
+  { id: 'pulsa', label: t('Pulsa dekat sesar', 'Near-fault pulse'), hint: t('satu pulsa kecepatan besar (Tp ≈ 1,2 s) khas gempa dekat sesar', 'a single large velocity pulse (Tp ≈ 1.2 s), typical of near-fault earthquakes') },
+  { id: 'sinus', label: t('Sinus 1 Hz', '1 Hz sine'), hint: t('8 siklus sinus 1 Hz — resonansi murni di T = 1 s', '8 cycles of a 1 Hz sine — pure resonance at T = 1 s') },
 ]
 
 const DT = 0.01

@@ -1,4 +1,7 @@
 // Katalog Zone & Room — sumber Lobby. Room 'live' punya modul di src/rooms/<slug>/.
+// Teks Inggris: catalog.en.ts (dipasang di bawah bila bahasa aktif EN).
+import { lang } from './i18n'
+import { roomEn, zoneEn } from './catalog.en'
 
 export interface Room {
   slug: string
@@ -17,7 +20,7 @@ export interface Zone {
   rooms: Room[]
 }
 
-export const zones: Zone[] = [
+const zonesId: Zone[] = [
   {
     id: 'getaran',
     name: 'Getaran & Dinamika',
@@ -82,6 +85,15 @@ export const zones: Zone[] = [
     ],
   },
 ]
+
+export const zones: Zone[] =
+  lang === 'en'
+    ? zonesId.map((z) => ({
+        ...z,
+        ...zoneEn[z.id],
+        rooms: z.rooms.map((r) => ({ ...r, desc: roomEn[r.slug] ?? r.desc })),
+      }))
+    : zonesId
 
 export const roomBySlug = (slug: string) => {
   for (const z of zones) {

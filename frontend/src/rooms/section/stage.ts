@@ -1,5 +1,6 @@
 // Panggung Room Section: penampang + sumbu (Properti), peta tegangan normal + garis netral + inti (Tegangan Normal),
 // potongan Q dan diagram τ(y) (Tegangan Geser).
+import { t } from '../../i18n'
 import { arrow, dimH, dimV } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import type { Params, Setup } from './model'
@@ -190,7 +191,7 @@ function drawProps(ctx: Ctx, w: number, h: number, st: StageState): Layout {
     ctx.lineTo(X(v, pr.xmax) + 14, ypS)
     ctx.stroke()
     ctx.restore()
-    label(ctx, 'GN plastis', X(v, pr.xmin) - 16, ypS, COL.plastic, 'right')
+    label(ctx, t('GN plastis', 'plastic NA'), X(v, pr.xmin) - 16, ypS, COL.plastic, 'right')
   }
 
   // elips inersia (Culmann): setengah sumbu searah sumbu 1 = √(I2/A), searah sumbu 2 = √(I1/A)
@@ -295,7 +296,7 @@ function drawNormal(ctx: Ctx, w: number, h: number, st: StageState): Layout {
     if (d < ext * 1.4) {
       const lx = nx + Math.cos(a) * Math.min(ext * 0.55, 140)
       const ly = ny + Math.sin(a) * Math.min(ext * 0.55, 140)
-      label(ctx, 'garis netral', lx + 6, ly - 12, C.ink, 'left', true)
+      label(ctx, t('garis netral', 'neutral axis'), lx + 6, ly - 12, C.ink, 'left', true)
     }
   }
 
@@ -329,9 +330,9 @@ function drawNormal(ctx: Ctx, w: number, h: number, st: StageState): Layout {
     label(ctx, `${name} ${fmt(e.s)} MPa`, px + (right ? 8 : -8), py + (up ? -12 : 12), ctx.fillStyle as string, right ? 'left' : 'right', true)
   }
   if (Math.abs(ex.max.s - ex.min.s) > 1e-6) {
-    ptLabel(ex.max, 'σmaks')
+    ptLabel(ex.max, t('σmaks', 'σmax'))
     ptLabel(ex.min, 'σmin')
-  } else label(ctx, `σ = ${fmt(pl.s0)} MPa (merata)`, cx, Y(v, pr.ymax) - 16, C.ink, 'center', true)
+  } else label(ctx, t(`σ = ${fmt(pl.s0)} MPa (merata)`, `σ = ${fmt(pl.s0)} MPa (uniform)`), cx, Y(v, pr.ymax) - 16, C.ink, 'center', true)
 
   // titik tangkap N
   let handle: [number, number] | null = null
@@ -356,7 +357,7 @@ function drawNormal(ctx: Ctx, w: number, h: number, st: StageState): Layout {
       ctx.moveTo(px + 5, py - 5)
       ctx.lineTo(px - 5, py + 5)
       ctx.stroke()
-      label(ctx, `N ${p.N < 0 ? 'tekan' : 'tarik'}`, px + 12, py + 12, col, 'left', true)
+      label(ctx, `N ${p.N < 0 ? t('tekan', 'compression') : t('tarik', 'tension')}`, px + 12, py + 12, col, 'left', true)
       if (Math.hypot(px - cx, py - cy) > 14) {
         ctx.save()
         ctx.setLineDash([3, 3])
@@ -368,7 +369,7 @@ function drawNormal(ctx: Ctx, w: number, h: number, st: StageState): Layout {
         ctx.stroke()
         ctx.restore()
       }
-    } else label(ctx, 'titik tangkap N di luar gambar (e besar)', 12, 16, C.mute)
+    } else label(ctx, t('titik tangkap N di luar gambar (e besar)', 'point of application of N is off-screen (large e)'), 12, 16, C.mute)
   }
 
   colorBar(ctx, w - 70, 40, h - 110, S)
@@ -395,7 +396,7 @@ function colorBar(ctx: Ctx, x: number, y: number, hh: number, S: number) {
   ctx.translate(x - 8, y + hh / 2)
   ctx.rotate(-Math.PI / 2)
   ctx.textAlign = 'center'
-  ctx.fillText('tekan  ←  σ  →  tarik', 0, 0)
+  ctx.fillText(t('tekan  ←  σ  →  tarik', 'compression  ←  σ  →  tension'), 0, 0)
   ctx.restore()
 }
 
@@ -492,7 +493,7 @@ function drawShear(ctx: Ctx, w: number, h: number, st: StageState): Layout {
     // τ maks
     const im = prof.reduce((bi, pt, i) => (Math.abs(pt.tau) > Math.abs(prof[bi].tau) ? i : bi), 0)
     const pm = prof[im]
-    const tl = `τmaks = ${fmt(Math.abs(pm.tau), 2)} MPa`
+    const tl = t(`τmaks = ${fmt(Math.abs(pm.tau), 2)} MPa`, `τmax = ${fmt(Math.abs(pm.tau), 2)} MPa`)
     const xm = x0 + Math.abs(pm.tau) * ts
     ctx.font = FONT_B
     const fits = xm + 6 + ctx.measureText(tl).width < w - 4

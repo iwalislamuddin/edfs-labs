@@ -1,4 +1,5 @@
 // Panggung Canvas Room Cable & Arch: kabel (kurva, beban, reaksi, sag) dan pelengkung (sumbu, garis tekan, diagram N/V/M).
+import { t } from '../../i18n'
 import { fmt } from '../../lab/chart'
 import { arrow, dimH, dimV, hatchH } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
@@ -126,7 +127,9 @@ export function drawCable(ctx: Ctx, w: number, h: number, s: CableScene): Layout
     }
     label(
       ctx,
-      p.kind === 'merata' ? `q = ${fmt(p.q, 1)} kN/m (per m horizontal)` : `w = ${fmt(p.w, 1)} kN/m (per m panjang kabel)`,
+      p.kind === 'merata'
+        ? t(`q = ${fmt(p.q, 1)} kN/m (per m horizontal)`, `q = ${fmt(p.q, 1)} kN/m (per horizontal m)`)
+        : t(`w = ${fmt(p.w, 1)} kN/m (per m panjang kabel)`, `w = ${fmt(p.w, 1)} kN/m (per m of cable length)`),
       X(view, L / 2),
       Math.min(yc(0), yc(L)) - off - 14,
       C.orange,
@@ -192,7 +195,7 @@ export function drawCable(ctx: Ctx, w: number, h: number, s: CableScene): Layout
     ctx.beginPath()
     ctx.arc(X(view, cab.xLow), Y(view, cab.yLow), 7, 0, 2 * Math.PI)
     ctx.stroke()
-    label(ctx, `titik terendah  T = H = ${fmt(cab.H, 1)}`, X(view, cab.xLow), Y(view, cab.yLow) + 20, C.mute)
+    label(ctx, t(`titik terendah  T = H = ${fmt(cab.H, 1)}`, `lowest point  T = H = ${fmt(cab.H, 1)}`), X(view, cab.xLow), Y(view, cab.yLow) + 20, C.mute)
   }
 
   // sag
@@ -365,10 +368,10 @@ export function drawArch(ctx: Ctx, w: number, h: number, s: ArchScene): Layout {
     ctx.stroke()
     ctx.fillStyle = C.red
     ctx.fillRect(14, 16, 18, 3)
-    label(ctx, 'garis tekan (y = M₀/H)', 38, 18, C.red, 'left', true)
+    label(ctx, t('garis tekan (y = M₀/H)', 'thrust line (y = M₀/H)'), 38, 18, C.red, 'left', true)
     ctx.fillStyle = C.block
     ctx.fillRect(14, 36, 18, 5)
-    label(ctx, 'sumbu pelengkung', 38, 38, C.block, 'left', true)
+    label(ctx, t('sumbu pelengkung', 'arch axis'), 38, 38, C.block, 'left', true)
   }
 
   // beban

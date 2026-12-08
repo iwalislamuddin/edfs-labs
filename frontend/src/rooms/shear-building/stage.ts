@@ -1,6 +1,7 @@
 // Panggung Room Shear Building: portal geser bertingkat + profil simpangan per lantai.
 import { hatchH } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
+import { t } from '../../i18n'
 import { STORY_H, type Setup } from './model'
 
 type Ctx = CanvasRenderingContext2D
@@ -129,7 +130,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput): Layout
     ctx.font = FONT
     ctx.textAlign = 'right'
     ctx.textBaseline = 'middle'
-    ctx.fillText(j === n - 1 ? 'atap' : `lt ${j + 1}`, cx - bw / 2 - 18 + Math.min(0, x - cx - xg), y)
+    ctx.fillText(j === n - 1 ? t('atap', 'roof') : t(`lt ${j + 1}`, `fl ${j + 1}`), cx - bw / 2 - 18 + Math.min(0, x - cx - xg), y)
   }
 
   // label skala
@@ -138,7 +139,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput): Layout
   ctx.font = FONT
   ctx.textAlign = 'left'
   ctx.textBaseline = 'bottom'
-  ctx.fillText(`simpangan diperbesar ×${fmtScale(s / realPx)}`, 12, 18)
+  ctx.fillText(t(`simpangan diperbesar ×${fmtScale(s / realPx)}`, `displacement magnified ×${fmtScale(s / realPx)}`), 12, 18)
 
   // profil simpangan (kanan)
   const px0 = narrow ? w * 0.64 : w * 0.66
@@ -175,7 +176,7 @@ function drawProfile(ctx: Ctx, x0: number, x1: number, gy: number, floorY: (j: n
   ctx.font = FONT_B
   ctx.textAlign = 'center'
   ctx.textBaseline = 'bottom'
-  ctx.fillText(narrow ? 'profil u' : 'profil simpangan u', xm, yTop - 2)
+  ctx.fillText(narrow ? t('profil u', 'u profile') : t('profil simpangan u', 'displacement profile u'), xm, yTop - 2)
 
   const poly = (vals: number[], sign: number, color: string, dash: number[], width: number) => {
     ctx.strokeStyle = color
@@ -202,19 +203,19 @@ function drawProfile(ctx: Ctx, x0: number, x1: number, gy: number, floorY: (j: n
   ctx.textBaseline = 'bottom'
   for (let j = 0; j < n; j++) {
     ctx.fillStyle = C.orange
-    ctx.fillText(`${narrow ? '' : 'maks '}${(o.env[j] * 100).toFixed(2)} cm`, x1, floorY(j) - 3)
+    ctx.fillText(`${narrow ? '' : t('maks ', 'max ')}${(o.env[j] * 100).toFixed(2)} cm`, x1, floorY(j) - 3)
   }
   // legenda kecil
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
   ctx.fillStyle = C.navy
-  ctx.fillText('— saat ini', x0, gy + 4)
+  ctx.fillText(t('— saat ini', '— current'), x0, gy + 4)
   ctx.fillStyle = C.orange
-  if (narrow) ctx.fillText('- - maks', x0, gy + 18)
-  else ctx.fillText('- - selubung maks', x0 + 64, gy + 4)
+  if (narrow) ctx.fillText(t('- - maks', '- - max'), x0, gy + 18)
+  else ctx.fillText(t('- - selubung maks', '- - max envelope'), x0 + 64, gy + 4)
   if (o.steady) {
     ctx.fillStyle = C.green
-    ctx.fillText(narrow ? '··· tunak' : '··· tunak teori', narrow ? x0 + 56 : x0, gy + 18)
+    ctx.fillText(narrow ? t('··· tunak', '··· steady') : t('··· tunak teori', '··· theoretical steady'), narrow ? x0 + 56 : x0, gy + 18)
   }
 }
 

@@ -3,6 +3,7 @@ import { fmt } from '../../lab/chart'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { CAV_LIMIT, VALVE_AT, type ParSol, type Prof, type ResSol, type VenturiSol } from './pipe'
 import { mm, resSys, type Params } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -91,7 +92,7 @@ export function drawReservoir(ctx: Ctx, w: number, h: number, s: ResStage): Layo
   ctx.lineTo(w - mr, Y(0))
   ctx.stroke()
   ctx.setLineDash([])
-  text(ctx, 'z = 0 (ujung keluar)', w - mr, Y(0) + 11, C.mute, 'right')
+  text(ctx, t('z = 0 (ujung keluar)', 'z = 0 (outlet)'), w - mr, Y(0) + 11, C.mute, 'right')
 
   // pipa
   const pts: [number, number][] = []
@@ -172,16 +173,16 @@ export function drawReservoir(ctx: Ctx, w: number, h: number, s: ResStage): Layo
   ctx.fill()
   ctx.stroke()
   const pTop = prof.hgl[0] ? sys.H - sol.hin - sol.Sf * p.xh * L - sol.hv - p.zh : 0
-  text(ctx, `puncak: p/γ = ${num(pTop, 2)} m`, hx, hy - 20, pTop < 0 ? C.red : C.ink, 'center', true)
+  text(ctx, t(`puncak: p/γ = ${num(pTop, 2)} m`, `crest: p/γ = ${num(pTop, 2)} m`), hx, hy - 20, pTop < 0 ? C.red : C.ink, 'center', true)
 
   if (cav) {
     ctx.fillStyle = 'rgba(181,69,47,0.12)'
     ctx.fillRect(ml, mt - 30, pw, 24)
-    text(ctx, `Kavitasi: p/γ terendah ${num(prof.pmin, 1)} m < ${num(CAV_LIMIT, 1)} m (tekanan uap) — debit hasil hitung tidak dapat terjadi`, ml + 8, mt - 18, C.red, 'left', true)
+    text(ctx, t(`Kavitasi: p/γ terendah ${num(prof.pmin, 1)} m < ${num(CAV_LIMIT, 1)} m (tekanan uap) — debit hasil hitung tidak dapat terjadi`, `Cavitation: lowest p/γ ${num(prof.pmin, 1)} m < ${num(CAV_LIMIT, 1)} m (vapour pressure) — the computed discharge cannot occur`), ml + 8, mt - 18, C.red, 'left', true)
   }
 
   text(ctx, `V = ${num(sol.V, 2)} m/s  ·  Q = ${num(sol.Q * 1000, 1)} L/s  ·  Re = ${fmt(sol.Re, 0)}  ·  f = ${num(sol.f, 4)}`, ml, h - 40, C.ink, 'left', true)
-  text(ctx, 'skala vertikal diperbesar', w - mr, h - 40, C.mute, 'right')
+  text(ctx, t('skala vertikal diperbesar', 'vertical scale exaggerated'), w - mr, h - 40, C.mute, 'right')
 
   return {
     hit: (x, y) => Math.hypot(x - hx, y - hy) < 16,
@@ -249,7 +250,7 @@ export function drawVenturi(ctx: Ctx, w: number, h: number, st: VenStage): Layou
   // EGL (hijau putus), HGL (biru), piezometer
   const levels = [
     { x: xs[0], hgl: s.h1, egl: s.E1, label: '1' },
-    { x: xs[1], hgl: s.h2, egl: s.E2, label: '2 (leher)' },
+    { x: xs[1], hgl: s.h2, egl: s.E2, label: t('2 (leher)', '2 (throat)') },
     { x: xs[2], hgl: s.h3, egl: s.E3, label: '3' },
   ]
   const yL = (v: number) => axisY - 24 - (v - 0) * sc
@@ -306,12 +307,12 @@ export function drawVenturi(ctx: Ctx, w: number, h: number, st: VenStage): Layou
   ctx.lineTo(ux + 46, mid - uh / 2)
   ctx.stroke()
   text(ctx, `Δh Hg = ${num(s.hg * 1000, 0)} mm`, ux + 20, uBot + 16, C.red, 'center', true)
-  text(ctx, 'manometer raksa', ux + 20, uTop - 10, C.mute, 'center')
+  text(ctx, t('manometer raksa', 'mercury manometer'), ux + 20, uTop - 10, C.mute, 'center')
 
   // peringatan kavitasi
   const cav = s.p2abs < 0.24
-  text(ctx, `Q = ${num(p.vQ, 0)} L/s  ·  Δh = h₁ − h₂ = ${num(s.dhMeas, 2)} m  ·  hilang 1→2 = ${num(s.loss12, 3)} m`, ml, h - 40, C.ink, 'left', true)
-  if (cav) text(ctx, `Kavitasi di leher: tekanan absolut ${num(s.p2abs, 2)} m < 0,24 m (uap air)`, ml, 16, C.red, 'left', true)
+  text(ctx, t(`Q = ${num(p.vQ, 0)} L/s  ·  Δh = h₁ − h₂ = ${num(s.dhMeas, 2)} m  ·  hilang 1→2 = ${num(s.loss12, 3)} m`, `Q = ${num(p.vQ, 0)} L/s  ·  Δh = h₁ − h₂ = ${num(s.dhMeas, 2)} m  ·  loss 1→2 = ${num(s.loss12, 3)} m`), ml, h - 40, C.ink, 'left', true)
+  if (cav) text(ctx, t(`Kavitasi di leher: tekanan absolut ${num(s.p2abs, 2)} m < 0,24 m (uap air)`, `Cavitation at the throat: absolute pressure ${num(s.p2abs, 2)} m < 0.24 m (water vapour)`), ml, 16, C.red, 'left', true)
   void mm
   return { hit: () => false }
 }
@@ -385,7 +386,7 @@ export function drawParallel(ctx: Ctx, w: number, h: number, st: ParStage): Layo
       ctx.fill()
     }
     const above = pp.n === '1' ? -1 : 1
-    text(ctx, `Pipa ${pp.n}: D = ${num(pp.D, 0)} mm, L = ${num(pp.L, 0)} m`, (x0 + x1) / 2, pp.y + above * (lw(pp.D) + 26), C.ink, 'center', true)
+    text(ctx, t(`Pipa ${pp.n}: D = ${num(pp.D, 0)} mm, L = ${num(pp.L, 0)} m`, `Pipe ${pp.n}: D = ${num(pp.D, 0)} mm, L = ${num(pp.L, 0)} m`), (x0 + x1) / 2, pp.y + above * (lw(pp.D) + 26), C.ink, 'center', true)
     text(ctx, `Q = ${num(pp.Q * 1000, 1)} L/s · V = ${num(pp.V, 2)} m/s · f = ${num(pp.f, 4)}`, (x0 + x1) / 2, pp.y + above * (lw(pp.D) + 11), C.navy, 'center')
   }
   for (const [x, n] of [[ax, 'A'], [bx, 'B']] as const) {
@@ -397,7 +398,7 @@ export function drawParallel(ctx: Ctx, w: number, h: number, st: ParStage): Layo
   }
   text(ctx, `Qt = ${num(p.qT, 0)} L/s`, ax - 12, cy, C.ink, 'right', true)
   text(ctx, `Qt = ${num(p.qT, 0)} L/s`, bx + 12, cy, C.ink, 'left', true)
-  text(ctx, `hf(A–B) = ${num(s.h, 2)} m  (sama untuk kedua pipa)`, w / 2, cy, C.red, 'center', true)
-  text(ctx, `Pangsa pipa 1 = ${num((s.Q1 / (s.Q1 + s.Q2)) * 100, 1)} %`, ml, h - 40, C.ink, 'left', true)
+  text(ctx, t(`hf(A–B) = ${num(s.h, 2)} m  (sama untuk kedua pipa)`, `hf(A–B) = ${num(s.h, 2)} m  (same for both pipes)`), w / 2, cy, C.red, 'center', true)
+  text(ctx, t(`Pangsa pipa 1 = ${num((s.Q1 / (s.Q1 + s.Q2)) * 100, 1)} %`, `Pipe 1 share = ${num((s.Q1 / (s.Q1 + s.Q2)) * 100, 1)} %`), ml, h - 40, C.ink, 'left', true)
   return { hit: () => false }
 }

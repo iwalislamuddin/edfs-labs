@@ -1,6 +1,7 @@
 // Panel mode getar: gedung mini per mode, beranimasi (diperlambat, rasio frekuensi antar mode dipertahankan).
 import { shapeRoof, type Modes } from '../../lab/mdof'
 import { C, FONT, FONT_B } from '../../lab/theme'
+import { t as tr } from '../../i18n'
 
 /** Periode animasi mode 1 (detik nyata). */
 const T1_VIS = 1.6
@@ -69,7 +70,7 @@ export function drawModes(ctx: CanvasRenderingContext2D, w: number, h: number, m
     ctx.textBaseline = 'top'
     ctx.fillStyle = C.ink
     ctx.font = FONT_B
-    ctx.fillText(`Mode ${k + 1}`, cx, gy + 6)
+    ctx.fillText(tr(`Mode ${k + 1}`, `Mode ${k + 1}`), cx, gy + 6)
     ctx.font = FONT
     ctx.fillStyle = C.mute
     ctx.fillText(`T = ${md.T[k].toFixed(3)} s`, cx, gy + 22)

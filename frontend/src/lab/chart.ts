@@ -1,13 +1,15 @@
 // Grafik garis umum (sumbu, grid, seri, penanda, titik, legenda) — dipakai Room Buckling dan Tensile Test.
+import { lang } from '../i18n'
 import { C, FONT, FONT_B } from './theme'
 
 type Ctx = CanvasRenderingContext2D
 
-/** Format angka gaya Indonesia (koma desimal, minus tipografis). */
+/** Format angka: koma desimal (ID) atau titik (EN), minus tipografis. */
 export function fmt(v: number, d = 1) {
   if (!Number.isFinite(v)) return '∞'
   if (Math.abs(v) < 0.5 * 10 ** -d) return '0'
-  const s = Math.abs(v).toFixed(d).replace('.', ',')
+  const raw = Math.abs(v).toFixed(d)
+  const s = lang === 'en' ? raw : raw.replace('.', ',')
   return v < 0 ? `−${s}` : s
 }
 

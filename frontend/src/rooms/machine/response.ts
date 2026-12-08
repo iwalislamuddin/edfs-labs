@@ -1,5 +1,6 @@
 // Grafik amplitudo tunak di bantalan terhadap putaran (rpm) + jejak run-up hasil simulasi + batas kecepatan indikatif.
 import { C, FONT, FONT_B } from '../../lab/theme'
+import { t } from '../../i18n'
 
 export interface Curve {
   /** Amplitudo tunak teori (m) sebagai fungsi rpm. */
@@ -97,14 +98,14 @@ export function drawResponse(ctx: CanvasRenderingContext2D, w: number, h: number
   ctx.strokeRect(L, T, pw, ph)
   ctx.textAlign = 'right'
   ctx.textBaseline = 'bottom'
-  ctx.fillText('putaran (rpm)', L + pw, h - 1)
+  ctx.fillText(t('putaran (rpm)', 'speed (rpm)'), L + pw, h - 1)
   ctx.save()
   ctx.translate(13, T + ph / 2)
   ctx.rotate(-Math.PI / 2)
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
   ctx.fillStyle = C.ink
-  ctx.fillText('amplitudo di bantalan (µm)', 0, 0)
+  ctx.fillText(t('amplitudo di bantalan (µm)', 'amplitude at bearing (µm)'), 0, 0)
   ctx.restore()
 
   ctx.save()
@@ -183,15 +184,15 @@ export function drawResponse(ctx: CanvasRenderingContext2D, w: number, h: number
     ly += 15
   }
   ctx.fillStyle = C.mute
-  ctx.fillText('▬ jejak simulasi (start/stop)', L + pw - 8, ly)
+  ctx.fillText(t('▬ jejak simulasi (start/stop)', '▬ simulation trace (start/stop)'), L + pw - 8, ly)
   ctx.fillStyle = C.orange
-  ctx.fillText(`- - batas v = ${(o.vLim * 1000).toFixed(1)} mm/s (indikatif)`, L + pw - 8, ly + 15)
+  ctx.fillText(t(`- - batas v = ${(o.vLim * 1000).toFixed(1)} mm/s (indikatif)`, `- - limit v = ${(o.vLim * 1000).toFixed(1)} mm/s (indicative)`), L + pw - 8, ly + 15)
   ctx.font = FONT_B
   ctx.fillStyle = C.green
   const left = X(o.target) < L + pw - 90
   ctx.textAlign = left ? 'left' : 'right'
   ctx.textBaseline = 'bottom'
-  ctx.fillText('putaran kerja', X(o.target) + (left ? 4 : -4), T + ph - 4)
+  ctx.fillText(t('putaran kerja', 'operating speed'), X(o.target) + (left ? 4 : -4), T + ph - 4)
   return { L, pw, rpmMax: o.rpmMax }
 }
 

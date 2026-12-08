@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { chart, fmt } from '../../lab/chart'
 import { fitCanvas } from '../../lab/draw'
 import { C } from '../../lab/theme'
+import { t } from '../../i18n'
 import { Check, Segmented, Slider } from '../../ui/controls'
 import {
   clampParams,
@@ -32,7 +33,7 @@ import { drawStage, hitLoad, hitMember, hitSection, xFromScreen, type Layout } f
 import { findRitter, ilAt, ilCurve, ilEffect, ilStats, truckExtremes } from './theory'
 
 const GRID = 60 // titik terukur per panjang jalur
-const fmtN = (v: number | null, d = 2) => (v === null ? 'labil' : fmt(v, d))
+const fmtN = (v: number | null, d = 2) => (v === null ? t('labil', 'unstable') : fmt(v, d))
 
 export default function InfluenceRoom({ query, onQuery }: { query: string; onQuery: (q: string) => void }) {
   const init = useMemo(() => parseQuery(query), []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -265,11 +266,11 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
           ← Lobby
         </a>
         <span className="crumb-path">
-          Zone Statika &amp; Struktur › <b>Room Influence Line</b>
+          {t('Zone Statika & Struktur', 'Zone Statics & Structures')} › <b>Room Influence Line</b>
         </span>
         <Segmented value={setup} options={SETUPS.map((s) => ({ id: s.id, label: s.label, title: s.hint }))} onChange={changeSetup} />
-        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title="Salin tautan eksperimen ini (parameter tersimpan di URL)">
-          Salin tautan
+        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy the link to this experiment (parameters are stored in the URL)')}>
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -288,10 +289,10 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
             />
             <div className="stage-tip wide-only">
               {veh === 'lajur'
-                ? 'Beban lajur diletakkan hanya di bagian garis pengaruh yang bertanda sama — pola paling menentukan.'
+                ? t('Beban lajur diletakkan hanya di bagian garis pengaruh yang bertanda sama — pola paling menentukan.', 'The lane load is placed only on the part of the influence line with the same sign — the governing pattern.')
                 : setup === 'truss'
-                  ? 'Geser beban di lantai (batang bawah) · klik batang untuk melihat garis pengaruhnya.'
-                  : 'Geser beban (oranye) di sepanjang balok · geser segitiga potongan untuk memindah titik V/M.'}
+                  ? t('Geser beban di lantai (batang bawah) · klik batang untuk melihat garis pengaruhnya.', 'Drag the load on the deck (bottom chord) · click a member to see its influence line.')
+                  : t('Geser beban (oranye) di sepanjang balok · geser segitiga potongan untuk memindah titik V/M.', 'Drag the load (orange) along the beam · drag the section triangle to move the V/M point.')}
             </div>
             <div className="stage-live">
               {veh === 'satuan' && (
@@ -304,7 +305,7 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
               )}
               {veh === 'truk' && (
                 <>
-                  <span>gandar depan X = {fmt(pos, 2)} m</span>
+                  <span>{t('gandar depan', 'front axle')} X = {fmt(pos, 2)} m</span>
                   <span>
                     {rl} = Σ P·η = {fmt(truckT, 1)} {unitM}
                   </span>
@@ -315,26 +316,26 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                   {rl} = {fmt(lajurSign > 0 ? lajur.maxT : lajur.minT, 1)} {unitM}
                 </span>
               )}
-              <span>titik terukur: {traceN}</span>
+              <span>{t('titik terukur', 'measured points')}: {traceN}</span>
             </div>
           </div>
 
           <div className="card">
             <div className="plot-head">
-              <b>Kontrol</b>
+              <b>{t('Kontrol', 'Controls')}</b>
               <div className="plot-opts">
                 {setup !== 'truss' && <Check label="Müller–Breslau" checked={mb} onChange={setMb} />}
-                <Check label="Gerak lambat" checked={slow} onChange={setSlow} />
+                <Check label={t('Gerak lambat', 'Slow motion')} checked={slow} onChange={setSlow} />
               </div>
             </div>
             <div className="btn-row" style={{ marginTop: 4 }}>
               {veh !== 'lajur' && (
                 <button className="btn sm" onClick={() => setPlaying(!playing)}>
-                  {playing ? '⏸ Jeda' : '▶ Jalankan'}
+                  {playing ? t('⏸ Jeda', '⏸ Pause') : t('▶ Jalankan', '▶ Run')}
                 </button>
               )}
-              <button className="btn ghost sm" onClick={sweepAll} title="Hitung beban satuan di semua titik jalur dengan solver kekakuan">
-                Sapu semua titik
+              <button className="btn ghost sm" onClick={sweepAll} title={t('Hitung beban satuan di semua titik jalur dengan solver kekakuan', 'Compute the unit load at every point of the track with the stiffness solver')}>
+                {t('Sapu semua titik', 'Sweep all points')}
               </button>
               <button
                 className="btn ghost sm"
@@ -343,10 +344,10 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                   setTraceN(0)
                 }}
               >
-                Hapus titik terukur
+                {t('Hapus titik terukur', 'Clear measured points')}
               </button>
               <span style={{ fontSize: 12, color: 'var(--mute)' }}>
-                <span style={{ color: C.green, fontWeight: 700 }}>━</span> teori &nbsp; <span style={{ color: C.navy, fontWeight: 700 }}>●</span> terukur (matriks kekakuan, beban 1 kN)
+                <span style={{ color: C.green, fontWeight: 700 }}>━</span> {t('teori', 'theory')} &nbsp; <span style={{ color: C.navy, fontWeight: 700 }}>●</span> {t('terukur (matriks kekakuan, beban 1 kN)', 'measured (stiffness matrix, 1 kN load)')}
               </span>
             </div>
           </div>
@@ -355,7 +356,7 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
             <div className="card plot-card">
               <div className="plot-head">
                 <b>
-                  Efek truk {rl} vs posisi gandar depan X ({dir > 0 ? 'bergerak →' : 'bergerak ←'})
+                  {t('Efek truk', 'Truck effect')} {rl} {t('vs posisi gandar depan', 'vs front axle position')} X ({dir > 0 ? t('bergerak →', 'moving →') : t('bergerak ←', 'moving ←')})
                 </b>
               </div>
               <canvas ref={plotRef} className="plot" />
@@ -365,18 +366,18 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
 
         <aside className="side-col">
           <div className="card">
-            <h3>Struktur</h3>
+            <h3>{t('Struktur', 'Structure')}</h3>
             {setup === 'sederhana' && (
               <>
-                <Slider label="Bentang A–B" symbol="L" unit="m" value={p.L} {...rg.L} onChange={set('L')} />
-                <Slider label="Kantilever kiri" symbol="c₁" unit="m" value={p.c1} {...rg.c1} onChange={set('c1')} />
-                <Slider label="Kantilever kanan" symbol="c₂" unit="m" value={p.c2} {...rg.c2} onChange={set('c2')} />
+                <Slider label={t('Bentang A–B', 'Span A–B')} symbol="L" unit="m" value={p.L} {...rg.L} onChange={set('L')} />
+                <Slider label={t('Kantilever kiri', 'Left cantilever')} symbol="c₁" unit="m" value={p.c1} {...rg.c1} onChange={set('c1')} />
+                <Slider label={t('Kantilever kanan', 'Right cantilever')} symbol="c₂" unit="m" value={p.c2} {...rg.c2} onChange={set('c2')} />
               </>
             )}
             {setup === 'menerus' && (
               <>
                 <div className="btn-row" style={{ marginTop: 0, marginBottom: 10 }}>
-                  <span style={{ fontSize: 14 }}>Jumlah bentang</span>
+                  <span style={{ fontSize: 14 }}>{t('Jumlah bentang', 'Number of spans')}</span>
                   <Segmented
                     value={String(p.nb)}
                     options={[
@@ -389,9 +390,9 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                     }}
                   />
                 </div>
-                <Slider label="Bentang 1" symbol="L₁" unit="m" value={p.L} {...rg.L} onChange={set('L')} />
-                <Slider label="Bentang 2" symbol="L₂" unit="m" value={p.L2} {...rg.L2} onChange={set('L2')} />
-                {p.nb >= 3 && <Slider label="Bentang 3" symbol="L₃" unit="m" value={p.L3} {...rg.L3} onChange={set('L3')} />}
+                <Slider label={t('Bentang 1', 'Span 1')} symbol="L₁" unit="m" value={p.L} {...rg.L} onChange={set('L')} />
+                <Slider label={t('Bentang 2', 'Span 2')} symbol="L₂" unit="m" value={p.L2} {...rg.L2} onChange={set('L2')} />
+                {p.nb >= 3 && <Slider label={t('Bentang 3', 'Span 3')} symbol="L₃" unit="m" value={p.L3} {...rg.L3} onChange={set('L3')} />}
               </>
             )}
             {setup === 'truss' && g && (
@@ -399,29 +400,29 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                 <div style={{ marginBottom: 12 }}>
                   <Segmented
                     value={String(Math.round(p.tp))}
-                    options={['Pratt', 'Howe', 'Warren'].map((t, i) => ({ id: String(i), label: t }))}
+                    options={['Pratt', 'Howe', 'Warren'].map((nm, i) => ({ id: String(i), label: nm }))}
                     onChange={(v) => setP((old) => clampParams(setup, { ...old, tp: Number(v), mem: 0 }))}
                   />
                 </div>
-                <Slider label="Panjang rangka" symbol="L" unit="m" value={p.L} {...rg.L} onChange={set('L')} />
-                <Slider label="Tinggi rangka" symbol="h" unit="m" value={p.h} {...rg.h} onChange={(v) => set('h')(v)} />
-                <Slider label="Jumlah panel" symbol="n" unit="panel" value={p.n} {...rg.n} onChange={(v) => setP((old) => clampParams(setup, { ...old, n: v, mem: 0 }))} />
+                <Slider label={t('Panjang rangka', 'Truss length')} symbol="L" unit="m" value={p.L} {...rg.L} onChange={set('L')} />
+                <Slider label={t('Tinggi rangka', 'Truss height')} symbol="h" unit="m" value={p.h} {...rg.h} onChange={(v) => set('h')(v)} />
+                <Slider label={t('Jumlah panel', 'Number of panels')} symbol="n" unit={t('panel', 'panels')} value={p.n} {...rg.n} onChange={(v) => setP((old) => clampParams(setup, { ...old, n: v, mem: 0 }))} />
               </>
             )}
           </div>
 
           <div className="card">
-            <h3>Fungsi respons</h3>
+            <h3>{t('Fungsi respons', 'Response function')}</h3>
             <div style={{ marginBottom: 10 }}>
               <Segmented value={resp} options={resps.map((r) => ({ id: r.id, label: r.label }))} onChange={setResp} />
             </div>
             {(resp === 'V' || resp === 'M') && (
-              <Slider label="Posisi potongan dari ujung kiri" symbol="xₛ" unit="m" value={p.xs} {...rg.xs} onChange={set('xs')} />
+              <Slider label={t('Posisi potongan dari ujung kiri', 'Section position from the left end')} symbol="xₛ" unit="m" value={p.xs} {...rg.xs} onChange={set('xs')} />
             )}
             {setup === 'truss' && g && resp === 'N' && (
               <label className="slider" style={{ marginBottom: 6 }}>
                 <span className="slider-head">
-                  <span>Batang yang diamati</span>
+                  <span>{t('Batang yang diamati', 'Member observed')}</span>
                   <select className="speed" value={p.mem} onChange={(e) => set('mem')(Number(e.target.value))}>
                     {g.names.map((n, i) => (
                       <option key={i} value={i}>
@@ -431,20 +432,20 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                   </select>
                 </span>
                 <small className="slider-hint">
-                  {trussType(p)}: A = batang atas, B = bawah, V = tegak, D = diagonal. Klik batang di panggung untuk memilih.
+                  {trussType(p)}: {t('A = batang atas, B = bawah, V = tegak, D = diagonal. Klik batang di panggung untuk memilih.', 'A = top chord, B = bottom chord, V = vertical, D = diagonal. Click a member on the stage to select it.')}
                 </small>
               </label>
             )}
           </div>
 
           <div className="card">
-            <h3>Teori vs matriks kekakuan</h3>
+            <h3>{t('Teori vs matriks kekakuan', 'Theory vs stiffness matrix')}</h3>
             <table className="readout">
               <thead>
                 <tr>
                   <th />
-                  <th>Teori</th>
-                  <th>Matriks</th>
+                  <th>{t('Teori', 'Theory')}</th>
+                  <th>{t('Matriks', 'Matrix')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -452,23 +453,23 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                   <tr>
                     <th>η({fmt(pos, 2)} m)</th>
                     <td>{fmt(etaT, 4)}</td>
-                    <td>{etaM === null ? 'labil' : fmt(etaM, 4)}</td>
+                    <td>{etaM === null ? t('labil', 'unstable') : fmt(etaM, 4)}</td>
                   </tr>
                 )}
                 {veh === 'truk' && (
                   <tr>
-                    <th>{rl} akibat truk di X</th>
+                    <th>{rl} {t('akibat truk di X', 'due to truck at X')}</th>
                     <td>
                       {fmt(truckT, 2)} <small>Σ P·η</small>
                     </td>
                     <td>
-                      {truckM === null ? 'labil' : fmt(truckM, 2)} <small>{unitM}</small>
+                      {truckM === null ? t('labil', 'unstable') : fmt(truckM, 2)} <small>{unitM}</small>
                     </td>
                   </tr>
                 )}
                 {veh === 'lajur' && lajur && (
                   <tr>
-                    <th>{rl} pola {lajurSign > 0 ? 'maks +' : 'min −'}</th>
+                    <th>{rl} {t('pola', 'pattern')} {lajurSign > 0 ? t('maks +', 'max +') : t('min −', 'min −')}</th>
                     <td>
                       {fmt(lajurSign > 0 ? lajur.maxT : lajur.minT, 2)} <small>q·A + p·η</small>
                     </td>
@@ -478,24 +479,24 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                   </tr>
                 )}
                 <tr>
-                  <th>η maks (x = {fmt(stats.xMax, 2)} m)</th>
+                  <th>{t('η maks', 'η max')} (x = {fmt(stats.xMax, 2)} m)</th>
                   <td>{fmt(stats.max, 4)}</td>
                   <td>—</td>
                 </tr>
                 <tr>
-                  <th>η min (x = {fmt(stats.xMin, 2)} m)</th>
+                  <th>{t('η min', 'η min')} (x = {fmt(stats.xMin, 2)} m)</th>
                   <td>{fmt(stats.min, 4)}</td>
                   <td>—</td>
                 </tr>
                 <tr>
-                  <th>Luas positif A⁺</th>
+                  <th>{t('Luas positif A⁺', 'Positive area A⁺')}</th>
                   <td>
                     {fmt(stats.pos, 3)} <small>{resp === 'M' ? 'm²' : 'm'}</small>
                   </td>
                   <td>—</td>
                 </tr>
                 <tr>
-                  <th>Luas negatif A⁻</th>
+                  <th>{t('Luas negatif A⁻', 'Negative area A⁻')}</th>
                   <td>
                     {fmt(stats.neg, 3)} <small>{resp === 'M' ? 'm²' : 'm'}</small>
                   </td>
@@ -509,25 +510,24 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
           </div>
 
           <div className="card">
-            <h3>Beban berjalan</h3>
+            <h3>{t('Beban berjalan', 'Moving load')}</h3>
             <div style={{ marginBottom: 10 }}>
               <Segmented value={veh} options={VEHICLES} onChange={changeVeh} />
             </div>
             {veh === 'satuan' && (
               <p style={{ fontSize: 13.5, color: 'var(--mute)', margin: 0 }}>
-                Satu beban 1 kN berjalan dari kiri ke kanan. Nilai respons di setiap posisi = ordinat garis pengaruh. Titik biru dihitung
-                ulang oleh solver kekakuan setiap kali beban melewati titik jalur.
+                {t('Satu beban 1 kN berjalan dari kiri ke kanan. Nilai respons di setiap posisi = ordinat garis pengaruh. Titik biru dihitung ulang oleh solver kekakuan setiap kali beban melewati titik jalur.', 'A single 1 kN load travels from left to right. The response value at each position = the influence-line ordinate. The blue points are recomputed by the stiffness solver each time the load passes a track point.')}
               </p>
             )}
             {veh === 'truk' && ext && (
               <>
                 <div className="btn-row" style={{ marginTop: 0, marginBottom: 10 }}>
-                  <span style={{ fontSize: 14 }}>Arah</span>
+                  <span style={{ fontSize: 14 }}>{t('Arah', 'Direction')}</span>
                   <Segmented
                     value={String(dir)}
                     options={[
-                      { id: '1', label: '→ ke kanan' },
-                      { id: '-1', label: '← ke kiri' },
+                      { id: '1', label: t('→ ke kanan', '→ to the right') },
+                      { id: '-1', label: t('← ke kiri', '← to the left') },
                     ]}
                     onChange={(v) => {
                       const d = (Number(v) as 1 | -1) || 1
@@ -537,17 +537,17 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                     }}
                   />
                 </div>
-                <Slider label="Jarak gandar belakang" symbol="g" unit="m" value={p.g} {...rg.g} onChange={set('g')} hint="Truk T: 50 kN – 5 m – 225 kN – (4…9 m) – 225 kN" />
+                <Slider label={t('Jarak gandar belakang', 'Rear axle spacing')} symbol="g" unit="m" value={p.g} {...rg.g} onChange={set('g')} hint={t('Truk T: 50 kN – 5 m – 225 kN – (4…9 m) – 225 kN', 'T-truck: 50 kN – 5 m – 225 kN – (4…9 m) – 225 kN')} />
                 <table className="readout">
                   <tbody>
                     <tr>
-                      <th>Maks + ({ext.max.dir > 0 ? '→' : '←'}, X = {fmt(ext.max.X, 2)} m)</th>
+                      <th>{t('Maks', 'Max')} + ({ext.max.dir > 0 ? '→' : '←'}, X = {fmt(ext.max.X, 2)} m)</th>
                       <td>
                         {fmt(ext.max.val, 1)} <small>{unitM}</small>
                       </td>
                     </tr>
                     <tr>
-                      <th>Min − ({ext.min.dir > 0 ? '→' : '←'}, X = {fmt(ext.min.X, 2)} m)</th>
+                      <th>{t('Min', 'Min')} − ({ext.min.dir > 0 ? '→' : '←'}, X = {fmt(ext.min.X, 2)} m)</th>
                       <td>
                         {fmt(ext.min.val, 1)} <small>{unitM}</small>
                       </td>
@@ -556,25 +556,25 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                 </table>
                 <div className="btn-row">
                   <button className="btn ghost sm" onClick={() => goExtreme(ext.max)} disabled={ext.max.val <= 0}>
-                    Ke posisi maks
+                    {t('Ke posisi maks', 'Go to max position')}
                   </button>
                   <button className="btn ghost sm" onClick={() => goExtreme(ext.min)} disabled={ext.min.val >= 0}>
-                    Ke posisi min
+                    {t('Ke posisi min', 'Go to min position')}
                   </button>
                 </div>
               </>
             )}
             {veh === 'lajur' && lajur && (
               <>
-                <Slider label="Beban merata" symbol="q" unit="kN/m" value={p.q} {...rg.q} onChange={set('q')} />
-                <Slider label="Beban garis (terpusat)" symbol="p" unit="kN" value={p.pk} {...rg.pk} onChange={set('pk')} hint="per 1 m lebar lajur — SNI 1725: BTR 9 kPa (L ≤ 30 m), BGT 49 kN/m" />
+                <Slider label={t('Beban merata', 'Uniform load')} symbol="q" unit="kN/m" value={p.q} {...rg.q} onChange={set('q')} />
+                <Slider label={t('Beban garis (terpusat)', 'Line load (concentrated)')} symbol="p" unit="kN" value={p.pk} {...rg.pk} onChange={set('pk')} hint={t('per 1 m lebar lajur — SNI 1725: BTR 9 kPa (L ≤ 30 m), BGT 49 kN/m', 'per 1 m lane width — SNI 1725: BTR 9 kPa (L ≤ 30 m), BGT 49 kN/m')} />
                 <div className="btn-row" style={{ marginTop: 0, marginBottom: 6 }}>
-                  <span style={{ fontSize: 14 }}>Pola</span>
+                  <span style={{ fontSize: 14 }}>{t('Pola', 'Pattern')}</span>
                   <Segmented
                     value={String(lajurSign)}
                     options={[
-                      { id: '1', label: 'Maks +' },
-                      { id: '-1', label: 'Min −' },
+                      { id: '1', label: t('Maks +', 'Max +') },
+                      { id: '-1', label: t('Min −', 'Min −') },
                     ]}
                     onChange={(v) => setLajurSign(v === '-1' ? -1 : 1)}
                   />
@@ -582,19 +582,19 @@ export default function InfluenceRoom({ query, onQuery }: { query: string; onQue
                 <table className="readout">
                   <tbody>
                     <tr>
-                      <th>Maks + = q·A⁺ + p·η maks</th>
+                      <th>{t('Maks + = q·A⁺ + p·η maks', 'Max + = q·A⁺ + p·η max')}</th>
                       <td>
                         {fmt(lajur.maxT, 1)} <small>{unitM}</small>
                       </td>
                     </tr>
                     <tr>
-                      <th>Min − = q·A⁻ + p·η min</th>
+                      <th>{t('Min − = q·A⁻ + p·η min', 'Min − = q·A⁻ + p·η min')}</th>
                       <td>
                         {fmt(lajur.minT, 1)} <small>{unitM}</small>
                       </td>
                     </tr>
                     <tr>
-                      <th>Seluruh jalur dibebani q (+p maks)</th>
+                      <th>{t('Seluruh jalur dibebani q (+p maks)', 'Whole track loaded with q (+p max)')}</th>
                       <td>
                         {fmt(lajur.full, 1)} <small>{unitM}</small>
                       </td>
@@ -657,7 +657,7 @@ function drawTruckPlot(c: HTMLCanvasElement, setup: Setup, p: Params, resp: stri
   chart(ctx, 0, 0, w, h, {
     x: [r.min, r.max],
     y: [lo, hi],
-    xlabel: 'X gandar depan (m)',
+    xlabel: t('X gandar depan (m)', 'X of front axle (m)'),
     ylabel: `${respLabel(setup, p, resp)} (${resp === 'M' ? 'kN·m' : 'kN'})`,
     series: [{ pts, color: C.green, label: 'Σ Pᵢ·η(xᵢ)' }],
     vmarks: [{ v: X, color: C.orange }, ...supportsX(setup, p).map((s) => ({ v: s, color: '#c9c6ba' }))],
@@ -669,15 +669,15 @@ function drawTruckPlot(c: HTMLCanvasElement, setup: Setup, p: Params, resp: stri
 // ---------- catatan teori di tabel ----------
 
 function theoryNote(setup: Setup, resp: string, rt: ReturnType<typeof findRitter>, names: string[]) {
-  if (setup === 'sederhana') return 'Teori: statika (Müller–Breslau) — garis pengaruh balok statis tertentu selalu terdiri dari garis lurus.'
+  if (setup === 'sederhana') return t('Teori: statika (Müller–Breslau) — garis pengaruh balok statis tertentu selalu terdiri dari garis lurus.', 'Theory: statics (Müller–Breslau) — influence lines of a statically determinate beam always consist of straight lines.')
   if (setup === 'menerus')
-    return `Teori: persamaan tiga momen untuk beban 1 kN di tiap posisi → momen tumpuan → reaksi → ${resp[0] === 'R' ? 'reaksi' : resp}. Kurva = kubik per bentang.`
-  if (resp[0] === 'R') return 'Reaksi rangka sama dengan balok sederhana bentang L.'
-  if (!rt) return 'Tidak ditemukan potongan Ritter untuk batang ini.'
+    return t(`Teori: persamaan tiga momen untuk beban 1 kN di tiap posisi → momen tumpuan → reaksi → ${resp[0] === 'R' ? 'reaksi' : resp}. Kurva = kubik per bentang.`, `Theory: three-moment equation for a 1 kN load at each position → support moments → reactions → ${resp[0] === 'R' ? 'reaction' : resp}. Curve = cubic per span.`)
+  if (resp[0] === 'R') return t('Reaksi rangka sama dengan balok sederhana bentang L.', 'Truss reactions equal those of a simple beam of span L.')
+  if (!rt) return t('Tidak ditemukan potongan Ritter untuk batang ini.', 'No Ritter section found for this member.')
   const cut = rt.cut.map((m) => names[m]).join(', ')
   return rt.kind === 'vertikal'
-    ? `Teori: potongan melalui ${cut} — batang lain horizontal, jadi ΣFy = 0 memberi N = −V/sin θ. Lantai diteruskan gelagar memanjang ke simpul: garis lurus antar simpul.`
-    : `Teori: potongan Ritter melalui ${cut}, ΣM terhadap O (${fmt(rt.O!.x, 2)}; ${fmt(rt.O!.y, 2)}) m: N = M_O / lengan. Garis lurus antar simpul panel.`
+    ? t(`Teori: potongan melalui ${cut} — batang lain horizontal, jadi ΣFy = 0 memberi N = −V/sin θ. Lantai diteruskan gelagar memanjang ke simpul: garis lurus antar simpul.`, `Theory: section through ${cut} — the other members are horizontal, so ΣFy = 0 gives N = −V/sin θ. The deck load is passed by stringers to the joints: straight line between joints.`)
+    : t(`Teori: potongan Ritter melalui ${cut}, ΣM terhadap O (${fmt(rt.O!.x, 2)}; ${fmt(rt.O!.y, 2)}) m: N = M_O / lengan. Garis lurus antar simpul panel.`, `Theory: Ritter section through ${cut}, ΣM about O (${fmt(rt.O!.x, 2)}; ${fmt(rt.O!.y, 2)}) m: N = M_O / arm. Straight line between panel joints.`)
 }
 
 // ---------- catatan ----------
@@ -685,47 +685,41 @@ function theoryNote(setup: Setup, resp: string, rt: ReturnType<typeof findRitter
 function Notes({ setup, p }: { setup: Setup; p: Params }) {
   const concept: React.ReactNode[] = [
     <>
-      <b>Garis pengaruh</b> (influence line) menunjukkan nilai <i>satu</i> respons di <i>satu</i> titik tetap (reaksi, V atau M di potongan,
-      gaya satu batang) ketika beban satuan 1 kN berpindah sepanjang struktur. Berbeda dengan diagram M, yang menunjukkan momen di
-      <i> semua</i> titik untuk beban yang diam.
+      <b>{t('Garis pengaruh', 'Influence line')}</b>{t(' (influence line) menunjukkan nilai ', ' shows the value of ')}<i>{t('satu', 'one')}</i>{t(' respons di ', ' response at ')}<i>{t('satu', 'one')}</i>{t(' titik tetap (reaksi, V atau M di potongan, gaya satu batang) ketika beban satuan 1 kN berpindah sepanjang struktur. Berbeda dengan diagram M, yang menunjukkan momen di ', ' fixed point (reaction, V or M at a section, force in one member) as a 1 kN unit load moves along the structure. Unlike the M diagram, which shows the moment at ')}<i>{t(' semua', 'all')}</i>{t(' titik untuk beban yang diam.', ' points for a stationary load.')}
     </>,
     <>
-      <b>Superposisi:</b> efek beban apa pun = <code>Σ Pᵢ·η(xᵢ)</code> untuk beban terpusat dan <code>q·∫η dx</code> untuk beban merata.
-      Karena itu cukup satu garis pengaruh untuk mencari posisi kendaraan paling menentukan.
+      <b>{t('Superposisi:', 'Superposition:')}</b>{t(' efek beban apa pun = ', ' the effect of any load = ')}<code>Σ Pᵢ·η(xᵢ)</code>{t(' untuk beban terpusat dan ', ' for concentrated loads and ')}<code>q·∫η dx</code>{t(' untuk beban merata. Karena itu cukup satu garis pengaruh untuk mencari posisi kendaraan paling menentukan.', ' for uniform loads. Hence a single influence line is enough to find the governing vehicle position.')}
     </>,
     <>
-      <b>Prinsip Müller–Breslau:</b> garis pengaruh sebuah gaya = bentuk lendutan struktur bila gaya itu dilepas (sendi untuk M, geseran
-      untuk V, tumpuan dilepas untuk R) dan diberi perpindahan satuan. Struktur statis tertentu → mekanisme kaku → garis lurus; statis tak
-      tentu → lendutan elastis → garis lengkung.
+      <b>{t('Prinsip Müller–Breslau:', 'Müller–Breslau principle:')}</b>{t(' garis pengaruh sebuah gaya = bentuk lendutan struktur bila gaya itu dilepas (sendi untuk M, geseran untuk V, tumpuan dilepas untuk R) dan diberi perpindahan satuan. Struktur statis tertentu → mekanisme kaku → garis lurus; statis tak tentu → lendutan elastis → garis lengkung.', ' the influence line of a force = the deflected shape of the structure when that force is released (a hinge for M, a sliding joint for V, a removed support for R) and given a unit displacement. Statically determinate structure → rigid mechanism → straight lines; statically indeterminate → elastic deflection → curved line.')}
     </>,
   ]
   const tryThis: React.ReactNode[] = []
   if (setup === 'sederhana') {
-    tryThis.push(`Pilih M dan geser potongan: ordinat maksimum selalu di bawah potongan = a·b/L. Di tengah bentang: L/4 = ${fmt(p.L / 4, 2)} m.`)
-    tryThis.push('Pilih V: ada loncatan sebesar 1 tepat di potongan — sisi kiri −a/L, sisi kanan +b/L. Mengapa tingginya selalu 1?')
-    tryThis.push('Beri kantilever c₂: garis pengaruh R_B memanjang melewati 1, R_A menjadi negatif — beban di ujung kantilever mengangkat tumpuan A.')
-    tryThis.push('Aktifkan Müller–Breslau: balok berputar kaku sebagai mekanisme, bentuknya persis garis pengaruh.')
+    tryThis.push(t(`Pilih M dan geser potongan: ordinat maksimum selalu di bawah potongan = a·b/L. Di tengah bentang: L/4 = ${fmt(p.L / 4, 2)} m.`, `Select M and move the section: the maximum ordinate is always under the section = a·b/L. At midspan: L/4 = ${fmt(p.L / 4, 2)} m.`))
+    tryThis.push(t('Pilih V: ada loncatan sebesar 1 tepat di potongan — sisi kiri −a/L, sisi kanan +b/L. Mengapa tingginya selalu 1?', 'Select V: there is a jump of 1 right at the section — left side −a/L, right side +b/L. Why is the jump always 1?'))
+    tryThis.push(t('Beri kantilever c₂: garis pengaruh R_B memanjang melewati 1, R_A menjadi negatif — beban di ujung kantilever mengangkat tumpuan A.', 'Add cantilever c₂: the R_B influence line extends beyond 1, R_A becomes negative — a load at the cantilever tip lifts support A.'))
+    tryThis.push(t('Aktifkan Müller–Breslau: balok berputar kaku sebagai mekanisme, bentuknya persis garis pengaruh.', 'Enable Müller–Breslau: the beam rotates rigidly as a mechanism, and its shape is exactly the influence line.'))
   } else if (setup === 'menerus') {
-    tryThis.push('Pilih R_B (tumpuan tengah): kurva melengkung dan beban di tengah bentang 1 memberi 11/16 bila bentang sama — bukan 1/2.')
-    tryThis.push('Pindahkan potongan M ke tumpuan B: seluruh garis pengaruh negatif. Momen tumpuan selalu hogging untuk beban di mana saja.')
-    tryThis.push('Potongan M di tengah bentang 1: bentang 2 memberi ordinat negatif — beban lajur maksimum hanya membebani bentang berselang (pola papan catur).')
-    tryThis.push('Bandingkan Truk T dengan beban lajur pada L besar: untuk bentang panjang beban merata lebih menentukan.')
+    tryThis.push(t('Pilih R_B (tumpuan tengah): kurva melengkung dan beban di tengah bentang 1 memberi 11/16 bila bentang sama — bukan 1/2.', 'Select R_B (middle support): the curve is curved and a load at midspan of span 1 gives 11/16 for equal spans — not 1/2.'))
+    tryThis.push(t('Pindahkan potongan M ke tumpuan B: seluruh garis pengaruh negatif. Momen tumpuan selalu hogging untuk beban di mana saja.', 'Move the M section to support B: the whole influence line is negative. The support moment is always hogging for a load anywhere.'))
+    tryThis.push(t('Potongan M di tengah bentang 1: bentang 2 memberi ordinat negatif — beban lajur maksimum hanya membebani bentang berselang (pola papan catur).', 'M section at midspan of span 1: span 2 gives negative ordinates — the maximum lane load loads only alternate spans (checkerboard pattern).'))
+    tryThis.push(t('Bandingkan Truk T dengan beban lajur pada L besar: untuk bentang panjang beban merata lebih menentukan.', 'Compare the T-truck with the lane load at large L: for long spans the uniform load governs.'))
   } else {
     concept.push(
       <>
-        <b>Lantai di batang bawah:</b> kendaraan bertumpu pada gelagar memanjang yang meneruskan beban ke simpul panel. Karena itu garis
-        pengaruh gaya batang lurus di antara dua simpul berurutan, dan patah hanya di simpul.
+        <b>{t('Lantai di batang bawah:', 'Deck on the bottom chord:')}</b>{t(' kendaraan bertumpu pada gelagar memanjang yang meneruskan beban ke simpul panel. Karena itu garis pengaruh gaya batang lurus di antara dua simpul berurutan, dan patah hanya di simpul.', ' the vehicle rests on stringers that pass the load to the panel joints. Hence the member-force influence line is straight between two consecutive joints and kinks only at the joints.')}
       </>,
     )
-    tryThis.push('Batang bawah (B) selalu tarik, batang atas (A) selalu tekan: bentuknya = garis pengaruh M di titik O dibagi h.')
-    tryThis.push('Diagonal di dekat tengah bentang punya bagian positif dan negatif — bisa bergantian tarik dan tekan saat kendaraan lewat.')
-    tryThis.push('Pratt: pilih batang tegak di samping tumpuan (V1). Garis pengaruhnya hanya sebuah segitiga di dua panel: batang penggantung.')
-    tryThis.push('Gandakan h: semua ordinat batang tepi menjadi setengahnya; diagonal juga turun karena sin θ membesar.')
+    tryThis.push(t('Batang bawah (B) selalu tarik, batang atas (A) selalu tekan: bentuknya = garis pengaruh M di titik O dibagi h.', 'Bottom chord (B) is always in tension, top chord (A) always in compression: its shape = the influence line of M at point O divided by h.'))
+    tryThis.push(t('Diagonal di dekat tengah bentang punya bagian positif dan negatif — bisa bergantian tarik dan tekan saat kendaraan lewat.', 'Diagonals near midspan have positive and negative parts — they can alternate between tension and compression as the vehicle passes.'))
+    tryThis.push(t('Pratt: pilih batang tegak di samping tumpuan (V1). Garis pengaruhnya hanya sebuah segitiga di dua panel: batang penggantung.', 'Pratt: select the vertical next to the support (V1). Its influence line is only a triangle over two panels: a hanger.'))
+    tryThis.push(t('Gandakan h: semua ordinat batang tepi menjadi setengahnya; diagonal juga turun karena sin θ membesar.', 'Double h: all chord ordinates halve; the diagonals also decrease because sin θ increases.'))
   }
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         <ul>
           {concept.map((c, i) => (
             <li key={i}>{c}</li>
@@ -733,7 +727,7 @@ function Notes({ setup, p }: { setup: Setup; p: Params }) {
         </ul>
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
           {tryThis.map((c, i) => (
             <li key={i}>{c}</li>

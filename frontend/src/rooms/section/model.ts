@@ -1,4 +1,5 @@
 // Model Room Section: bentuk penampang, dimensi (mm), beban, rentang slider, query URL.
+import { t } from '../../i18n'
 import { props, type Part } from './section'
 
 export type Setup = 'properti' | 'lentur' | 'geser'
@@ -27,20 +28,20 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'properti', label: 'Properti', hint: 'titik berat, momen inersia, Steiner, sumbu utama, modulus plastis' },
-  { id: 'lentur', label: 'Tegangan Normal', hint: 'aksial + lentur dua arah, garis netral, inti penampang' },
-  { id: 'geser', label: 'Tegangan Geser', hint: 'τ = VQ/(Ib), aliran geser, sayap vs badan' },
+  { id: 'properti', label: t('Properti', 'Properties'), hint: t('titik berat, momen inersia, Steiner, sumbu utama, modulus plastis', 'centroid, moment of inertia, parallel-axis theorem, principal axes, plastic modulus') },
+  { id: 'lentur', label: t('Tegangan Normal', 'Normal Stress'), hint: t('aksial + lentur dua arah, garis netral, inti penampang', 'axial + biaxial bending, neutral axis, section kern') },
+  { id: 'geser', label: t('Tegangan Geser', 'Shear Stress'), hint: t('τ = VQ/(Ib), aliran geser, sayap vs badan', 'τ = VQ/(Ib), shear flow, flange vs web') },
 ]
 
 export const SHAPES: { id: Shape; label: string; dims: (keyof Params)[] }[] = [
-  { id: 'persegi', label: 'Persegi', dims: ['b', 'h'] },
-  { id: 'kotak', label: 'Kotak', dims: ['b', 'h', 't'] },
+  { id: 'persegi', label: t('Persegi', 'Rectangle'), dims: ['b', 'h'] },
+  { id: 'kotak', label: t('Kotak', 'Box'), dims: ['b', 'h', 't'] },
   { id: 'wf', label: 'I / WF', dims: ['b', 'h', 'tf', 'tw'] },
   { id: 'tee', label: 'T', dims: ['b', 'h', 'tf', 'tw'] },
-  { id: 'kanal', label: 'Kanal C', dims: ['b', 'h', 'tf', 'tw'] },
-  { id: 'siku', label: 'Siku L', dims: ['b', 'h', 't'] },
+  { id: 'kanal', label: t('Kanal C', 'Channel C'), dims: ['b', 'h', 'tf', 'tw'] },
+  { id: 'siku', label: t('Siku L', 'Angle L'), dims: ['b', 'h', 't'] },
   { id: 'zee', label: 'Z', dims: ['b', 'h', 'tf', 'tw'] },
-  { id: 'pipa', label: 'Pipa / bulat', dims: ['D', 't'] },
+  { id: 'pipa', label: t('Pipa / bulat', 'Pipe / round'), dims: ['D', 't'] },
 ]
 
 const DIMS: Record<Shape, Partial<Params>> = {
@@ -119,12 +120,12 @@ export const RANGES: Record<keyof Params, Range> = {
 }
 
 export const DIM_LABEL: Partial<Record<keyof Params, [string, string]>> = {
-  b: ['Lebar (sayap)', 'b'],
-  h: ['Tinggi', 'h'],
-  tf: ['Tebal sayap', 'tf'],
-  tw: ['Tebal badan', 'tw'],
-  t: ['Tebal dinding / kaki', 't'],
-  D: ['Diameter luar', 'D'],
+  b: [t('Lebar (sayap)', 'Width (flange)'), 'b'],
+  h: [t('Tinggi', 'Height'), 'h'],
+  tf: [t('Tebal sayap', 'Flange thickness'), 'tf'],
+  tw: [t('Tebal badan', 'Web thickness'), 'tw'],
+  t: [t('Tebal dinding / kaki', 'Wall / leg thickness'), 't'],
+  D: [t('Diameter luar', 'Outer diameter'), 'D'],
 }
 
 const clamp = (v: number, r: Range) => Math.min(r.max, Math.max(r.min, v))
@@ -171,34 +172,34 @@ const rect = (name: string, x0: number, y0: number, x1: number, y1: number, sign
 
 /** Bagian penampang, titik acuan (0, 0) di pojok kiri bawah kotak pembatas. */
 export function buildParts(shape: Shape, p: Params): Part[] {
-  const { b, h, tf, tw, t, D } = p
+  const { b, h, tf, tw, t: tt, D } = p
   switch (shape) {
     case 'persegi':
-      return [rect('Persegi', 0, 0, b, h)]
+      return [rect(t('Persegi', 'Rectangle'), 0, 0, b, h)]
     case 'kotak':
-      return [rect('Kotak luar', 0, 0, b, h), rect('Rongga', t, t, b - t, h - t, -1)]
+      return [rect(t('Kotak luar', 'Outer box'), 0, 0, b, h), rect(t('Rongga', 'Void'), tt, tt, b - tt, h - tt, -1)]
     case 'wf':
       return [
-        rect('Sayap atas', 0, h - tf, b, h),
-        rect('Badan', (b - tw) / 2, tf, (b + tw) / 2, h - tf),
-        rect('Sayap bawah', 0, 0, b, tf),
+        rect(t('Sayap atas', 'Top flange'), 0, h - tf, b, h),
+        rect(t('Badan', 'Web'), (b - tw) / 2, tf, (b + tw) / 2, h - tf),
+        rect(t('Sayap bawah', 'Bottom flange'), 0, 0, b, tf),
       ]
     case 'tee':
-      return [rect('Sayap', 0, h - tf, b, h), rect('Badan', (b - tw) / 2, 0, (b + tw) / 2, h - tf)]
+      return [rect(t('Sayap', 'Flange'), 0, h - tf, b, h), rect(t('Badan', 'Web'), (b - tw) / 2, 0, (b + tw) / 2, h - tf)]
     case 'kanal':
-      return [rect('Sayap atas', tw, h - tf, b, h), rect('Badan', 0, 0, tw, h), rect('Sayap bawah', tw, 0, b, tf)]
+      return [rect(t('Sayap atas', 'Top flange'), tw, h - tf, b, h), rect(t('Badan', 'Web'), 0, 0, tw, h), rect(t('Sayap bawah', 'Bottom flange'), tw, 0, b, tf)]
     case 'siku':
-      return [rect('Kaki tegak', 0, 0, t, h), rect('Kaki datar', t, 0, b, t)]
+      return [rect(t('Kaki tegak', 'Vertical leg'), 0, 0, tt, h), rect(t('Kaki datar', 'Horizontal leg'), tt, 0, b, tt)]
     case 'zee':
       return [
-        rect('Sayap atas', b, h - tf, 2 * b - tw, h),
-        rect('Badan', b - tw, 0, b, h),
-        rect('Sayap bawah', 0, 0, b - tw, tf),
+        rect(t('Sayap atas', 'Top flange'), b, h - tf, 2 * b - tw, h),
+        rect(t('Badan', 'Web'), b - tw, 0, b, h),
+        rect(t('Sayap bawah', 'Bottom flange'), 0, 0, b - tw, tf),
       ]
     case 'pipa': {
       const R = D / 2
-      const out: Part[] = [{ kind: 'circ', name: 'Lingkaran luar', x: R, y: R, r: R, sign: 1 }]
-      if (t < R - 1e-9) out.push({ kind: 'circ', name: 'Rongga', x: R, y: R, r: R - t, sign: -1 })
+      const out: Part[] = [{ kind: 'circ', name: t('Lingkaran luar', 'Outer circle'), x: R, y: R, r: R, sign: 1 }]
+      if (tt < R - 1e-9) out.push({ kind: 'circ', name: t('Rongga', 'Void'), x: R, y: R, r: R - tt, sign: -1 })
       return out
     }
   }

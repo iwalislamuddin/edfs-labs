@@ -1,4 +1,5 @@
 // Model Room Hydrostatic: setup, parameter, rentang slider, geometri pintu & busur, query URL.
+import { t } from '../../i18n'
 import type { Arc, Gate, GateShape, GateSystem, Hinge, Layer, Vessel } from './hydro'
 
 export type Setup = 'tekanan' | 'pintu' | 'lengkung'
@@ -43,40 +44,40 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'tekanan', label: 'Tekanan', hint: 'p = p0 + Σγh, fluida berlapis, piezometer, paradoks hidrostatis' },
-  { id: 'pintu', label: 'Pintu Bidang', hint: 'F = γ·hc·A, pusat tekanan, engsel, pintu otomatis' },
-  { id: 'lengkung', label: 'Permukaan Lengkung', hint: 'FH proyeksi tegak, FV badan tekanan, pintu radial' },
+  { id: 'tekanan', label: t('Tekanan', 'Pressure'), hint: t('p = p0 + Σγh, fluida berlapis, piezometer, paradoks hidrostatis', 'p = p0 + Σγh, layered fluids, piezometer, hydrostatic paradox') },
+  { id: 'pintu', label: t('Pintu Bidang', 'Plane Gate'), hint: t('F = γ·hc·A, pusat tekanan, engsel, pintu otomatis', 'F = γ·hc·A, centre of pressure, hinge, self-opening gate') },
+  { id: 'lengkung', label: t('Permukaan Lengkung', 'Curved Surface'), hint: t('FH proyeksi tegak, FV badan tekanan, pintu radial', 'FH vertical projection, FV pressure body, radial gate') },
 ]
 
 export const VESSELS: { id: Vessel; label: string }[] = [
-  { id: 'tegak', label: 'Tegak' },
-  { id: 'melebar', label: 'Melebar' },
-  { id: 'menyempit', label: 'Leher sempit' },
+  { id: 'tegak', label: t('Tegak', 'Straight') },
+  { id: 'melebar', label: t('Melebar', 'Widening') },
+  { id: 'menyempit', label: t('Leher sempit', 'Narrow neck') },
 ]
 export const GATE_SHAPES: { id: GateShape; label: string }[] = [
-  { id: 'persegi', label: 'Persegi' },
-  { id: 'lingkaran', label: 'Lingkaran' },
-  { id: 'segitiga', label: 'Segitiga' },
+  { id: 'persegi', label: t('Persegi', 'Rectangle') },
+  { id: 'lingkaran', label: t('Lingkaran', 'Circle') },
+  { id: 'segitiga', label: t('Segitiga', 'Triangle') },
 ]
 export const HINGES: { id: Hinge; label: string; title: string }[] = [
-  { id: 'atas', label: 'Engsel atas', title: 'berputar di tepi atas, ditahan di tepi bawah' },
-  { id: 'bawah', label: 'Engsel bawah', title: 'berputar di tepi bawah, ditahan di tepi atas' },
-  { id: 'poros', label: 'Poros (otomatis)', title: 'berputar di poros, ditahan stop di tepi bawah — membuka sendiri bila muka air tinggi' },
+  { id: 'atas', label: t('Engsel atas', 'Top hinge'), title: t('berputar di tepi atas, ditahan di tepi bawah', 'rotates about the top edge, held at the bottom edge') },
+  { id: 'bawah', label: t('Engsel bawah', 'Bottom hinge'), title: t('berputar di tepi bawah, ditahan di tepi atas', 'rotates about the bottom edge, held at the top edge') },
+  { id: 'poros', label: t('Poros (otomatis)', 'Pivot (automatic)'), title: t('berputar di poros, ditahan stop di tepi bawah — membuka sendiri bila muka air tinggi', 'rotates about a pivot, held by a stop at the bottom edge — opens by itself when the water level is high') },
 ]
 export const CURVES: { id: Curve; label: string; title: string }[] = [
-  { id: 'radial', label: 'Pintu radial', title: 'pintu Tainter: busur dengan poros di hilir, air di sisi cembung' },
-  { id: 'cekung', label: 'Kuadran cekung', title: 'air di sisi pusat lingkaran (di atas busur)' },
-  { id: 'cembung', label: 'Kuadran cembung', title: 'busur menonjol ke arah air' },
-  { id: 'gantung', label: 'Kuadran menggantung', title: 'permukaan menghadap ke bawah: FV ke atas (badan tekanan khayal)' },
+  { id: 'radial', label: t('Pintu radial', 'Radial gate'), title: t('pintu Tainter: busur dengan poros di hilir, air di sisi cembung', 'Tainter gate: arc with the pivot downstream, water on the convex side') },
+  { id: 'cekung', label: t('Kuadran cekung', 'Concave quadrant'), title: t('air di sisi pusat lingkaran (di atas busur)', 'water on the centre side of the circle (above the arc)') },
+  { id: 'cembung', label: t('Kuadran cembung', 'Convex quadrant'), title: t('busur menonjol ke arah air', 'arc bulging toward the water') },
+  { id: 'gantung', label: t('Kuadran menggantung', 'Overhanging quadrant'), title: t('permukaan menghadap ke bawah: FV ke atas (badan tekanan khayal)', 'surface facing downward: FV acts upward (imaginary pressure body)') },
 ]
 
 export const FLUIDS: { label: string; rho: number }[] = [
-  { label: 'Air tawar', rho: 1000 },
-  { label: 'Air laut', rho: 1025 },
-  { label: 'Minyak', rho: 850 },
-  { label: 'Bensin', rho: 720 },
-  { label: 'Gliserin', rho: 1260 },
-  { label: 'Raksa', rho: 13600 },
+  { label: t('Air tawar', 'Fresh water'), rho: 1000 },
+  { label: t('Air laut', 'Seawater'), rho: 1025 },
+  { label: t('Minyak', 'Oil'), rho: 850 },
+  { label: t('Bensin', 'Petrol'), rho: 720 },
+  { label: t('Gliserin', 'Glycerin'), rho: 1260 },
+  { label: t('Raksa', 'Mercury'), rho: 13600 },
 ]
 
 /** Bejana Room Tekanan: lebar dasar B (m) dan tinggi Hv (m). */

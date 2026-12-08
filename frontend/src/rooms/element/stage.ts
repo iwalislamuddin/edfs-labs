@@ -3,6 +3,7 @@ import { arrow } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { hooke, principal, principal3, transform, transformStrain, type Stress } from './mohr'
 import type { Params, Setup } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 const RAD = Math.PI / 180
@@ -241,7 +242,7 @@ function drawStressElement(ctx: Ctx, cx: number, cy: number, a: number, p: Param
   ctx.font = FONT
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText('MPa · tarik +', 12, 10)
+  ctx.fillText(t('MPa · tarik +', 'MPa · tension +'), 12, 10)
 }
 
 // ---------- elemen regangan (terdeformasi) ----------
@@ -331,7 +332,7 @@ function drawStrainElement(ctx: Ctx, cx: number, cy: number, a: number, p: Param
   ctx.font = FONT
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText(`deformasi diperbesar ${p.k}×`, 12, 10)
+  ctx.fillText(t(`deformasi diperbesar ${p.k}×`, `deformation magnified ${p.k}×`), 12, 10)
 }
 
 // ---------- kubus 3D sederhana ----------
@@ -385,7 +386,7 @@ function drawCube(ctx: Ctx, cx: number, cy: number, a: number, p: Params) {
   ctx.font = FONT
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText('MPa · τxz = τyz = 0 → σz tegangan utama', 12, 10)
+  ctx.fillText(t('MPa · τxz = τyz = 0 → σz tegangan utama', 'MPa · τxz = τyz = 0 → σz is a principal stress'), 12, 10)
 }
 
 // ---------- lingkaran Mohr ----------
@@ -423,9 +424,9 @@ function drawMohr(ctx: Ctx, b: Box, st: StageState): Layout['mohr'] {
   ctx.fillText(`${sym[0]} ${u}`.trim(), b.x1 - 12, py(0) - 4)
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText(`${sym[1]} (+ ke bawah)`, px(0) + 5, b.y1 - 26)
+  ctx.fillText(t(`${sym[1]} (+ ke bawah)`, `${sym[1]} (+ downward)`), px(0) + 5, b.y1 - 26)
   ctx.font = FONT
-  ctx.fillText(strain ? 'Lingkaran Mohr regangan' : 'Lingkaran Mohr', b.x0 + 12, b.y0 + 10)
+  ctx.fillText(strain ? t('Lingkaran Mohr regangan', 'Strain Mohr’s circle') : t('Lingkaran Mohr', 'Mohr’s circle'), b.x0 + 12, b.y0 + 10)
 
   const circle = (c: number, r: number) => {
     ctx.beginPath()
@@ -462,7 +463,7 @@ function drawMohr(ctx: Ctx, b: Box, st: StageState): Layout['mohr'] {
     })
     const tm = (a1 - a3) / 2
     dot(ctx, px((a1 + a3) / 2), py(-tm), COL.zone, 4)
-    label(ctx, `τmaks mutlak = ${fmt(tm)}`, px((a1 + a3) / 2), py(-tm) - 13, COL.zone, 'center', true)
+    label(ctx, t(`τmaks mutlak = ${fmt(tm)}`, `τmax absolute = ${fmt(tm)}`), px((a1 + a3) / 2), py(-tm) - 13, COL.zone, 'center', true)
     // titik X dan Y bidang xy
     markXY(ctx, s, px, py, '', 1, false)
     return { x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, px, py, C: pr.C, R: pr.R, phi0: Math.atan2(s.txy, (s.sx - s.sy) / 2) }

@@ -1,5 +1,6 @@
 // Model Room Earthquake: setup + parameter (tersimpan di URL).
 import { MOTIONS, type MotionKind } from '../../lab/ground'
+import { t } from '../../i18n'
 
 export type Setup = 'spektrum' | 'isolasi'
 
@@ -16,8 +17,8 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'spektrum', label: 'Spektrum Respons', hint: 'SDOF di atas tanah bergempa — bangun spektrum titik demi titik' },
-  { id: 'isolasi', label: 'Isolasi Dasar', hint: 'bandingkan gedung terjepit dan gedung di atas isolator' },
+  { id: 'spektrum', label: t('Spektrum Respons', 'Response Spectrum'), hint: t('SDOF di atas tanah bergempa — bangun spektrum titik demi titik', 'SDOF on shaking ground — build the spectrum point by point') },
+  { id: 'isolasi', label: t('Isolasi Dasar', 'Base Isolation'), hint: t('bandingkan gedung terjepit dan gedung di atas isolator', 'compare a fixed-base building with one on isolators') },
 ]
 
 export interface Range {

@@ -1,4 +1,5 @@
 // Model Room Buoyancy: setup, parameter, rentang slider, turunan geometri/massa, query URL.
+import { t } from '../../i18n'
 import { heightOf, hullArea, sectionAt, solidArea, type Dim, type Pt, type Shape } from './buoy'
 
 export type Setup = 'archimedes' | 'stabilitas'
@@ -38,40 +39,40 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'archimedes', label: 'Archimedes', hint: 'Fb = ρ·g·V terendam, sarat, ketinggian muncul, beban tambahan' },
-  { id: 'stabilitas', label: 'Stabilitas', hint: 'B, M, G, GM = KB + BM − KG, kurva lengan penegak GZ(φ), terguling' },
+  { id: 'archimedes', label: 'Archimedes', hint: t('Fb = ρ·g·V terendam, sarat, ketinggian muncul, beban tambahan', 'Fb = ρ·g·V submerged, draft, freeboard, added load') },
+  { id: 'stabilitas', label: t('Stabilitas', 'Stability'), hint: t('B, M, G, GM = KB + BM − KG, kurva lengan penegak GZ(φ), terguling', 'B, M, G, GM = KB + BM − KG, righting-arm curve GZ(φ), capsizing') },
 ]
 
 export const ARCH_SHAPES: { id: Shape; label: string; title: string }[] = [
-  { id: 'persegi', label: 'Balok', title: 'penampang persegi panjang padat' },
-  { id: 'lingkaran', label: 'Silinder', title: 'silinder horizontal (penampang lingkaran)' },
-  { id: 'segitiga', label: 'Prisma V', title: 'prisma segitiga, puncak di bawah' },
-  { id: 'berongga', label: 'Kotak berongga', title: 'kotak berdinding tipis berisi udara (seperti lambung baja)' },
+  { id: 'persegi', label: t('Balok', 'Block'), title: t('penampang persegi panjang padat', 'solid rectangular section') },
+  { id: 'lingkaran', label: t('Silinder', 'Cylinder'), title: t('silinder horizontal (penampang lingkaran)', 'horizontal cylinder (circular section)') },
+  { id: 'segitiga', label: t('Prisma V', 'V prism'), title: t('prisma segitiga, puncak di bawah', 'triangular prism, apex at the bottom') },
+  { id: 'berongga', label: t('Kotak berongga', 'Hollow box'), title: t('kotak berdinding tipis berisi udara (seperti lambung baja)', 'thin-walled box filled with air (like a steel hull)') },
 ]
 export const STAB_SHAPES: { id: Shape; label: string; title: string }[] = [
-  { id: 'persegi', label: 'Ponton', title: 'ponton persegi panjang' },
-  { id: 'trapesium', label: 'Trapesium', title: 'lambung bentuk V terpotong, melebar ke atas' },
-  { id: 'segitiga', label: 'Lambung V', title: 'lambung V penuh: puncak di lunas' },
-  { id: 'lingkaran', label: 'Silinder', title: 'penampang lingkaran' },
-  { id: 'katamaran', label: 'Katamaran', title: 'dua lambung ramping dihubungkan dek' },
+  { id: 'persegi', label: t('Ponton', 'Pontoon'), title: t('ponton persegi panjang', 'rectangular pontoon') },
+  { id: 'trapesium', label: t('Trapesium', 'Trapezoid'), title: t('lambung bentuk V terpotong, melebar ke atas', 'truncated V hull, widening upward') },
+  { id: 'segitiga', label: t('Lambung V', 'V hull'), title: t('lambung V penuh: puncak di lunas', 'full V hull: apex at the keel') },
+  { id: 'lingkaran', label: t('Silinder', 'Cylinder'), title: t('penampang lingkaran', 'circular section') },
+  { id: 'katamaran', label: t('Katamaran', 'Catamaran'), title: t('dua lambung ramping dihubungkan dek', 'two slender hulls joined by a deck') },
 ]
 
 export const MATERIALS: { label: string; rho: number }[] = [
-  { label: 'Gabus', rho: 240 },
-  { label: 'Kayu pinus', rho: 500 },
-  { label: 'Kayu jati', rho: 650 },
-  { label: 'Es', rho: 917 },
-  { label: 'Aluminium', rho: 2700 },
-  { label: 'Beton', rho: 2400 },
-  { label: 'Baja', rho: 7850 },
+  { label: t('Gabus', 'Cork'), rho: 240 },
+  { label: t('Kayu pinus', 'Pine wood'), rho: 500 },
+  { label: t('Kayu jati', 'Teak wood'), rho: 650 },
+  { label: t('Es', 'Ice'), rho: 917 },
+  { label: t('Aluminium', 'Aluminium'), rho: 2700 },
+  { label: t('Beton', 'Concrete'), rho: 2400 },
+  { label: t('Baja', 'Steel'), rho: 7850 },
 ]
 export const FLUIDS: { label: string; rho: number }[] = [
-  { label: 'Air tawar', rho: 1000 },
-  { label: 'Air laut', rho: 1025 },
-  { label: 'Minyak', rho: 850 },
-  { label: 'Bensin', rho: 720 },
-  { label: 'Gliserin', rho: 1260 },
-  { label: 'Raksa', rho: 13600 },
+  { label: t('Air tawar', 'Fresh water'), rho: 1000 },
+  { label: t('Air laut', 'Seawater'), rho: 1025 },
+  { label: t('Minyak', 'Oil'), rho: 850 },
+  { label: t('Bensin', 'Petrol'), rho: 720 },
+  { label: t('Gliserin', 'Glycerin'), rho: 1260 },
+  { label: t('Raksa', 'Mercury'), rho: 13600 },
 ]
 
 /** Bak Archimedes: lebar dan kedalaman air (m). */

@@ -3,6 +3,7 @@ import { chart, fmt, type Series } from '../../lab/chart'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { analyze, circleOf, crestX, ground, type Result, type Search, type Slope } from './slope'
 import type { Params, Tab } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 export interface In {
@@ -107,12 +108,12 @@ export function drawStage(ctx: Ctx, w: number, h: number, i: In) {
   ctx.beginPath()
   ctx.arc(X(shown.xc), Y(shown.yc), 5, 0, Math.PI * 2)
   ctx.fill()
-  text(ctx, shown.crit ? 'pusat kritis' : 'pusat O', X(shown.xc) + 9, Y(shown.yc), { bold: true, color: shown.crit ? C.red : C.navy })
+  text(ctx, shown.crit ? t('pusat kritis', 'critical center') : t('pusat O', 'center O'), X(shown.xc) + 9, Y(shown.yc), { bold: true, color: shown.crit ? C.red : C.navy })
   // label
   text(ctx, `H = ${fmt(p.H, 1)} m · β = ${fmt(p.beta, 0)}°`, X(xcr / 2), Y(s.H / 2) - 18, { color: C.steel, bold: true, align: 'right' })
   if (rr.ok) {
-    text(ctx, `${shown.crit ? 'FS kritis' : 'FS'} Bishop = ${fmt(rr.fsB, 2)}  ·  Fellenius = ${fmt(rr.fs, 2)}`, 12, 14, { bold: true, color: rr.fsB < 1 ? C.red : C.green })
-  } else text(ctx, 'lingkaran tidak memotong lereng — geser pusat atau ubah kedalaman', 12, 14, { color: C.red, bold: true })
+    text(ctx, `${shown.crit ? t('FS kritis', 'Critical FS') : 'FS'} Bishop = ${fmt(rr.fsB, 2)}  ·  Fellenius = ${fmt(rr.fs, 2)}`, 12, 14, { bold: true, color: rr.fsB < 1 ? C.red : C.green })
+  } else text(ctx, t('lingkaran tidak memotong lereng — geser pusat atau ubah kedalaman', 'circle does not intersect the slope — move the center or change the depth'), 12, 14, { color: C.red, bold: true })
 }
 
 export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
@@ -129,18 +130,18 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
     chart(ctx, 0, 0, wl, h, {
       x: [r.xa || 0, r.xb || 10],
       y: [ymin, ymax],
-      xlabel: 'x irisan (m)',
-      ylabel: 'gaya per irisan (kN/m)',
+      xlabel: t('x irisan (m)', 'slice x (m)'),
+      ylabel: t('gaya per irisan (kN/m)', 'force per slice (kN/m)'),
       series: [
-        { pts: drive, color: C.red, label: 'penggerak W sinα', width: 2.5 },
-        { pts: res, color: C.green, label: 'tahanan geser', width: 2.5 },
+        { pts: drive, color: C.red, label: t('penggerak W sinα', 'driving W sinα'), width: 2.5 },
+        { pts: res, color: C.green, label: t('tahanan geser', 'shear resistance'), width: 2.5 },
       ],
     })
     if (split) {
       chart(ctx, wl, 0, w - wl, h, {
         x: [i.sweepXc[0][0], i.sweepXc[i.sweepXc.length - 1][0]],
         y: [0, Math.max(...i.sweepXc.map((q) => q[1])) * 1.1],
-        xlabel: 'posisi pusat xc (m), yc dan Df tetap',
+        xlabel: t('posisi pusat xc (m), yc dan Df tetap', 'center position xc (m), yc and Df fixed'),
         ylabel: 'FS Bishop',
         series: [{ pts: i.sweepXc, color: C.navy, width: 2.5 }],
         hmarks: [{ v: 1, color: C.red, label: 'FS = 1' }],
@@ -161,7 +162,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
   chart(ctx, 0, 0, wl, h, {
     x: [0, 0.5],
     y: [0, Math.max(1.2, ...mk(i.sweepRu, 2).map((q) => q[1])) * 1.1],
-    xlabel: 'rasio tekanan pori ru',
+    xlabel: t('rasio tekanan pori ru', 'pore pressure ratio ru'),
     ylabel: 'FS',
     series: ser(i.sweepRu),
     hmarks: [{ v: 1, color: C.red, label: 'FS = 1' }],
@@ -171,7 +172,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
     chart(ctx, wl, 0, w - wl, h, {
       x: [0, 0.3],
       y: [0, Math.max(1.2, ...mk(i.sweepKh, 2).map((q) => q[1])) * 1.1],
-      xlabel: 'koefisien gempa horizontal kh',
+      xlabel: t('koefisien gempa horizontal kh', 'horizontal seismic coefficient kh'),
       ylabel: 'FS',
       series: ser(i.sweepKh),
       hmarks: [{ v: 1, color: C.red, label: 'FS = 1' }],
@@ -221,14 +222,14 @@ function heat(ctx: Ctx, w: number, h: number, { p, sr }: In) {
     ctx.fill()
   }
   ctx.lineWidth = 1
-  const leg: [string, string][] = [['< 1,0', fsColor(0.9)], ['1,0 – 1,3', fsColor(1.1)], ['1,3 – 1,5', fsColor(1.4)], ['1,5 – 2,0', fsColor(1.8)], ['> 2,0', fsColor(2.5)], ['tak valid', fsColor(NaN)]]
-  leg.forEach(([t, c], k) => {
+  const leg: [string, string][] = [[t('< 1,0', '< 1.0'), fsColor(0.9)], [t('1,0 – 1,3', '1.0 – 1.3'), fsColor(1.1)], [t('1,3 – 1,5', '1.3 – 1.5'), fsColor(1.4)], [t('1,5 – 2,0', '1.5 – 2.0'), fsColor(1.8)], [t('> 2,0', '> 2.0'), fsColor(2.5)], [t('tak valid', 'invalid'), fsColor(NaN)]]
+  leg.forEach(([lt, c], k) => {
     ctx.fillStyle = c
     ctx.fillRect(w - R + 14, T + k * 20, 14, 14)
-    text(ctx, t, w - R + 34, T + k * 20 + 7, { color: C.mute })
+    text(ctx, lt, w - R + 34, T + k * 20 + 7, { color: C.mute })
   })
-  text(ctx, '○ pusat sekarang', w - R + 14, T + 140, { color: C.navy })
-  text(ctx, '● FS minimum', w - R + 14, T + 160, { color: C.ink })
+  text(ctx, t('○ pusat sekarang', '○ current center'), w - R + 14, T + 140, { color: C.navy })
+  text(ctx, t('● FS minimum', '● minimum FS'), w - R + 14, T + 160, { color: C.ink })
 }
 
 export const sweepXc = (s: Slope, p: Params): [number, number][] => {

@@ -1,6 +1,7 @@
 // Grafik respons frekuensi gedung: amplitudo tunak simpangan relatif tiap lantai / ug0 vs ω/ω1 (sumbu-y log).
 import { steadyRel, type Modes } from '../../lab/mdof'
 import { C, FONT, FONT_B } from '../../lab/theme'
+import { t } from '../../i18n'
 
 export interface Point {
   r: number // ω/ω1
@@ -163,15 +164,15 @@ export function drawFreq(
   const right = X(r) < L + pw - 140
   ctx.textAlign = right ? 'left' : 'right'
   ctx.textBaseline = 'bottom'
-  ctx.fillText(`atap: ${Number.isFinite(now) ? now.toFixed(2) : '∞'} × ug₀`, X(r) + (right ? 8 : -8), Math.max(T + 30, Y(now) - 6))
+  ctx.fillText(`${t('atap', 'roof')}: ${Number.isFinite(now) ? now.toFixed(2) : '∞'} × ug₀`, X(r) + (right ? 8 : -8), Math.max(T + 30, Y(now) - 6))
   // legenda
   ctx.font = FONT
   ctx.textAlign = 'right'
   ctx.textBaseline = 'top'
   ctx.fillStyle = C.navy
-  ctx.fillText('— atap', L + pw - 8, T + 20)
+  ctx.fillText(t('— atap', '— roof'), L + pw - 8, T + 20)
   ctx.fillStyle = C.greenSoft
-  if (n > 1) ctx.fillText('— lantai bawah', L + pw - 8, T + 36)
+  if (n > 1) ctx.fillText(t('— lantai bawah', '— lower floors'), L + pw - 8, T + 36)
   return { L, pw, rMax }
 }
 

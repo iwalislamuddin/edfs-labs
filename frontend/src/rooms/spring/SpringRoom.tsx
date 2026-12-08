@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { t } from '../../i18n'
 import { fitCanvas } from '../../lab/draw'
 import { drawPlot, PlotScale, type Sample } from '../../lab/plot'
 import { dampingKind, energy, modal, rk4, type Sdof } from '../../lab/sdof'
@@ -278,7 +279,12 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
   const nudge = setup === 'rotasi' ? Math.PI / 6 : 0.05
   const kick = setup === 'rotasi' ? 3 : 0.5
   const kind = dampingKind(md.zeta)
-  const kindLabel = { none: 'tanpa redaman', under: 'kurang redam', critical: 'redaman kritis', over: 'lewat redam' }[kind]
+  const kindLabel = {
+    none: t('tanpa redaman', 'undamped'),
+    under: t('kurang redam', 'underdamped'),
+    critical: t('redaman kritis', 'critically damped'),
+    over: t('lewat redam', 'overdamped'),
+  }[kind]
   const eMax = Math.max(read.e0, read.ek + read.ep + read.ed, 1e-12)
   const vert = isVertical(setup)
   const fmtU = (v: number) => `${(v * disp.factor).toFixed(disp.unit === '°' ? 1 : 2)} ${disp.unit}`
@@ -290,15 +296,15 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
           ← Lobby
         </a>
         <span className="crumb-path">
-          Zone Getaran &amp; Dinamika › <b>Room Spring</b>
+          Zone {t('Getaran & Dinamika', 'Vibration & Dynamics')} › <b>Room Spring</b>
         </span>
         <Segmented value={setup} options={SETUPS.map((s) => ({ id: s.id, label: s.label, title: s.hint }))} onChange={changeSetup} />
         <button
           className="btn ghost sm"
           onClick={() => navigator.clipboard?.writeText(location.href)}
-          title="Salin tautan eksperimen ini (parameter tersimpan di URL)"
+          title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy the link to this experiment (parameters are stored in the URL)')}
         >
-          Salin tautan
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -314,7 +320,9 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
               onPointerCancel={onUp}
             />
             <div className="stage-tip">
-              {setup === 'rotasi' ? 'Putar piringan dengan mouse/jari, lalu lepaskan.' : 'Tarik atau tekan massa dengan mouse/jari, lalu lepaskan.'}
+              {setup === 'rotasi'
+                ? t('Putar piringan dengan mouse/jari, lalu lepaskan.', 'Rotate the disc with the mouse/finger, then release.')
+                : t('Tarik atau tekan massa dengan mouse/jari, lalu lepaskan.', 'Pull or push the mass with the mouse/finger, then release.')}
             </div>
             <div className="stage-live">
               <span>t = {read.t.toFixed(2)} s</span>
@@ -328,11 +336,11 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>Grafik simpangan terhadap waktu</b>
+              <b>{t('Grafik simpangan terhadap waktu', 'Displacement–time graph')}</b>
               <div className="plot-opts">
-                <Check label="Amplitudo" checked={show.amp} onChange={(v) => setShow({ ...show, amp: v })} />
-                <Check label="Periode" checked={show.period} onChange={(v) => setShow({ ...show, period: v })} />
-                <Check label="Selubung redaman" checked={show.env} onChange={(v) => setShow({ ...show, env: v })} />
+                <Check label={t('Amplitudo', 'Amplitude')} checked={show.amp} onChange={(v) => setShow({ ...show, amp: v })} />
+                <Check label={t('Periode', 'Period')} checked={show.period} onChange={(v) => setShow({ ...show, period: v })} />
+                <Check label={t('Selubung redaman', 'Damping envelope')} checked={show.env} onChange={(v) => setShow({ ...show, env: v })} />
               </div>
             </div>
             <canvas ref={plotRef} className="plot" />
@@ -341,10 +349,10 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
 
         <aside className="side-col">
           <div className="card">
-            <h3>Parameter</h3>
-            <Slider label={setup === 'rotasi' ? 'Massa piringan' : 'Massa'} symbol="m" unit={u8.m} value={p.m} {...rg.m} onChange={set('m')} />
+            <h3>{t('Parameter', 'Parameters')}</h3>
+            <Slider label={setup === 'rotasi' ? t('Massa piringan', 'Disc mass') : t('Massa', 'Mass')} symbol="m" unit={u8.m} value={p.m} {...rg.m} onChange={set('m')} />
             <Slider
-              label={setup === 'rotasi' ? 'Kekakuan rotasi' : 'Kekakuan pegas'}
+              label={setup === 'rotasi' ? t('Kekakuan rotasi', 'Rotational stiffness') : t('Kekakuan pegas', 'Spring stiffness')}
               symbol={setup === 'rotasi' ? 'kθ' : 'k'}
               unit={u8.k}
               value={p.k}
@@ -352,52 +360,62 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
               onChange={set('k')}
             />
             <Slider
-              label="Redaman"
+              label={t('Redaman', 'Damping')}
               symbol={setup === 'rotasi' ? 'cθ' : 'c'}
               unit={u8.c}
               value={p.c}
               {...rg.c}
               onChange={set('c')}
-              hint={`c kritis = ${md.cCrit.toFixed(2)} ${u8.c}`}
+              hint={t(`c kritis = ${md.cCrit.toFixed(2)} ${u8.c}`, `critical c = ${md.cCrit.toFixed(2)} ${u8.c}`)}
             />
-            {vert && <Slider label="Gravitasi" symbol="g" unit="m/s²" value={p.g} {...rg.g} onChange={set('g')} hint="Bumi 9,81 · Bulan 1,62 · Mars 3,71" />}
+            {vert && (
+              <Slider
+                label={t('Gravitasi', 'Gravity')}
+                symbol="g"
+                unit="m/s²"
+                value={p.g}
+                {...rg.g}
+                onChange={set('g')}
+                hint={t('Bumi 9,81 · Bulan 1,62 · Mars 3,71', 'Earth 9.81 · Moon 1.62 · Mars 3.71')}
+              />
+            )}
             <div className="btn-row">
               <button className="btn ghost sm" onClick={() => setP({ ...p, c: Number(md.cCrit.toFixed(3)) })}>
-                c = kritis
+                {t('c = kritis', 'c = critical')}
               </button>
               <button className="btn ghost sm" onClick={() => setP({ ...p, c: 0 })}>
                 c = 0
               </button>
               <button className="btn ghost sm" onClick={() => setP(defaults(setup))}>
-                Bawaan
+                {t('Bawaan', 'Defaults')}
               </button>
             </div>
           </div>
 
           <div className="card">
-            <h3>Kontrol</h3>
+            <h3>{t('Kontrol', 'Controls')}</h3>
             <div className="btn-row">
               <button className="btn primary sm" onClick={() => setRunning(!running)}>
-                {running ? '❚❚ Jeda' : '▶ Jalan'}
+                {running ? t('❚❚ Jeda', '❚❚ Pause') : t('▶ Jalan', '▶ Run')}
               </button>
               <button className="btn ghost sm" onClick={() => reset()}>
                 ⟲ Reset
               </button>
-              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Kecepatan">
+              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label={t('Kecepatan', 'Speed')}>
                 <option value={1}>1×</option>
-                <option value={0.5}>0,5×</option>
-                <option value={0.25}>0,25×</option>
-                <option value={0.1}>0,1×</option>
+                <option value={0.5}>{t('0,5×', '0.5×')}</option>
+                <option value={0.25}>{t('0,25×', '0.25×')}</option>
+                <option value={0.1}>{t('0,1×', '0.1×')}</option>
               </select>
             </div>
             <div className="btn-row">
               {vert && p.g > 0 && (
-                <button className="btn ghost sm" onClick={() => setState(0, 0)} title="Massa dilepas saat pegas belum berubah panjang">
-                  Lepas dari panjang bebas
+                <button className="btn ghost sm" onClick={() => setState(0, 0)} title={t('Massa dilepas saat pegas belum berubah panjang', 'Mass released while the spring is still at its free length')}>
+                  {t('Lepas dari panjang bebas', 'Release from free length')}
                 </button>
               )}
               <button className="btn ghost sm" onClick={() => setState(md.qeq + nudge, 0)}>
-                Simpangkan {setup === 'rotasi' ? '30°' : '5 cm'}
+                {t('Simpangkan', 'Displace')} {setup === 'rotasi' ? '30°' : '5 cm'}
               </button>
               <button
                 className="btn ghost sm"
@@ -406,46 +424,52 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
                   markRelease()
                   setRunning(true)
                 }}
-                title="Beri kecepatan awal (impuls)"
+                title={t('Beri kecepatan awal (impuls)', 'Give an initial velocity (impulse)')}
               >
-                Ketuk
+                {t('Ketuk', 'Tap')}
               </button>
-              {setup !== 'rotasi' && <Check label="Panah gaya" checked={show.forces} onChange={(v) => setShow({ ...show, forces: v })} />}
+              {setup !== 'rotasi' && <Check label={t('Panah gaya', 'Force arrows')} checked={show.forces} onChange={(v) => setShow({ ...show, forces: v })} />}
             </div>
           </div>
 
           <div className="card">
-            <h3>Teori vs terukur</h3>
+            <h3>{t('Teori vs terukur', 'Theory vs measured')}</h3>
             <table className="readout">
               <tbody>
                 <tr>
-                  <th>Periode alami Tn</th>
+                  <th>{t('Periode alami Tn', 'Natural period Tn')}</th>
                   <td>{f(md.Tn)} s</td>
-                  <th>T terukur</th>
+                  <th>{t('T terukur', 'Measured T')}</th>
                   <td>{read.T ? `${f(read.T)} s` : '—'}</td>
                 </tr>
                 <tr>
-                  <th>Frekuensi fn</th>
+                  <th>{t('Frekuensi fn', 'Frequency fn')}</th>
                   <td>{f(md.fn)} Hz</td>
-                  <th>f terukur</th>
+                  <th>{t('f terukur', 'Measured f')}</th>
                   <td>{read.T ? `${f(1 / read.T)} Hz` : '—'}</td>
                 </tr>
                 <tr>
                   <th>ωn</th>
                   <td>{f(md.wn, 2)} rad/s</td>
-                  <th>Amplitudo A</th>
+                  <th>{t('Amplitudo A', 'Amplitude A')}</th>
                   <td>{read.A ? fmtU(read.A) : '—'}</td>
                 </tr>
                 <tr>
-                  <th>Rasio redaman ζ</th>
+                  <th>{t('Rasio redaman ζ', 'Damping ratio ζ')}</th>
                   <td>
                     {f(md.zeta, 3)} <small>({kindLabel})</small>
                   </td>
-                  <th>Td teredam</th>
+                  <th>{t('Td teredam', 'Damped Td')}</th>
                   <td>{md.zeta < 1 ? `${f(md.Td)} s` : '—'}</td>
                 </tr>
                 <tr>
-                  <th>{vert ? 'Lendutan statis δst' : setup === 'rotasi' ? 'Inersia J' : 'Gaya pegas di u'}</th>
+                  <th>
+                    {vert
+                      ? t('Lendutan statis δst', 'Static deflection δst')
+                      : setup === 'rotasi'
+                        ? t('Inersia J', 'Inertia J')
+                        : t('Gaya pegas di u', 'Spring force at u')}
+                  </th>
                   <td>
                     {vert
                       ? `${(md.qeq * 100).toFixed(2)} cm`
@@ -453,7 +477,7 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
                         ? `${inertia(p.m).toFixed(3)} kg·m²`
                         : `${(p.k * Math.abs(read.u)).toFixed(1)} N`}
                   </td>
-                  <th>Siklus terhitung</th>
+                  <th>{t('Siklus terhitung', 'Cycles counted')}</th>
                   <td>{read.cycles}</td>
                 </tr>
               </tbody>
@@ -461,10 +485,21 @@ export default function SpringRoom({ query, onQuery }: { query: string; onQuery:
           </div>
 
           <div className="card">
-            <h3>Energi</h3>
-            <Bar label={setup === 'rotasi' ? 'Kinetik ½Jω²' : 'Kinetik ½mv²'} value={read.ek} max={eMax} color="var(--navy)" />
-            <Bar label={vert ? 'Potensial ½k·u² (pegas + gravitasi)' : setup === 'rotasi' ? 'Potensial pegas ½kθ·θ²' : 'Potensial pegas ½k·u²'} value={read.ep} max={eMax} color="var(--green)" />
-            <Bar label="Diserap peredam" value={read.ed} max={eMax} color="var(--orange)" />
+            <h3>{t('Energi', 'Energy')}</h3>
+            <Bar label={setup === 'rotasi' ? t('Kinetik ½Jω²', 'Kinetic ½Jω²') : t('Kinetik ½mv²', 'Kinetic ½mv²')} value={read.ek} max={eMax} color="var(--navy)" />
+            <Bar
+              label={
+                vert
+                  ? t('Potensial ½k·u² (pegas + gravitasi)', 'Potential ½k·u² (spring + gravity)')
+                  : setup === 'rotasi'
+                    ? t('Potensial pegas ½kθ·θ²', 'Spring potential ½kθ·θ²')
+                    : t('Potensial pegas ½k·u²', 'Spring potential ½k·u²')
+              }
+              value={read.ep}
+              max={eMax}
+              color="var(--green)"
+            />
+            <Bar label={t('Diserap peredam', 'Absorbed by damper')} value={read.ed} max={eMax} color="var(--orange)" />
           </div>
         </aside>
       </div>
@@ -494,59 +529,109 @@ function Notes({ setup, p, md }: { setup: Setup; p: Params; md: ReturnType<typeo
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         {rot ? (
           <ul>
             <li>
-              <b>Hukum Hooke versi rotasi:</b> momen pegas M = kθ·θ. Inersia piringan J = ½·m·r² = {inertia(p.m).toFixed(3)} kg·m².
+              <b>{t('Hukum Hooke versi rotasi:', 'Hooke’s law, rotational version:')}</b>{' '}
+              {t(
+                `momen pegas M = kθ·θ. Inersia piringan J = ½·m·r² = ${inertia(p.m).toFixed(3)} kg·m².`,
+                `spring moment M = kθ·θ. Disc inertia J = ½·m·r² = ${inertia(p.m).toFixed(3)} kg·m².`,
+              )}
             </li>
             <li>
-              <b>Periode alami:</b> Tn = 2π·√(J/kθ) = 2π·√({inertia(p.m).toFixed(3)} / {p.k}) = <b>{md.Tn.toFixed(3)} s</b>. Persis bentuk
-              pegas linear: massa diganti inersia, k diganti kθ.
+              <b>{t('Periode alami:', 'Natural period:')}</b> Tn = 2π·√(J/kθ) = 2π·√({inertia(p.m).toFixed(3)} / {p.k}) = <b>{md.Tn.toFixed(3)} s</b>.{' '}
+              {t('Persis bentuk pegas linear: massa diganti inersia, k diganti kθ.', 'Exactly the linear-spring form: mass replaced by inertia, k replaced by kθ.')}
             </li>
             <li>
-              <b>Redaman:</b> ζ = cθ / (2·√(kθ·J)) = {md.zeta.toFixed(3)}.
+              <b>{t('Redaman:', 'Damping:')}</b> ζ = cθ / (2·√(kθ·J)) = {md.zeta.toFixed(3)}.
             </li>
           </ul>
         ) : (
           <ul>
             <li>
-              <b>Hukum Hooke:</b> gaya pegas F = k·x, sebanding dengan perubahan panjang x.
+              <b>{t('Hukum Hooke:', 'Hooke’s law:')}</b>{' '}
+              {t('gaya pegas F = k·x, sebanding dengan perubahan panjang x.', 'spring force F = k·x, proportional to the change in length x.')}
               {vert && p.g > 0 && (
                 <>
                   {' '}
-                  Di kesetimbangan gaya pegas = berat: k·δst = m·g → δst = {p.m}·{p.g} / {p.k} = <b>{(md.qeq * 100).toFixed(2)} cm</b>.
+                  {t('Di kesetimbangan gaya pegas = berat:', 'At equilibrium the spring force = weight:')} k·δst = m·g → δst = {p.m}·{p.g} / {p.k} ={' '}
+                  <b>{(md.qeq * 100).toFixed(2)} cm</b>.
                 </>
               )}
             </li>
             <li>
-              <b>Periode alami:</b> Tn = 2π·√(m/k) = 2π·√({p.m} / {p.k}) = <b>{md.Tn.toFixed(3)} s</b>. Tidak bergantung pada amplitudo
-              {vert ? ' maupun gravitasi g — gravitasi hanya menggeser titik kesetimbangan.' : '.'}
+              <b>{t('Periode alami:', 'Natural period:')}</b> Tn = 2π·√(m/k) = 2π·√({p.m} / {p.k}) = <b>{md.Tn.toFixed(3)} s</b>.{' '}
+              {t('Tidak bergantung pada amplitudo', 'Independent of amplitude')}
+              {vert
+                ? t(' maupun gravitasi g — gravitasi hanya menggeser titik kesetimbangan.', ' and of gravity g — gravity only shifts the equilibrium point.')
+                : '.'}
             </li>
             <li>
-              <b>Amplitudo</b> A = simpangan maksimum dari kesetimbangan. Tanpa redaman (c = 0) amplitudo tetap selamanya karena energi
-              hanya berpindah antara kinetik dan potensial.
+              <b>{t('Amplitudo', 'Amplitude')}</b>{' '}
+              {t(
+                'A = simpangan maksimum dari kesetimbangan. Tanpa redaman (c = 0) amplitudo tetap selamanya karena energi hanya berpindah antara kinetik dan potensial.',
+                'A = maximum displacement from equilibrium. Without damping (c = 0) the amplitude stays constant forever because energy only shuttles between kinetic and potential.',
+              )}
             </li>
             <li>
-              <b>Redaman:</b> ζ = c / (2·√(k·m)) = {md.zeta.toFixed(3)}. Puncak berikutnya mengecil dengan faktor e^(−2πζ/√(1−ζ²)). Struktur
-              gedung umumnya ζ ≈ 0,02–0,05.
+              <b>{t('Redaman:', 'Damping:')}</b> ζ = c / (2·√(k·m)) = {md.zeta.toFixed(3)}.{' '}
+              {t('Puncak berikutnya mengecil dengan faktor', 'Each successive peak shrinks by a factor of')} e^(−2πζ/√(1−ζ²)).{' '}
+              {t('Struktur gedung umumnya ζ ≈ 0,02–0,05.', 'Building structures typically have ζ ≈ 0.02–0.05.')}
             </li>
             <li>
-              Persamaan gerak: <code>m·ü + c·u̇ + k·u = 0</code> — persamaan dasar dinamika struktur (SDOF).
+              {t('Persamaan gerak:', 'Equation of motion:')} <code>m·ü + c·u̇ + k·u = 0</code> —{' '}
+              {t('persamaan dasar dinamika struktur (SDOF).', 'the fundamental equation of structural dynamics (SDOF).')}
             </li>
           </ul>
         )}
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
-          <li>Gandakan massa. Periode naik √2 ≈ 1,41 kali, bukan 2 kali.</li>
-          <li>Gandakan kekakuan. Periode turun menjadi 1/√2 ≈ 0,71 kali. Struktur kaku = bergetar cepat.</li>
-          {vert && <li>Bandingkan Pegas Tarik dan Pegas Tekan dengan m dan k yang sama: periodenya identik.</li>}
-          {vert && <li>Klik “Lepas dari panjang bebas”: amplitudo yang terukur sama dengan δst. Beban yang dilepas tiba-tiba memberi lendutan maksimum 2·δst!</li>}
-          {vert && <li>Pindah ke gravitasi Bulan (1,62): δst mengecil, tetapi periode tetap.</li>}
-          <li>Klik “c = kritis”, lalu simpangkan: massa kembali ke kesetimbangan tercepat tanpa bergetar.</li>
-          <li>Atur c kecil (≈ 5% c kritis) dan hitung berapa siklus sampai amplitudo tinggal setengahnya.</li>
+          <li>{t('Gandakan massa. Periode naik √2 ≈ 1,41 kali, bukan 2 kali.', 'Double the mass. The period rises by √2 ≈ 1.41 times, not 2 times.')}</li>
+          <li>
+            {t(
+              'Gandakan kekakuan. Periode turun menjadi 1/√2 ≈ 0,71 kali. Struktur kaku = bergetar cepat.',
+              'Double the stiffness. The period drops to 1/√2 ≈ 0.71 times. A stiff structure vibrates fast.',
+            )}
+          </li>
+          {vert && (
+            <li>
+              {t(
+                'Bandingkan Pegas Tarik dan Pegas Tekan dengan m dan k yang sama: periodenya identik.',
+                'Compare the Tension Spring and Compression Spring with the same m and k: the periods are identical.',
+              )}
+            </li>
+          )}
+          {vert && (
+            <li>
+              {t(
+                'Klik “Lepas dari panjang bebas”: amplitudo yang terukur sama dengan δst. Beban yang dilepas tiba-tiba memberi lendutan maksimum 2·δst!',
+                'Click “Release from free length”: the measured amplitude equals δst. A suddenly released load gives a maximum deflection of 2·δst!',
+              )}
+            </li>
+          )}
+          {vert && (
+            <li>
+              {t(
+                'Pindah ke gravitasi Bulan (1,62): δst mengecil, tetapi periode tetap.',
+                'Switch to lunar gravity (1.62): δst shrinks, but the period stays the same.',
+              )}
+            </li>
+          )}
+          <li>
+            {t(
+              'Klik “c = kritis”, lalu simpangkan: massa kembali ke kesetimbangan tercepat tanpa bergetar.',
+              'Click “c = critical”, then displace: the mass returns to equilibrium fastest without oscillating.',
+            )}
+          </li>
+          <li>
+            {t(
+              'Atur c kecil (≈ 5% c kritis) dan hitung berapa siklus sampai amplitudo tinggal setengahnya.',
+              'Set a small c (≈ 5% of critical c) and count how many cycles until the amplitude is halved.',
+            )}
+          </li>
         </ol>
       </div>
     </div>

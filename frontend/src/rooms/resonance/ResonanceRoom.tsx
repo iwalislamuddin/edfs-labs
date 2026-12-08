@@ -7,6 +7,7 @@ import { betaAt, drawFreq, type FreqLayout, type Point } from './freq'
 import { defaults, excite, parseQuery, RANGES, SETUPS, theory, toForced, toQuery, type Params, type Setup } from './model'
 import { measure, rdPeak, step, steadyState, TR, wrap2pi } from './physics'
 import { drawStage, targetScale } from './stage'
+import { t } from '../../i18n'
 
 const WINDOW = 10 // detik pada grafik waktu
 const H = 1 / 2000 // langkah integrasi (s)
@@ -271,13 +272,13 @@ export default function ResonanceRoom({ query, onQuery }: { query: string; onQue
             factor: 100,
             unit: 'cm',
             name: base ? 'x' : 'u',
-            mainLabel: base ? 'x total massa' : 'u massa',
+            mainLabel: base ? t('x total massa', 'x total of mass') : t('u massa', 'u of mass'),
             peaks: L.show.amp ? peaks.current : [],
             showAmplitude: L.show.amp,
             showPeriod: L.show.amp,
             envelope: null,
-            extra: L.show.exc ? [{ samples: histE.current, color: C.orange, dash: [6, 4], label: base ? 'ug tanah' : 'p(t)/k' }] : [],
-            hlines: L.show.theo && L.p.z > 0 && Number.isFinite(L.th.amp) ? [{ v: L.th.amp, color: C.steel, label: `±${base ? 'x₀' : 'u₀'} teori tunak` }] : [],
+            extra: L.show.exc ? [{ samples: histE.current, color: C.orange, dash: [6, 4], label: base ? t('ug tanah', 'ug ground') : 'p(t)/k' }] : [],
+            hlines: L.show.theo && L.p.z > 0 && Number.isFinite(L.th.amp) ? [{ v: L.th.amp, color: C.steel, label: t(`±${base ? 'x₀' : 'u₀'} teori tunak`, `±${base ? 'x₀' : 'u₀'} steady-state theory`) }] : [],
           },
           plotScale.current,
         )
@@ -339,18 +340,18 @@ export default function ResonanceRoom({ query, onQuery }: { query: string; onQue
     <div className="room">
       <div className="room-bar">
         <a href="#/" className="crumb">
-          ← Lobby
+          {t('← Lobby', '← Lobby')}
         </a>
         <span className="crumb-path">
-          Zone Getaran &amp; Dinamika › <b>Room Resonance</b>
+          {t('Zone Getaran & Dinamika', 'Zone Vibration & Dynamics')} › <b>Room Resonance</b>
         </span>
         <Segmented value={setup} options={SETUPS.map((s) => ({ id: s.id, label: s.label, title: s.hint }))} onChange={changeSetup} />
         <button
           className="btn ghost sm"
           onClick={() => navigator.clipboard?.writeText(location.href)}
-          title="Salin tautan eksperimen ini (parameter tersimpan di URL)"
+          title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy a link to this experiment (parameters are stored in the URL)')}
         >
-          Salin tautan
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -358,31 +359,31 @@ export default function ResonanceRoom({ query, onQuery }: { query: string; onQue
         <section className="stage-col">
           <div className="card stage-card">
             <canvas ref={stageRef} className="stage" style={{ height: 330 }} />
-            <div className="stage-tip">Geser titik oranye di grafik respons frekuensi untuk mengubah ω.</div>
+            <div className="stage-tip">{t('Geser titik oranye di grafik respons frekuensi untuk mengubah ω.', 'Drag the orange point on the frequency response chart to change ω.')}</div>
             <div className="stage-live">
               <span>t = {read.t.toFixed(2)} s</span>
               <span>
                 {base ? 'x' : 'u'} = {fmtCm(read.y)}
               </span>
-              <span style={{ color: read.steady ? 'var(--green)' : 'var(--orange)' }}>{read.steady ? 'tunak ✓' : 'transien…'}</span>
+              <span style={{ color: read.steady ? 'var(--green)' : 'var(--orange)' }}>{read.steady ? t('tunak ✓', 'steady ✓') : t('transien…', 'transient…')}</span>
             </div>
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>Respons terhadap waktu</b>
+              <b>{t('Respons terhadap waktu', 'Response vs time')}</b>
               <div className="plot-opts">
-                <Check label={base ? 'Gerak tanah' : 'Gaya p/k'} checked={show.exc} onChange={(v) => setShow({ ...show, exc: v })} />
-                <Check label="Amplitudo tunak teori" checked={show.theo} onChange={(v) => setShow({ ...show, theo: v })} />
-                <Check label="Puncak & periode" checked={show.amp} onChange={(v) => setShow({ ...show, amp: v })} />
+                <Check label={base ? t('Gerak tanah', 'Ground motion') : t('Gaya p/k', 'Force p/k')} checked={show.exc} onChange={(v) => setShow({ ...show, exc: v })} />
+                <Check label={t('Amplitudo tunak teori', 'Steady-state amplitude (theory)')} checked={show.theo} onChange={(v) => setShow({ ...show, theo: v })} />
+                <Check label={t('Puncak & periode', 'Peaks & period')} checked={show.amp} onChange={(v) => setShow({ ...show, amp: v })} />
               </div>
             </div>
             <canvas ref={plotRef} className="plot" />
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>Respons frekuensi — {base ? 'transmisibilitas TR dan fase x terhadap ug' : 'faktor amplifikasi dinamis Rd dan sudut fase φ'}</b>
+              <b>{t('Respons frekuensi', 'Frequency response')} — {base ? t('transmisibilitas TR dan fase x terhadap ug', 'transmissibility TR and phase of x relative to ug') : t('faktor amplifikasi dinamis Rd dan sudut fase φ', 'dynamic amplification factor Rd and phase angle φ')}</b>
               <div className="plot-opts">
-                <Check label="Kurva ζ lain" checked={show.ref} onChange={(v) => setShow({ ...show, ref: v })} />
+                <Check label={t('Kurva ζ lain', 'Other ζ curves')} checked={show.ref} onChange={(v) => setShow({ ...show, ref: v })} />
               </div>
             </div>
             <canvas
@@ -403,32 +404,32 @@ export default function ResonanceRoom({ query, onQuery }: { query: string; onQue
 
         <aside className="side-col">
           <div className="card">
-            <h3>Struktur</h3>
-            <Slider label="Massa" symbol="m" unit="kg" value={p.m} {...RANGES.m} onChange={set('m')} />
-            <Slider label="Kekakuan" symbol="k" unit="N/m" value={p.k} {...RANGES.k} onChange={set('k')} hint={`fn = ${th.fn.toFixed(3)} Hz`} />
-            <Slider label="Rasio redaman" symbol="ζ" unit="" value={p.z} {...RANGES.z} onChange={set('z')} hint={`c = ${th.c.toFixed(2)} N·s/m`} />
+            <h3>{t('Struktur', 'Structure')}</h3>
+            <Slider label={t('Massa', 'Mass')} symbol="m" unit="kg" value={p.m} {...RANGES.m} onChange={set('m')} />
+            <Slider label={t('Kekakuan', 'Stiffness')} symbol="k" unit="N/m" value={p.k} {...RANGES.k} onChange={set('k')} hint={`fn = ${th.fn.toFixed(3)} Hz`} />
+            <Slider label={t('Rasio redaman', 'Damping ratio')} symbol="ζ" unit="" value={p.z} {...RANGES.z} onChange={set('z')} hint={`c = ${th.c.toFixed(2)} N·s/m`} />
             <div className="btn-row">
-              <button className="btn ghost sm" onClick={() => setP({ ...p, z: 0.02 })} title="Tipikal gedung baja">
+              <button className="btn ghost sm" onClick={() => setP({ ...p, z: 0.02 })} title={t('Tipikal gedung baja', 'Typical steel building')}>
                 ζ = 2%
               </button>
-              <button className="btn ghost sm" onClick={() => setP({ ...p, z: 0.05 })} title="Tipikal gedung beton">
+              <button className="btn ghost sm" onClick={() => setP({ ...p, z: 0.05 })} title={t('Tipikal gedung beton', 'Typical concrete building')}>
                 ζ = 5%
               </button>
               <button className="btn ghost sm" onClick={() => setP({ ...p, z: 0 })}>
                 ζ = 0
               </button>
               <button className="btn ghost sm" onClick={() => setP(defaults())}>
-                Bawaan
+                {t('Bawaan', 'Default')}
               </button>
             </div>
           </div>
 
           <div className="card">
-            <h3>Eksitasi</h3>
-            <Slider label="Frekuensi" symbol="f" unit="Hz" value={p.f} {...RANGES.f} onChange={set('f')} hint={`β = ω/ωn = ${th.beta.toFixed(3)}`} />
+            <h3>{t('Eksitasi', 'Excitation')}</h3>
+            <Slider label={t('Frekuensi', 'Frequency')} symbol="f" unit="Hz" value={p.f} {...RANGES.f} onChange={set('f')} hint={`β = ω/ωn = ${th.beta.toFixed(3)}`} />
             {base ? (
               <Slider
-                label="Amplitudo tanah"
+                label={t('Amplitudo tanah', 'Ground amplitude')}
                 symbol="ug₀"
                 unit="cm"
                 value={Number((p.ug * 100).toFixed(1))}
@@ -438,24 +439,24 @@ export default function ResonanceRoom({ query, onQuery }: { query: string; onQue
                 onChange={(v) => setP({ ...p, ug: v / 100 })}
               />
             ) : (
-              <Slider label="Amplitudo gaya" symbol="p₀" unit="N" value={p.p0} {...RANGES.p0} onChange={set('p0')} hint={`ust = p₀/k = ${fmtCm(th.ref)}`} />
+              <Slider label={t('Amplitudo gaya', 'Force amplitude')} symbol="p₀" unit="N" value={p.p0} {...RANGES.p0} onChange={set('p0')} hint={`ust = p₀/k = ${fmtCm(th.ref)}`} />
             )}
             <div className="btn-row">
               <button className="btn ghost sm" onClick={() => setF(th.fn)} title="ω = ωn (β = 1)">
                 f = fn
               </button>
               {!base && pk.beta > 0 && (
-                <button className="btn ghost sm" onClick={() => setF(fPeak)} title="Frekuensi puncak Rd: β = √(1 − 2ζ²)">
-                  f = puncak
+                <button className="btn ghost sm" onClick={() => setF(fPeak)} title={t('Frekuensi puncak Rd: β = √(1 − 2ζ²)', 'Rd peak frequency: β = √(1 − 2ζ²)')}>
+                  {t('f = puncak', 'f = peak')}
                 </button>
               )}
               {base && (
-                <button className="btn ghost sm" onClick={() => setF(Math.SQRT2 * th.fn)} title="Batas isolasi: TR = 1">
+                <button className="btn ghost sm" onClick={() => setF(Math.SQRT2 * th.fn)} title={t('Batas isolasi: TR = 1', 'Isolation threshold: TR = 1')}>
                   β = √2
                 </button>
               )}
               <button className="btn ghost sm" onClick={() => setF(0.5 * th.fn)}>
-                β = 0,5
+                {t('β = 0,5', 'β = 0.5')}
               </button>
               <button className="btn ghost sm" onClick={() => setF(2 * th.fn)}>
                 β = 2
@@ -464,22 +465,22 @@ export default function ResonanceRoom({ query, onQuery }: { query: string; onQue
           </div>
 
           <div className="card">
-            <h3>Kontrol</h3>
+            <h3>{t('Kontrol', 'Controls')}</h3>
             <div className="btn-row">
               <button className="btn primary sm" onClick={() => setRunning(!running)}>
-                {running ? '❚❚ Jeda' : '▶ Jalan'}
+                {running ? t('❚❚ Jeda', '❚❚ Pause') : t('▶ Jalan', '▶ Run')}
               </button>
-              <button className="btn ghost sm" onClick={() => restart(false)} title="Massa diam saat eksitasi mulai: terlihat transien">
-                ⟲ Dari diam
+              <button className="btn ghost sm" onClick={() => restart(false)} title={t('Massa diam saat eksitasi mulai: terlihat transien', 'Mass at rest when excitation starts: the transient is visible')}>
+                {t('⟲ Dari diam', '⟲ From rest')}
               </button>
-              <button className="btn ghost sm" onClick={() => restart(true)} title="Mulai langsung pada keadaan tunak (tanpa transien)">
-                Mulai tunak
+              <button className="btn ghost sm" onClick={() => restart(true)} title={t('Mulai langsung pada keadaan tunak (tanpa transien)', 'Start directly in the steady state (no transient)')}>
+                {t('Mulai tunak', 'Start steady')}
               </button>
-              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Kecepatan">
+              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label={t('Kecepatan', 'Speed')}>
                 <option value={1}>1×</option>
-                <option value={0.5}>0,5×</option>
-                <option value={0.25}>0,25×</option>
-                <option value={0.1}>0,1×</option>
+                <option value={0.5}>{t('0,5×', '0.5×')}</option>
+                <option value={0.25}>{t('0,25×', '0.25×')}</option>
+                <option value={0.1}>{t('0,1×', '0.1×')}</option>
               </select>
             </div>
             <div className="btn-row">
@@ -487,67 +488,67 @@ export default function ResonanceRoom({ query, onQuery }: { query: string; onQue
                 className="btn ghost sm"
                 disabled={sweeping || p.z === 0}
                 onClick={sweep}
-                title={p.z === 0 ? 'Tanpa redaman respons tidak pernah tunak' : 'Simulasikan banyak β sampai tunak dan plot hasilnya'}
+                title={p.z === 0 ? t('Tanpa redaman respons tidak pernah tunak', 'Without damping the response never reaches steady state') : t('Simulasikan banyak β sampai tunak dan plot hasilnya', 'Simulate many β values until steady and plot the results')}
               >
-                {sweeping ? 'Menyapu…' : 'Sapu frekuensi'}
+                {sweeping ? t('Menyapu…', 'Sweeping…') : t('Sapu frekuensi', 'Sweep frequency')}
               </button>
               <button className="btn ghost sm" onClick={() => setPoints([])} disabled={!points.length}>
-                Hapus titik ({points.length})
+                {t('Hapus titik', 'Clear points')} ({points.length})
               </button>
-              <Check label="Fasor" checked={show.phasor} onChange={(v) => setShow({ ...show, phasor: v })} />
+              <Check label={t('Fasor', 'Phasor')} checked={show.phasor} onChange={(v) => setShow({ ...show, phasor: v })} />
             </div>
           </div>
 
           <div className="card">
-            <h3>Teori vs terukur</h3>
+            <h3>{t('Teori vs terukur', 'Theory vs measured')}</h3>
             <table className="readout">
               <tbody>
                 <tr>
                   <th>fn = ωn/2π</th>
                   <td>{f3(th.fn)} Hz</td>
                   <th>Status</th>
-                  <td>{read.steady ? 'tunak' : 'transien'}</td>
+                  <td>{read.steady ? t('tunak', 'steady') : t('transien', 'transient')}</td>
                 </tr>
                 <tr>
                   <th>β = ω/ωn</th>
                   <td>{f3(th.beta)}</td>
-                  <th>T respons</th>
+                  <th>{t('T respons', 'T response')}</th>
                   <td>{read.T ? `${f3(read.T)} s` : '—'}</td>
                 </tr>
                 <tr>
                   <th>{base ? 'ug₀' : 'ust = p₀/k'}</th>
                   <td>{fmtCm(th.ref)}</td>
-                  <th>T eksitasi</th>
+                  <th>{t('T eksitasi', 'T excitation')}</th>
                   <td>{f3(1 / p.f)} s</td>
                 </tr>
                 <tr>
-                  <th>{sym} teori</th>
+                  <th>{sym} {t('teori', 'theory')}</th>
                   <td>{f3(th.ratio)}</td>
-                  <th>{sym} terukur</th>
+                  <th>{sym} {t('terukur', 'measured')}</th>
                   <td>{rMeas !== null ? f3(rMeas) : '—'}</td>
                 </tr>
                 <tr>
                   <th>{base ? 'x₀' : 'u₀'} = {base ? 'ug₀·TR' : 'ust·Rd'}</th>
                   <td>{Number.isFinite(th.amp) ? fmtCm(th.amp) : '∞'}</td>
-                  <th>A terukur</th>
+                  <th>{t('A terukur', 'A measured')}</th>
                   <td>{read.A !== null ? fmtCm(read.A) : '—'}</td>
                 </tr>
                 <tr>
-                  <th>φ teori</th>
+                  <th>φ {t('teori', 'theory')}</th>
                   <td>{deg(th.phi).toFixed(1)}°</td>
-                  <th>φ terukur</th>
+                  <th>φ {t('terukur', 'measured')}</th>
                   <td>{read.phi !== null ? `${deg(read.phi).toFixed(1)}°` : '—'}</td>
                 </tr>
                 <tr>
-                  <th>{base ? 'u₀ relatif (pegas)' : 'Gaya ke tumpuan'}</th>
+                  <th>{base ? t('u₀ relatif (pegas)', 'u₀ relative (spring)') : t('Gaya ke tumpuan', 'Force to support')}</th>
                   <td>{base ? fmtCm(th.uRel) : `${f3(p.p0 * TR(th.beta, p.z), 2)} N`}</td>
-                  <th>{base ? 'f puncak' : 'Rd maks'}</th>
-                  <td>{base ? `≈ ${f3(th.fn)} Hz` : pk.beta > 0 ? `${f3(pk.value, 2)} @ ${f3(fPeak)} Hz` : '1 (β = 0)'}</td>
+                  <th>{base ? t('f puncak', 'f peak') : t('Rd maks', 'Rd max')}</th>
+                  <td>{base ? `≈ ${f3(th.fn)} Hz` : pk.beta > 0 ? `${f3(pk.value, 2)} @ ${f3(fPeak)} Hz` : t('1 (β = 0)', '1 (β = 0)')}</td>
                 </tr>
               </tbody>
             </table>
             <p className="slider-hint" style={{ marginTop: 6 }}>
-              Nilai terukur dibaca dari puncak grafik. Titik hijau di grafik respons frekuensi tercatat otomatis setiap kali respons sudah tunak.
+              {t('Nilai terukur dibaca dari puncak grafik. Titik hijau di grafik respons frekuensi tercatat otomatis setiap kali respons sudah tunak.', 'Measured values are read from the chart peaks. Green points on the frequency response chart are recorded automatically whenever the response is steady.')}
             </p>
           </div>
         </aside>
@@ -569,59 +570,59 @@ function Notes({ setup, p, th }: { setup: Setup; p: Params; th: ReturnType<typeo
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         {base ? (
           <ul>
             <li>
-              Tanah bergerak <code>ug = ug₀·sin ωt</code>. Dalam simpangan relatif u, persamaannya <code>m·ü + c·u̇ + k·u = −m·üg</code>{' '}
-              — gempa “terasa” sebagai gaya inersia m·ω²·ug₀ = {(p.m * th.w * th.w * p.ug).toFixed(2)} N.
+              {t('Tanah bergerak', 'The ground moves as')} <code>ug = ug₀·sin ωt</code>. {t('Dalam simpangan relatif u, persamaannya', 'In terms of relative displacement u, the equation is')} <code>m·ü + c·u̇ + k·u = −m·üg</code>{' '}
+              {t('— gempa “terasa” sebagai gaya inersia m·ω²·ug₀ =', '— the earthquake is “felt” as an inertia force m·ω²·ug₀ =')} {(p.m * th.w * th.w * p.ug).toFixed(2)} N.
             </li>
             <li>
-              <b>Transmisibilitas</b> TR = x₀/ug₀ = √(1 + (2ζβ)²) / √((1 − β²)² + (2ζβ)²) = <b>{th.ratio.toFixed(3)}</b>. Angka yang sama
-              menyatakan rasio gaya yang diteruskan ke tumpuan pada setup Gaya Harmonik.
+              <b>{t('Transmisibilitas', 'Transmissibility')}</b> TR = x₀/ug₀ = √(1 + (2ζβ)²) / √((1 − β²)² + (2ζβ)²) = <b>{th.ratio.toFixed(3)}</b>.{' '}
+              {t('Angka yang sama menyatakan rasio gaya yang diteruskan ke tumpuan pada setup Gaya Harmonik.', 'The same number gives the ratio of force transmitted to the support in the Harmonic Force setup.')}
             </li>
             <li>
-              <b>Isolasi getaran:</b> semua kurva TR melewati 1 di β = √2. Di atas √2 massa bergerak lebih kecil daripada tanah — prinsip
-              isolasi dasar (base isolation): buat struktur “lunak” (fn kecil) agar β gempa besar.
+              <b>{t('Isolasi getaran:', 'Vibration isolation:')}</b>{' '}
+              {t('semua kurva TR melewati 1 di β = √2. Di atas √2 massa bergerak lebih kecil daripada tanah — prinsip isolasi dasar (base isolation): buat struktur “lunak” (fn kecil) agar β gempa besar.', 'all TR curves pass through 1 at β = √2. Above √2 the mass moves less than the ground — the principle of base isolation: make the structure “soft” (small fn) so that the earthquake β is large.')}
             </li>
             <li>
-              Di daerah isolasi, redaman yang lebih besar justru <b>menaikkan</b> TR. Redaman hanya menolong di sekitar resonansi.
+              {t('Di daerah isolasi, redaman yang lebih besar justru', 'In the isolation region, more damping actually')} <b>{t('menaikkan', 'increases')}</b> TR. {t('Redaman hanya menolong di sekitar resonansi.', 'Damping only helps near resonance.')}
             </li>
           </ul>
         ) : (
           <ul>
             <li>
-              Persamaan gerak: <code>m·ü + c·u̇ + k·u = p₀·sin ωt</code>. Respons = <b>transien</b> (getaran bebas pada ωd, meluruh e^(−ζωn t))
-              + <b>tunak</b> u₀·sin(ωt − φ) pada frekuensi gaya.
+              {t('Persamaan gerak:', 'Equation of motion:')} <code>m·ü + c·u̇ + k·u = p₀·sin ωt</code>. {t('Respons =', 'Response =')} <b>{t('transien', 'transient')}</b> {t('(getaran bebas pada ωd, meluruh e^(−ζωn t))', '(free vibration at ωd, decaying as e^(−ζωn t))')}{' '}
+              + <b>{t('tunak', 'steady-state')}</b> u₀·sin(ωt − φ) {t('pada frekuensi gaya.', 'at the forcing frequency.')}
             </li>
             <li>
-              <b>Faktor amplifikasi dinamis</b> Rd = u₀/ust = 1 / √((1 − β²)² + (2ζβ)²) = <b>{th.ratio.toFixed(3)}</b>, dengan ust = p₀/k =
-              lendutan bila gaya diberikan perlahan (statis).
+              <b>{t('Faktor amplifikasi dinamis', 'Dynamic amplification factor')}</b> Rd = u₀/ust = 1 / √((1 − β²)² + (2ζβ)²) = <b>{th.ratio.toFixed(3)}</b>,{' '}
+              {t('dengan ust = p₀/k = lendutan bila gaya diberikan perlahan (statis).', 'where ust = p₀/k = the deflection if the force is applied slowly (statically).')}
             </li>
             <li>
-              <b>Tiga daerah:</b> β ≪ 1 dikendalikan kekakuan (Rd ≈ 1, φ ≈ 0°); β ≈ 1 dikendalikan redaman (Rd ≈ 1/(2ζ), φ = 90°); β ≫ 1
-              dikendalikan massa (Rd ≈ 1/β², φ → 180°, massa bergerak berlawanan dengan gaya).
+              <b>{t('Tiga daerah:', 'Three regions:')}</b>{' '}
+              {t('β ≪ 1 dikendalikan kekakuan (Rd ≈ 1, φ ≈ 0°); β ≈ 1 dikendalikan redaman (Rd ≈ 1/(2ζ), φ = 90°); β ≫ 1 dikendalikan massa (Rd ≈ 1/β², φ → 180°, massa bergerak berlawanan dengan gaya).', 'β ≪ 1 is stiffness-controlled (Rd ≈ 1, φ ≈ 0°); β ≈ 1 is damping-controlled (Rd ≈ 1/(2ζ), φ = 90°); β ≫ 1 is mass-controlled (Rd ≈ 1/β², φ → 180°, the mass moves opposite to the force).')}
             </li>
             <li>
-              Puncak Rd terjadi di β = √(1 − 2ζ²) {pk.beta > 0 ? `= ${pk.beta.toFixed(3)}` : '(tidak ada untuk ζ ≥ 0,707)'}, sedikit di bawah ωn,
-              dengan Rd maks = 1/(2ζ√(1 − ζ²)) {Number.isFinite(pk.value) ? `= ${pk.value.toFixed(2)}` : '= ∞'}.
+              {t('Puncak Rd terjadi di', 'The Rd peak occurs at')} β = √(1 − 2ζ²) {pk.beta > 0 ? `= ${pk.beta.toFixed(3)}` : t('(tidak ada untuk ζ ≥ 0,707)', '(none for ζ ≥ 0.707)')}, {t('sedikit di bawah ωn, dengan Rd maks =', 'slightly below ωn, with Rd max =')}{' '}
+              1/(2ζ√(1 − ζ²)) {Number.isFinite(pk.value) ? `= ${pk.value.toFixed(2)}` : '= ∞'}.
             </li>
             <li>
-              Tanpa redaman (ζ = 0) di β = 1 amplitudo tumbuh linear tanpa batas: u = (ust/2)·(sin ωn t − ωn t·cos ωn t).
+              {t('Tanpa redaman (ζ = 0) di β = 1 amplitudo tumbuh linear tanpa batas:', 'Without damping (ζ = 0) at β = 1 the amplitude grows linearly without bound:')} u = (ust/2)·(sin ωn t − ωn t·cos ωn t).
             </li>
           </ul>
         )}
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
-          <li>Klik “⟲ Dari diam” pada β = 0,8: perhatikan pukulan (beat) di awal — campuran getaran bebas dan paksa — yang pelan-pelan hilang.</li>
-          <li>Klik “f = fn”. Pada fasor, simpangan tertinggal tepat 90° dari {base ? 'tanah' : 'gaya'}.</li>
-          <li>Atur ζ = 0 lalu “f = fn”, “⟲ Dari diam”: amplitudo terus membesar. Inilah alasan struktur butuh redaman.</li>
-          <li>Klik “Sapu frekuensi”, lalu ubah ζ dan sapu lagi. Titik hijau (simulasi) jatuh tepat di kurva rumus.</li>
-          <li>Ubah m atau k: fn bergeser, tetapi titik-titik terukur tetap di kurva yang sama — respons hanya bergantung pada β dan ζ.</li>
-          {!base && <li>Dengan ζ = 0,02, cari dua β tempat Rd = Rd maks/√2. Selisihnya ≈ 2ζ (metode setengah daya untuk mengukur redaman).</li>}
-          {base && <li>Geser β ke 2 atau 3: massa hampir diam sementara meja bergoyang — inilah isolasi dasar.</li>}
+          <li>{t('Klik “⟲ Dari diam” pada β = 0,8: perhatikan pukulan (beat) di awal — campuran getaran bebas dan paksa — yang pelan-pelan hilang.', 'Click “⟲ From rest” at β = 0.8: notice the beating at the start — a mix of free and forced vibration — that slowly fades.')}</li>
+          <li>{t('Klik “f = fn”. Pada fasor, simpangan tertinggal tepat 90° dari', 'Click “f = fn”. On the phasor, the displacement lags exactly 90° behind the')} {base ? t('tanah', 'ground') : t('gaya', 'force')}.</li>
+          <li>{t('Atur ζ = 0 lalu “f = fn”, “⟲ Dari diam”: amplitudo terus membesar. Inilah alasan struktur butuh redaman.', 'Set ζ = 0 then “f = fn”, “⟲ From rest”: the amplitude keeps growing. This is why structures need damping.')}</li>
+          <li>{t('Klik “Sapu frekuensi”, lalu ubah ζ dan sapu lagi. Titik hijau (simulasi) jatuh tepat di kurva rumus.', 'Click “Sweep frequency”, then change ζ and sweep again. The green points (simulation) fall exactly on the formula curve.')}</li>
+          <li>{t('Ubah m atau k: fn bergeser, tetapi titik-titik terukur tetap di kurva yang sama — respons hanya bergantung pada β dan ζ.', 'Change m or k: fn shifts, but the measured points stay on the same curve — the response depends only on β and ζ.')}</li>
+          {!base && <li>{t('Dengan ζ = 0,02, cari dua β tempat Rd = Rd maks/√2. Selisihnya ≈ 2ζ (metode setengah daya untuk mengukur redaman).', 'With ζ = 0.02, find the two β values where Rd = Rd max/√2. Their difference ≈ 2ζ (half-power method for measuring damping).')}</li>}
+          {base && <li>{t('Geser β ke 2 atau 3: massa hampir diam sementara meja bergoyang — inilah isolasi dasar.', 'Move β to 2 or 3: the mass is almost still while the table shakes — this is base isolation.')}</li>}
         </ol>
       </div>
     </div>

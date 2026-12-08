@@ -4,7 +4,7 @@ Laboratorium virtual 2D simulasi fisika–matematika teknik sipil (keluarga Edif
 Repo: https://github.com/iwalislamuddin/edfs-labs (branch `main`). Konsep & roadmap: `docs/KONSEP.md` — **baca hanya bagian yang relevan** (Zone/fase terkait), jangan seluruh file.
 
 ## Konvensi
-- Kode, komentar, dan pesan commit dalam **Bahasa Indonesia**. UI saat ini ID (EN menyusul).
+- Kode, komentar, dan pesan commit dalam **Bahasa Indonesia**. UI dwibahasa ID/EN: semua teks tampil lewat `t('Indonesia', 'English')` dari `frontend/src/i18n.ts` (pilihan di localStorage, sakelar ID/EN di pojok kanan bawah, ganti bahasa = muat ulang). Teks Lobby/katalog EN: `catalog.en.ts`. Room baru wajib dwibahasa; jangan memakai nama variabel `t` lokal (bentrok dengan impor).
 - Istilah: **Zone** (bidang ilmu) → **Room** (satu simulator). Daftar Zone/Room: `frontend/src/catalog.ts`.
 - Hanya 2D (Canvas 2D), tanpa backend dulu. Parameter eksperimen di URL hash (`#/<room>?m=..&k=..`) agar bisa dibagikan.
 - Token warna selaras `edifisia-platform` (`frontend/src/styles.css`, `frontend/src/lab/theme.ts`).
@@ -44,6 +44,8 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 | `plot.ts` | grafik simpangan–waktu + envelope, puncak, braket T; opsi `extra`, `mainLabel`, `hlines` | Spring, Pendulum, Resonance |
 | `draw.ts` | pegas, dashpot, arsir, panah, dimensi | umum |
 | `theme.ts` | token warna | umum |
+
+Di luar `lab/`: `i18n.ts` (`t`, `lang`, `setLang`) dipakai semua Room; `fmt()` di `chart.ts` memakai koma (ID) / titik (EN).
 
 ## Daftar Room (status lengkap di `NOTES.md` masing-masing)
 | Slug | Room | Tab / setup |
@@ -89,5 +91,5 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 - Saat gating dibuat: Room non-guest untuk Guest tampil di Lobby dengan penanda kunci + ajakan login.
 
 ## Terbuka (lintas Room)
-- Belum: Room lain (semua Room di katalog sudah live), teks UI EN, deploy Cloudflare + SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3).
+- Belum: Room lain (semua Room di katalog sudah live), deploy Cloudflare + SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3).
 - **Repo GitHub berstatus Publik (keputusan final)**; lisensi tetap proprietary/UNLICENSED (kode terlihat, bukan open source). Jangan commit rahasia/kunci/data pribadi.

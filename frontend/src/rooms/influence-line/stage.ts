@@ -3,6 +3,7 @@
 import { arrow, hatchH } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { fmt } from '../../lab/chart'
+import { t } from '../../i18n'
 import { respLabel, respUnit, supLabel, supportsX, trackLength, trussGeom, type Axle, type Params, type Setup, type Vehicle } from './model'
 import type { IlStats, Ritter } from './theory'
 
@@ -332,7 +333,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: DrawOpts): Layout {
       ctx.arc(xs, y, 5, 0, Math.PI * 2)
       ctx.fill()
       ctx.stroke()
-      label(ctx, 'Müller–Breslau: sendi di potongan + rotasi relatif 1', 10, 16, HI, 'left', true)
+      label(ctx, t('Müller–Breslau: sendi di potongan + rotasi relatif 1', 'Müller–Breslau: hinge at the section + relative rotation of 1'), 10, 16, HI, 'left', true)
     } else if (o.resp === 'V') {
       const yl = v.yS - o.eta(p.xs) * kMB
       const yr = v.yS - o.eta(p.xs + Lt * 1e-6) * kMB
@@ -344,10 +345,10 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: DrawOpts): Layout {
         ctx.lineTo(xs + dx, Math.max(yl, yr) + 6)
         ctx.stroke()
       }
-      label(ctx, 'Müller–Breslau: potongan digeser relatif 1 (sudut kedua sisi sama)', 10, 16, HI, 'left', true)
+      label(ctx, t('Müller–Breslau: potongan digeser relatif 1 (sudut kedua sisi sama)', 'Müller–Breslau: section displaced relatively by 1 (equal slope on both sides)'), 10, 16, HI, 'left', true)
     } else {
       const i = Number(o.resp.slice(1))
-      label(ctx, `Müller–Breslau: tumpuan ${supLabel(i)} dilepas dan diangkat 1`, 10, 16, HI, 'left', true)
+      label(ctx, t(`Müller–Breslau: tumpuan ${supLabel(i)} dilepas dan diangkat 1`, `Müller–Breslau: support ${supLabel(i)} released and lifted by 1`), 10, 16, HI, 'left', true)
     }
   }
 
@@ -372,7 +373,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: DrawOpts): Layout {
     ctx.closePath()
     ctx.fill()
     out.section = { x, y: hy }
-    label(ctx, `potongan x = ${fmt(p.xs, 2)} m`, x + 10, hy + 2, HI, 'left')
+    label(ctx, t(`potongan x = ${fmt(p.xs, 2)} m`, `section x = ${fmt(p.xs, 2)} m`), x + 10, hy + 2, HI, 'left')
   }
 
   // ---- beban berjalan ----
@@ -474,7 +475,7 @@ function drawIL(ctx: Ctx, v: View, w: number, o: DrawOpts) {
 
   // judul sumbu
   const unit = respUnit(o.resp)
-  label(ctx, `garis pengaruh ${respLabel(setup, p, o.resp)}${unit === 'm' ? ' (kN·m per kN = m)' : ' (per kN)'}`, 10, v.yS + 80, C.ink, 'left', true)
+  label(ctx, t(`garis pengaruh ${respLabel(setup, p, o.resp)}${unit === 'm' ? ' (kN·m per kN = m)' : ' (per kN)'}`, `influence line ${respLabel(setup, p, o.resp)}${unit === 'm' ? ' (kN·m per kN = m)' : ' (per kN)'}`), 10, v.yS + 80, C.ink, 'left', true)
 
   // posisi beban saat ini
   const marks: { x: number; P?: number }[] = o.veh === 'satuan' ? [{ x: o.pos }] : o.veh === 'truk' ? o.axles.map((a) => ({ x: o.pos + a.off, P: a.P })) : []

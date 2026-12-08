@@ -1,5 +1,6 @@
 // Model Room Spring: memetakan setup + parameter ke SDOF.
 import type { Sdof } from '../../lab/sdof'
+import { t } from '../../i18n'
 
 export type Setup = 'tarik' | 'tekan' | 'horizontal' | 'rotasi'
 
@@ -16,10 +17,10 @@ export const L0 = 0.5
 export const R_DISK = 0.2
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'tarik', label: 'Pegas Tarik', hint: 'massa digantung di bawah pegas' },
-  { id: 'tekan', label: 'Pegas Tekan', hint: 'massa diletakkan di atas pegas' },
-  { id: 'horizontal', label: 'Horizontal', hint: 'massa di lantai licin, tanpa gravitasi' },
-  { id: 'rotasi', label: 'Rotasi', hint: 'piringan dengan pegas spiral (torsi)' },
+  { id: 'tarik', label: t('Pegas Tarik', 'Tension Spring'), hint: t('massa digantung di bawah pegas', 'mass hung below the spring') },
+  { id: 'tekan', label: t('Pegas Tekan', 'Compression Spring'), hint: t('massa diletakkan di atas pegas', 'mass placed on top of the spring') },
+  { id: 'horizontal', label: t('Horizontal', 'Horizontal'), hint: t('massa di lantai licin, tanpa gravitasi', 'mass on a frictionless floor, no gravity') },
+  { id: 'rotasi', label: t('Rotasi', 'Rotation'), hint: t('piringan dengan pegas spiral (torsi)', 'disc with a spiral (torsion) spring') },
 ]
 
 export const isLinear = (s: Setup) => s !== 'rotasi'

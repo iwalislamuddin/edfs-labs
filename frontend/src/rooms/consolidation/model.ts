@@ -1,11 +1,12 @@
 // Model Room Consolidation: tab, rentang parameter, query URL.
 import type { Soil } from './consol'
+import { t } from '../../i18n'
 
 export type Tab = 'isokron' | 'waktu' | 'elog'
 export const TABS: { id: Tab; label: string; hint: string }[] = [
-  { id: 'isokron', label: 'Isokron', hint: 'distribusi tekanan pori u(z, t) selama konsolidasi' },
-  { id: 'waktu', label: 'Penurunan–Waktu', hint: 'U(t), penurunan S(t), t50 dan t90, metode akar waktu' },
-  { id: 'elog', label: 'e–log σ′', hint: 'kurva kompresi, OCR, penurunan akhir' },
+  { id: 'isokron', label: t('Isokron', 'Isochrones'), hint: t('distribusi tekanan pori u(z, t) selama konsolidasi', 'pore pressure distribution u(z, t) during consolidation') },
+  { id: 'waktu', label: t('Penurunan–Waktu', 'Settlement–Time'), hint: t('U(t), penurunan S(t), t50 dan t90, metode akar waktu', 'U(t), settlement S(t), t50 and t90, square-root-of-time method') },
+  { id: 'elog', label: 'e–log σ′', hint: t('kurva kompresi, OCR, penurunan akhir', 'compression curve, OCR, final settlement') },
 ]
 
 export interface Params {
@@ -47,8 +48,8 @@ export interface State {
 }
 export function parseQuery(q: string): State {
   const sp = new URLSearchParams(q)
-  const t = sp.get('tab')
-  const tab: Tab = t === 'waktu' || t === 'elog' ? t : 'isokron'
+  const tb = sp.get('tab')
+  const tab: Tab = tb === 'waktu' || tb === 'elog' ? tb : 'isokron'
   const p: Params = { ...BASE }
   for (const k of KEYS) {
     const v = Number(sp.get(k))

@@ -2,6 +2,7 @@
 import { hatchH } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import type { Setup } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -126,7 +127,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     const bw = Math.min(110, w * 0.18)
     const xL = w * 0.27 + xg
     const xR = w * 0.72 + xg
-    portal(ctx, xL, gy, o.u * s, bw, hh, 'Terjepit', o.acc[0])
+    portal(ctx, xL, gy, o.u * s, bw, hh, t('Terjepit', 'Fixed-base'), o.acc[0])
     // isolator + lantai dasar
     const ih = 22
     const xb = xR + o.ub * s
@@ -153,24 +154,24 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     }
     ctx.fillStyle = C.block
     ctx.fillRect(xb - bw / 2 - 18, gy - ih - 10, bw + 36, 10)
-    portal(ctx, xb, gy - ih - 10, o.us * s, bw, hh - ih - 10, 'Terisolasi', o.acc[1])
+    portal(ctx, xb, gy - ih - 10, o.us * s, bw, hh - ih - 10, t('Terisolasi', 'Isolated'), o.acc[1])
     ctx.fillStyle = C.mute
     ctx.font = FONT
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
-    ctx.fillText('isolator karet', xR, gy + 34)
+    ctx.fillText(t('isolator karet', 'rubber isolator'), xR, gy + 34)
   }
   ctx.fillStyle = C.mute
   ctx.font = FONT
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
-  ctx.fillText(`perpindahan digambar ×${fmt(s / (hh / 3.5))} skala gedung`, 12, 10)
+  ctx.fillText(t(`perpindahan digambar ×${fmt(s / (hh / 3.5))} skala gedung`, `displacement drawn ×${fmt(s / (hh / 3.5))} building scale`), 12, 10)
   ctx.fillStyle = C.red
-  ctx.fillText('→ gaya inersia −m·ä mutlak', 12, 26)
+  ctx.fillText(t('→ gaya inersia −m·ä mutlak', '→ inertia force −m·ä (absolute)'), 12, 26)
   if (o.done) {
     ctx.fillStyle = C.green
     ctx.font = FONT_B
-    ctx.fillText('rekaman selesai — titik spektrum tercatat', 12, 44)
+    ctx.fillText(t('rekaman selesai — titik spektrum tercatat', 'record finished — spectrum point stored'), 12, 44)
   }
 }
 

@@ -1,11 +1,12 @@
 // Model Room Slope: tab, rentang, query URL.
 import { crestX, type Slope } from './slope'
+import { t } from '../../i18n'
 
 export type Tab = 'lingkaran' | 'kritis' | 'sensitivitas'
 export const TABS: { id: Tab; label: string; hint: string }[] = [
-  { id: 'lingkaran', label: 'Lingkaran & Irisan', hint: 'atur pusat lingkaran gelincir, lihat irisan, FS Fellenius dan Bishop' },
-  { id: 'kritis', label: 'Lingkaran Kritis', hint: 'peta FS di grid pusat lingkaran dan lingkaran dengan FS minimum' },
-  { id: 'sensitivitas', label: 'Sensitivitas', hint: 'pengaruh tekanan pori dan gempa terhadap FS' },
+  { id: 'lingkaran', label: t('Lingkaran & Irisan', 'Circle & Slices'), hint: t('atur pusat lingkaran gelincir, lihat irisan, FS Fellenius dan Bishop', 'set the slip-circle center, view slices, Fellenius and Bishop FS') },
+  { id: 'kritis', label: t('Lingkaran Kritis', 'Critical Circle'), hint: t('peta FS di grid pusat lingkaran dan lingkaran dengan FS minimum', 'FS map over the circle-center grid and the circle with minimum FS') },
+  { id: 'sensitivitas', label: t('Sensitivitas', 'Sensitivity'), hint: t('pengaruh tekanan pori dan gempa terhadap FS', 'effect of pore pressure and earthquake on FS') },
 ]
 export interface Params {
   H: number
@@ -48,8 +49,8 @@ export interface State {
 }
 export function parseQuery(q: string): State {
   const sp = new URLSearchParams(q)
-  const t = sp.get('tab')
-  const tab: Tab = t === 'kritis' || t === 'sensitivitas' ? t : 'lingkaran'
+  const tb = sp.get('tab')
+  const tab: Tab = tb === 'kritis' || tb === 'sensitivitas' ? tb : 'lingkaran'
   const p: Params = { ...BASE }
   for (const k of KEYS) {
     const v = Number(sp.get(k))

@@ -1,4 +1,5 @@
 // Grafik bawah Room Section: I(θ) (Properti), σ tegak lurus garis netral (Tegangan Normal), Q, b, τ terhadap y (Geser).
+import { t } from '../../i18n'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import type { Params, Setup } from './model'
 import { hull, Q, rotated, shearProfile, sigma, stressPlane, width, type Part, type Props } from './section'
@@ -210,7 +211,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, setup: Setup, p: Param
     chart(ctx, w, h, {
       x: [-90, 90],
       y: [Math.min(0, ...all), Math.max(...all)],
-      xlabel: 'sudut sumbu u, θ (°)',
+      xlabel: t('sudut sumbu u, θ (°)', 'angle of u-axis, θ (°)'),
       ylabel: '×10⁶ mm⁴',
       series: [
         { pts: iu, color: COL.u, label: 'Iu' },
@@ -248,10 +249,10 @@ export function drawChart(ctx: Ctx, w: number, h: number, setup: Setup, p: Param
     chart(ctx, w, h, {
       x: [d0, d1],
       y: [Math.min(...ys, fyIn ? -p.fy : 0), Math.max(...ys, fyIn ? p.fy : 0)],
-      xlabel: g > 1e-15 ? 'jarak tegak lurus garis netral dari titik berat (mm)' : 'jarak vertikal dari titik berat (mm)',
+      xlabel: g > 1e-15 ? t('jarak tegak lurus garis netral dari titik berat (mm)', 'distance perpendicular to neutral axis from centroid (mm)') : t('jarak vertikal dari titik berat (mm)', 'vertical distance from centroid (mm)'),
       ylabel: 'σ (MPa)',
       series: [{ pts, color: C.ink, label: 'σ', fill: true }],
-      vmarks: g > 1e-15 && Math.abs(pl.s0 / g) < (d1 - d0) * 2 ? [{ v: -pl.s0 / g, color: C.ink, label: 'garis netral' }] : [],
+      vmarks: g > 1e-15 && Math.abs(pl.s0 / g) < (d1 - d0) * 2 ? [{ v: -pl.s0 / g, color: C.ink, label: t('garis netral', 'neutral axis') }] : [],
       hmarks: fyIn
         ? [
             { v: p.fy, color: COL.tension, label: `+fy ${fmt(p.fy, 0)}` },
@@ -278,16 +279,16 @@ export function drawChart(ctx: Ctx, w: number, h: number, setup: Setup, p: Param
   chart(ctx, w, h, {
     x: [0, pr.ymax - pr.ymin],
     y: [0, 1],
-    xlabel: 'tinggi dari serat bawah, y (mm)',
-    ylabel: 'relatif terhadap maks',
+    xlabel: t('tinggi dari serat bawah, y (mm)', 'height from bottom fibre, y (mm)'),
+    ylabel: t('relatif terhadap maks', 'relative to max'),
     series: [
-      { pts: bs.map(([x, y]) => [x, y / bm]), color: C.steel, label: `b (maks ${fmt(bm, 0)} mm)`, width: 1.5 },
-      { pts: qs.map(([x, y]) => [x, Math.abs(y) / qm]), color: C.orange, label: `Q (maks ${fmt(qm / 1e3, 0)}×10³ mm³)` },
-      { pts: [...prof].reverse().map((x) => [x.y - pr.ymin, Math.abs(x.tau) / tm]), color: COL.shear, label: `τ (maks ${fmt(V ? tm : 0, 2)} MPa)` },
+      { pts: bs.map(([x, y]) => [x, y / bm]), color: C.steel, label: t(`b (maks ${fmt(bm, 0)} mm)`, `b (max ${fmt(bm, 0)} mm)`), width: 1.5 },
+      { pts: qs.map(([x, y]) => [x, Math.abs(y) / qm]), color: C.orange, label: t(`Q (maks ${fmt(qm / 1e3, 0)}×10³ mm³)`, `Q (max ${fmt(qm / 1e3, 0)}×10³ mm³)`) },
+      { pts: [...prof].reverse().map((x) => [x.y - pr.ymin, Math.abs(x.tau) / tm]), color: COL.shear, label: t(`τ (maks ${fmt(V ? tm : 0, 2)} MPa)`, `τ (max ${fmt(V ? tm : 0, 2)} MPa)`) },
     ],
     vmarks: [
       { v: yCut, color: COL.cut, dash: [] },
-      { v: pr.yc - pr.ymin, color: COL.axis, label: 'GN' },
+      { v: pr.yc - pr.ymin, color: COL.axis, label: t('GN', 'NA') },
     ],
   })
 }

@@ -7,6 +7,7 @@ import { drawSpectrum, drawTraces, tAt, type Row, type SpecLayout } from './char
 import { isoModes, isoRoofAcc, isoStep, isoSystem } from './isolation'
 import { defaults, MASS_T, parseQuery, RANGES, SETUPS, STORY_H, TAIL, toQuery, type Params, type Setup } from './model'
 import { drawStage, targetScale } from './stage'
+import { lang, t } from '../../i18n'
 
 const H = 1 / 1000 // langkah integrasi (s)
 const TR_DT = 0.02 // langkah sampel riwayat (s)
@@ -192,28 +193,28 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
         const rows: Row[] =
           L.setup === 'spektrum'
             ? [
-                { title: 'ag', unit: 'g', factor: 1 / G, series: [{ data: agS, color: C.orange, label: 'percepatan tanah', width: 1 }] },
-                { title: 'u', unit: 'cm', factor: 100, series: [{ data: r.tr.u, color: C.navy, label: 'simpangan relatif gedung', width: 1.6 }] },
+                { title: 'ag', unit: 'g', factor: 1 / G, series: [{ data: agS, color: C.orange, label: t('percepatan tanah', 'ground acceleration'), width: 1 }] },
+                { title: 'u', unit: 'cm', factor: 100, series: [{ data: r.tr.u, color: C.navy, label: t('simpangan relatif gedung', 'building relative displacement'), width: 1.6 }] },
               ]
             : [
-                { title: 'ag', unit: 'g', factor: 1 / G, series: [{ data: agS, color: C.orange, label: 'percepatan tanah', width: 1 }] },
+                { title: 'ag', unit: 'g', factor: 1 / G, series: [{ data: agS, color: C.orange, label: t('percepatan tanah', 'ground acceleration'), width: 1 }] },
                 {
-                  title: 'ä atap',
+                  title: t('ä atap', 'roof ä'),
                   unit: 'g',
                   factor: 1 / G,
                   series: [
-                    { data: r.tr.aF, color: C.steel, label: 'terjepit', width: 1.2 },
-                    { data: r.tr.aI, color: C.navy, label: 'terisolasi', width: 1.8 },
+                    { data: r.tr.aF, color: C.steel, label: t('terjepit', 'fixed-base'), width: 1.2 },
+                    { data: r.tr.aI, color: C.navy, label: t('terisolasi', 'isolated'), width: 1.8 },
                   ],
                 },
                 {
-                  title: 'simpangan',
+                  title: t('simpangan', 'displacement'),
                   unit: 'cm',
                   factor: 100,
                   series: [
-                    { data: r.tr.u, color: C.steel, label: 'drift terjepit', width: 1.2 },
-                    { data: r.tr.us, color: C.navy, label: 'drift terisolasi', width: 1.8 },
-                    { data: r.tr.ub, color: C.green, label: 'isolator', dash: [5, 3], width: 1.4 },
+                    { data: r.tr.u, color: C.steel, label: t('drift terjepit', 'fixed-base drift'), width: 1.2 },
+                    { data: r.tr.us, color: C.navy, label: t('drift terisolasi', 'isolated drift'), width: 1.8 },
+                    { data: r.tr.ub, color: C.green, label: t('isolator', 'isolator'), dash: [5, 3], width: 1.4 },
                   ],
                 },
               ]
@@ -223,8 +224,8 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
       const spc = specRef.current
       if (spc) {
         const { w: cw, h: ch, ctx } = fitCanvas(spc)
-        const marks: [number, string, string][] = [[L.p.T, L.setup === 'isolasi' ? 'T terjepit' : 'T', C.orange]]
-        if (L.setup === 'isolasi') marks.push([L.p.Tiso, 'T iso', C.green])
+        const marks: [number, string, string][] = [[L.p.T, L.setup === 'isolasi' ? t('T terjepit', 'T fixed') : 'T', C.orange]]
+        if (L.setup === 'isolasi') marks.push([L.p.Tiso, t('T iso', 'T iso'), C.green])
         specLayout.current = drawSpectrum(ctx, cw, ch, {
           sp: showRef.current.curve ? spRef.current : [],
           kind: kindRef.current,
@@ -277,15 +278,15 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
           ← Lobby
         </a>
         <span className="crumb-path">
-          Zone Getaran &amp; Dinamika › <b>Room Earthquake</b>
+          Zone Vibration &amp; Dynamics › <b>Room Earthquake</b>
         </span>
         <Segmented value={setup} options={SETUPS.map((s) => ({ id: s.id, label: s.label, title: s.hint }))} onChange={setSetup} />
         <button
           className="btn ghost sm"
           onClick={() => navigator.clipboard?.writeText(location.href)}
-          title="Salin tautan eksperimen ini (parameter tersimpan di URL)"
+          title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy the link to this experiment (parameters are stored in the URL)')}
         >
-          Salin tautan
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -295,19 +296,19 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
             <canvas ref={stageRef} className="stage" style={{ height: 340 }} />
             <div className="stage-live">
               <span>t = {read.t.toFixed(2)} s</span>
-              <span>{read.t <= dur ? `rekaman ${((read.t / dur) * 100).toFixed(0)}%` : 'getaran bebas'}</span>
+              <span>{read.t <= dur ? t(`rekaman ${((read.t / dur) * 100).toFixed(0)}%`, `record ${((read.t / dur) * 100).toFixed(0)}%`) : t('getaran bebas', 'free vibration')}</span>
             </div>
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>Riwayat waktu</b>
-              <small style={{ color: 'var(--mute)' }}>rekaman sintetis — bukan data gempa nyata</small>
+              <b>{t('Riwayat waktu', 'Time history')}</b>
+              <small style={{ color: 'var(--mute)' }}>{t('rekaman sintetis — bukan data gempa nyata', 'synthetic record — not real earthquake data')}</small>
             </div>
             <canvas ref={traceRef} className="plot" style={{ height: setup === 'isolasi' ? 330 : 240 }} />
           </div>
           <div className="card plot-card">
             <div className="plot-head">
-              <b>Spektrum respons (ζ = {p.z})</b>
+              <b>{t('Spektrum respons', 'Response spectrum')} (ζ = {p.z})</b>
               <div className="plot-opts">
                 <Segmented
                   value={kind}
@@ -317,8 +318,8 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
                   ]}
                   onChange={setKind}
                 />
-                <Check label="Kurva lengkap" checked={show.curve} onChange={(v) => setShow({ ...show, curve: v })} />
-                <Check label="Desain SNI" checked={show.sni} onChange={(v) => setShow({ ...show, sni: v })} />
+                <Check label={t('Kurva lengkap', 'Full curve')} checked={show.curve} onChange={(v) => setShow({ ...show, curve: v })} />
+                <Check label={t('Desain SNI', 'SNI design')} checked={show.sni} onChange={(v) => setShow({ ...show, sni: v })} />
               </div>
             </div>
             <canvas
@@ -339,7 +340,7 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
 
         <aside className="side-col">
           <div className="card">
-            <h3>Gempa</h3>
+            <h3>{t('Gempa', 'Earthquake')}</h3>
             <div className="seg-wrap" style={{ marginBottom: 8 }}>
               <Segmented
                 value={p.rec}
@@ -350,73 +351,73 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
             <p className="slider-hint" style={{ margin: '0 0 8px' }}>
               {MOTIONS.find((m) => m.id === p.rec)?.hint}
             </p>
-            <Slider label="Percepatan puncak" symbol="PGA" unit="g" value={p.pga} {...RANGES.pga} onChange={set('pga')} />
+            <Slider label={t('Percepatan puncak', 'Peak acceleration')} symbol="PGA" unit="g" value={p.pga} {...RANGES.pga} onChange={set('pga')} />
             {(p.rec === 'keras' || p.rec === 'lunak' || p.rec === 'pulsa') && (
               <div className="btn-row">
-                <button className="btn ghost sm" onClick={() => setP({ ...p, seed: (p.seed % 999) + 1 })} title="Rekaman acak lain dengan karakter sama">
-                  Acak rekaman (#{p.seed})
+                <button className="btn ghost sm" onClick={() => setP({ ...p, seed: (p.seed % 999) + 1 })} title={t('Rekaman acak lain dengan karakter sama', 'Another random record with the same character')}>
+                  {t('Acak rekaman', 'Randomise record')} (#{p.seed})
                 </button>
               </div>
             )}
           </div>
 
           <div className="card">
-            <h3>Struktur</h3>
+            <h3>{t('Struktur', 'Structure')}</h3>
             <Slider
-              label={setup === 'isolasi' ? 'Periode gedung terjepit' : 'Periode alami'}
+              label={setup === 'isolasi' ? t('Periode gedung terjepit', 'Fixed-base building period') : t('Periode alami', 'Natural period')}
               symbol="T"
               unit="s"
               value={p.T}
               {...RANGES.T}
               onChange={set('T')}
-              hint="geser juga di grafik spektrum"
+              hint={t('geser juga di grafik spektrum', 'also drag on the spectrum chart')}
             />
-            <Slider label="Rasio redaman" symbol="ζ" unit="" value={p.z} {...RANGES.z} onChange={set('z')} />
+            <Slider label={t('Rasio redaman', 'Damping ratio')} symbol="ζ" unit="" value={p.z} {...RANGES.z} onChange={set('z')} />
             {setup === 'isolasi' && (
               <>
-                <Slider label="Periode isolasi" symbol="T_iso" unit="s" value={p.Tiso} {...RANGES.Tiso} onChange={set('Tiso')} />
-                <Slider label="Redaman isolator" symbol="ζ_iso" unit="" value={p.zi} {...RANGES.zi} onChange={set('zi')} />
+                <Slider label={t('Periode isolasi', 'Isolation period')} symbol="T_iso" unit="s" value={p.Tiso} {...RANGES.Tiso} onChange={set('Tiso')} />
+                <Slider label={t('Redaman isolator', 'Isolator damping')} symbol="ζ_iso" unit="" value={p.zi} {...RANGES.zi} onChange={set('zi')} />
               </>
             )}
             <div className="btn-row">
               <button className="btn ghost sm" onClick={() => setP({ ...defaults(), rec: p.rec, seed: p.seed })}>
-                Bawaan
+                {t('Bawaan', 'Defaults')}
               </button>
             </div>
           </div>
 
           <div className="card">
-            <h3>Kontrol</h3>
+            <h3>{t('Kontrol', 'Controls')}</h3>
             <div className="btn-row">
               <button className="btn primary sm" onClick={() => (read.t >= dur + TAIL - 1e-6 ? restart() : setRunning(!running))}>
-                {running ? '❚❚ Jeda' : read.t >= dur + TAIL - 1e-6 ? '⟲ Jalankan lagi' : '▶ Jalan'}
+                {running ? t('❚❚ Jeda', '❚❚ Pause') : read.t >= dur + TAIL - 1e-6 ? t('⟲ Jalankan lagi', '⟲ Run again') : t('▶ Jalan', '▶ Run')}
               </button>
               <button className="btn ghost sm" onClick={restart}>
-                ⟲ Ulangi
+                {t('⟲ Ulangi', '⟲ Restart')}
               </button>
-              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Kecepatan">
+              <select className="speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label={t('Kecepatan', 'Speed')}>
                 <option value={4}>4×</option>
                 <option value={2}>2×</option>
                 <option value={1}>1×</option>
-                <option value={0.5}>0,5×</option>
-                <option value={0.25}>0,25×</option>
+                <option value={0.5}>{t('0,5×', '0.5×')}</option>
+                <option value={0.25}>{t('0,25×', '0.25×')}</option>
               </select>
             </div>
             <div className="btn-row">
               <button className="btn ghost sm" onClick={() => setPoints([])} disabled={!points.length}>
-                Hapus titik ({points.filter((q) => q.key === recKey).length})
+                {t('Hapus titik', 'Clear points')} ({points.filter((q) => q.key === recKey).length})
               </button>
             </div>
           </div>
 
           <div className="card">
-            <h3>Desain SNI 1726</h3>
-            <Slider label="Percepatan desain periode pendek" symbol="SDS" unit="g" value={p.SDS} {...RANGES.SDS} onChange={set('SDS')} />
-            <Slider label="Percepatan desain periode 1 s" symbol="SD1" unit="g" value={p.SD1} {...RANGES.SD1} onChange={set('SD1')} />
+            <h3>{t('Desain SNI 1726', 'SNI 1726 Design')}</h3>
+            <Slider label={t('Percepatan desain periode pendek', 'Design acceleration, short period')} symbol="SDS" unit="g" value={p.SDS} {...RANGES.SDS} onChange={set('SDS')} />
+            <Slider label={t('Percepatan desain periode 1 s', 'Design acceleration, 1 s period')} symbol="SD1" unit="g" value={p.SD1} {...RANGES.SD1} onChange={set('SD1')} />
           </div>
 
           <div className="card">
-            <h3>{setup === 'isolasi' ? 'Terjepit vs terisolasi' : 'Hasil'}</h3>
+            <h3>{setup === 'isolasi' ? t('Terjepit vs terisolasi', 'Fixed-base vs isolated') : t('Hasil', 'Results')}</h3>
             {setup === 'spektrum' ? (
               <table className="readout">
                 <tbody>
@@ -427,27 +428,27 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
                     </td>
                   </tr>
                   <tr>
-                    <th>Sd {read.done ? 'terukur' : 'teori'}</th>
+                    <th>Sd {read.done ? t('terukur', 'measured') : t('teori', 'theory')}</th>
                     <td>{cm(Sd)}</td>
-                    <th>u maks sejauh ini</th>
+                    <th>{t('u maks sejauh ini', 'max u so far')}</th>
                     <td>{cm(read.maxU)}</td>
                   </tr>
                   <tr>
                     <th>PSa = ω²·Sd</th>
                     <td>{PSa.toFixed(3)} g</td>
-                    <th>Sa desain SNI</th>
+                    <th>{t('Sa desain SNI', 'SNI design Sa')}</th>
                     <td>{sniT.toFixed(3)} g</td>
                   </tr>
                   <tr>
-                    <th>Geser dasar V = m·PSa</th>
+                    <th>{t('Geser dasar V = m·PSa', 'Base shear V = m·PSa')}</th>
                     <td>{((mKg * PSa * G) / 1000).toFixed(0)} kN</td>
                     <th>Drift Sd/h</th>
                     <td>{((Sd / STORY_H) * 100).toFixed(2)}%</td>
                   </tr>
                   <tr>
-                    <th>ä mutlak maks</th>
+                    <th>{t('ä mutlak maks', 'Max absolute ä')}</th>
                     <td>{gg(read.maxAF)}</td>
-                    <th>Rasio gempa/desain</th>
+                    <th>{t('Rasio gempa/desain', 'Earthquake/design ratio')}</th>
                     <td>{(PSa / sniT).toFixed(2)}</td>
                   </tr>
                 </tbody>
@@ -457,31 +458,31 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
                 <tbody>
                   <tr>
                     <th></th>
-                    <th>Terjepit</th>
-                    <th>Terisolasi</th>
+                    <th>{t('Terjepit', 'Fixed-base')}</th>
+                    <th>{t('Terisolasi', 'Isolated')}</th>
                   </tr>
                   <tr>
-                    <th>Periode mode 1</th>
+                    <th>{t('Periode mode 1', 'Mode 1 period')}</th>
                     <td>{p.T.toFixed(2)} s</td>
                     <td>{((2 * Math.PI) / isoW[0]).toFixed(2)} s</td>
                   </tr>
                   <tr>
-                    <th>ä atap maks</th>
+                    <th>{t('ä atap maks', 'Max roof ä')}</th>
                     <td>{gg(read.maxAF)}</td>
                     <td>{gg(read.maxAI)}</td>
                   </tr>
                   <tr>
-                    <th>Drift struktur maks</th>
+                    <th>{t('Drift struktur maks', 'Max structural drift')}</th>
                     <td>{cm(read.maxU)}</td>
                     <td>{cm(read.maxUs)}</td>
                   </tr>
                   <tr>
-                    <th>Geser struktur ≈ m·ä</th>
+                    <th>{t('Geser struktur ≈ m·ä', 'Structural shear ≈ m·ä')}</th>
                     <td>{((mKg * read.maxAF) / 1000).toFixed(0)} kN</td>
                     <td>{((mKg * read.maxAI) / 1000).toFixed(0)} kN</td>
                   </tr>
                   <tr>
-                    <th>Simpangan isolator</th>
+                    <th>{t('Simpangan isolator', 'Isolator displacement')}</th>
                     <td>—</td>
                     <td>{cm(read.maxUb)}</td>
                   </tr>
@@ -489,8 +490,10 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
               </table>
             )}
             <p className="slider-hint" style={{ marginTop: 6 }}>
-              Massa gedung {MASS_T} ton, tinggi tingkat {STORY_H} m{setup === 'isolasi' ? ', massa lantai dasar 0,5·m' : ''}. Titik hijau spektrum tercatat saat rekaman
-              selesai.
+              {t(
+                `Massa gedung ${MASS_T} ton, tinggi tingkat ${STORY_H} m${setup === 'isolasi' ? ', massa lantai dasar 0,5·m' : ''}. Titik hijau spektrum tercatat saat rekaman selesai.`,
+                `Building mass ${MASS_T} t, storey height ${STORY_H} m${setup === 'isolasi' ? ', base-floor mass 0.5·m' : ''}. The green spectrum point is stored when the record finishes.`,
+              )}
             </p>
           </div>
         </aside>
@@ -502,44 +505,84 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
 }
 
 function Notes({ setup }: { setup: Setup }) {
+  const en = lang === 'en'
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         <ul>
           <li>
-            Gedung satu tingkat = SDOF di atas tanah bergerak: <code>ü + 2ζω·u̇ + ω²·u = −üg(t)</code>. Respons hanya bergantung pada T dan ζ,
-            bukan pada massa.
+            {en ? (
+              <>
+                A one-storey building = SDOF on moving ground: <code>ü + 2ζω·u̇ + ω²·u = −üg(t)</code>. The response depends only on T and ζ,
+                not on the mass.
+              </>
+            ) : (
+              <>
+                Gedung satu tingkat = SDOF di atas tanah bergerak: <code>ü + 2ζω·u̇ + ω²·u = −üg(t)</code>. Respons hanya bergantung pada T dan ζ,
+                bukan pada massa.
+              </>
+            )}
           </li>
           <li>
-            <b>Spektrum respons</b> = simpangan maksimum Sd dari banyak SDOF (berbagai T) terhadap satu rekaman. PSa = ω²·Sd adalah percepatan
-            yang dipakai menghitung gaya geser dasar V = m·PSa.
+            {en ? (
+              <>
+                <b>Response spectrum</b> = the maximum displacement Sd of many SDOFs (various T) under a single record. PSa = ω²·Sd is the
+                acceleration used to compute the base shear V = m·PSa.
+              </>
+            ) : (
+              <>
+                <b>Spektrum respons</b> = simpangan maksimum Sd dari banyak SDOF (berbagai T) terhadap satu rekaman. PSa = ω²·Sd adalah percepatan
+                yang dipakai menghitung gaya geser dasar V = m·PSa.
+              </>
+            )}
           </li>
           <li>
-            T sangat pendek → gedung kaku ikut tanah, PSa → PGA. T sangat panjang → massa diam, Sd → perpindahan tanah maksimum.
+            {t(
+              'T sangat pendek → gedung kaku ikut tanah, PSa → PGA. T sangat panjang → massa diam, Sd → perpindahan tanah maksimum.',
+              'Very short T → a stiff building moves with the ground, PSa → PGA. Very long T → the mass stays still, Sd → peak ground displacement.',
+            )}
           </li>
           <li>
-            <b>Spektrum desain SNI 1726</b> adalah selubung halus dari banyak spektrum gempa (rekaman sintetis di sini tidak diskalakan terhadapnya).
+            {en ? (
+              <>
+                <b>The SNI 1726 design spectrum</b> is a smooth envelope of many earthquake spectra (the synthetic records here are not scaled to it).
+              </>
+            ) : (
+              <>
+                <b>Spektrum desain SNI 1726</b> adalah selubung halus dari banyak spektrum gempa (rekaman sintetis di sini tidak diskalakan terhadapnya).
+              </>
+            )}
           </li>
           {setup === 'isolasi' && (
             <li>
-              <b>Isolasi dasar</b> menggeser periode gedung ke daerah spektrum yang rendah (T iso ≫ T), sehingga percepatan dan drift struktur turun
-              drastis. Harganya: simpangan besar terkonsentrasi di isolator — perlu celah (seismic gap) dan sambungan utilitas yang fleksibel.
+              {en ? (
+                <>
+                  <b>Base isolation</b> shifts the building period into the low region of the spectrum (T iso ≫ T), so structural acceleration and
+                  drift drop drastically. The price: large displacements concentrated in the isolators — a seismic gap and flexible utility
+                  connections are needed.
+                </>
+              ) : (
+                <>
+                  <b>Isolasi dasar</b> menggeser periode gedung ke daerah spektrum yang rendah (T iso ≫ T), sehingga percepatan dan drift struktur turun
+                  drastis. Harganya: simpangan besar terkonsentrasi di isolator — perlu celah (seismic gap) dan sambungan utilitas yang fleksibel.
+                </>
+              )}
             </li>
           )}
         </ul>
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
-          <li>Biarkan rekaman selesai: satu titik hijau muncul di spektrum. Ubah T (geser di grafik), ulangi — bangun spektrum titik demi titik.</li>
-          <li>Pilih “Sinus 1 Hz”: spektrum memuncak tajam di T = 1 s (resonansi). Kecilkan ζ, puncaknya makin tinggi.</li>
-          <li>Pilih “Tanah lunak” dan T = 1,7 s: gedung tinggi menderita, gedung pendek (T = 0,3 s) hampir tidak terganggu.</li>
-          <li>Klik “Acak rekaman”: bentuk spektrum bergerigi berubah, tetapi tren umumnya tetap — itulah sebabnya desain memakai selubung.</li>
+          <li>{t('Biarkan rekaman selesai: satu titik hijau muncul di spektrum. Ubah T (geser di grafik), ulangi — bangun spektrum titik demi titik.', 'Let the record finish: one green point appears on the spectrum. Change T (drag on the chart) and repeat — build the spectrum point by point.')}</li>
+          <li>{t('Pilih “Sinus 1 Hz”: spektrum memuncak tajam di T = 1 s (resonansi). Kecilkan ζ, puncaknya makin tinggi.', 'Choose “1 Hz sine”: the spectrum peaks sharply at T = 1 s (resonance). Reduce ζ and the peak gets higher.')}</li>
+          <li>{t('Pilih “Tanah lunak” dan T = 1,7 s: gedung tinggi menderita, gedung pendek (T = 0,3 s) hampir tidak terganggu.', 'Choose “Soft soil” and T = 1.7 s: tall buildings suffer, while short buildings (T = 0.3 s) are barely disturbed.')}</li>
+          <li>{t('Klik “Acak rekaman”: bentuk spektrum bergerigi berubah, tetapi tren umumnya tetap — itulah sebabnya desain memakai selubung.', 'Click “Randomise record”: the jagged spectrum changes, but the general trend stays — which is why design uses an envelope.')}</li>
           {setup === 'isolasi' ? (
-            <li>Naikkan T iso dari 1 ke 3 s: ä atap turun, simpangan isolator naik. Tambah ζ iso untuk menekan simpangan isolator.</li>
+            <li>{t('Naikkan T iso dari 1 ke 3 s: ä atap turun, simpangan isolator naik. Tambah ζ iso untuk menekan simpangan isolator.', 'Raise T iso from 1 to 3 s: roof ä drops, isolator displacement rises. Increase ζ iso to limit isolator displacement.')}</li>
           ) : (
-            <li>Pindah ke tab Isolasi Dasar dengan rekaman yang sama dan bandingkan kedua gedung.</li>
+            <li>{t('Pindah ke tab Isolasi Dasar dengan rekaman yang sama dan bandingkan kedua gedung.', 'Switch to the Base Isolation tab with the same record and compare the two buildings.')}</li>
           )}
         </ol>
       </div>

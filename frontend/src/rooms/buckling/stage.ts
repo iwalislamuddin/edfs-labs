@@ -4,13 +4,15 @@ import { arrow, dimH, dimV, hatchH } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { inflections, modeShape, shapeAt, support, type Imperfect, type Support } from './buckling'
 import type { Column, Setup } from './model'
+import { t } from '../../i18n'
+import { lang } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
 export function fmt(v: number, d = 1) {
   if (!Number.isFinite(v)) return '∞'
   if (Math.abs(v) < 0.5 * 10 ** -d) return '0'
-  const s = Math.abs(v).toFixed(d).replace('.', ',')
+  const s = lang === 'en' ? Math.abs(v).toFixed(d) : Math.abs(v).toFixed(d).replace('.', ',')
   return v < 0 ? `−${s}` : s
 }
 
@@ -155,7 +157,7 @@ function sectionInset(ctx: Ctx, x0: number, y0: number, size: number, col: Colum
   ctx.font = FONT_B
   ctx.textAlign = 'center'
   ctx.textBaseline = 'top'
-  ctx.fillText('Penampang', cx, y0 - 2)
+  ctx.fillText(t('Penampang', 'Section'), cx, y0 - 2)
   for (const sign of [1, -1]) {
     for (const q of parts) {
       if (q.sign !== sign) continue
@@ -193,7 +195,7 @@ function sectionInset(ctx: Ctx, x0: number, y0: number, size: number, col: Colum
   ctx.fillText(`I = ${fmt(col.I / 1e6, 3)}·10⁶ mm⁴`, x0, y0 + size + 10)
   ctx.fillText(`r = ${fmt(col.r, 1)} mm · A = ${fmt(col.A, 0)} mm²`, x0, y0 + size + 26)
   ctx.fillStyle = C.red
-  ctx.fillText('↔ arah tekuk', x0, y0 + size + 42)
+  ctx.fillText(t('↔ arah tekuk', '↔ buckling direction'), x0, y0 + size + 42)
 }
 
 export function drawStage(ctx: Ctx, w: number, h: number, st: StageState): Layout {
@@ -239,7 +241,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, st: StageState): Layou
       ctx.fillStyle = C.mute
       ctx.textAlign = 'left'
       ctx.textBaseline = 'middle'
-      ctx.fillText('bayangan cermin: setengah gelombang sendi–sendi 2L', x0 + 8, Yx(1.8))
+      ctx.fillText(t('bayangan cermin: setengah gelombang sendi–sendi 2L', 'mirror image: half-wave of a pinned–pinned column of 2L'), x0 + 8, Yx(1.8))
       ctx.strokeStyle = C.line
       ctx.beginPath()
       ctx.moveTo(x0, Yx(1))
@@ -275,7 +277,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, st: StageState): Layou
       ctx.fillStyle = C.orange
       ctx.textAlign = 'left'
       ctx.textBaseline = 'middle'
-      ctx.fillText('titik belok (M = 0)', x0 + A * shapeAt(m, xi) + 10, Yx(xi))
+      ctx.fillText(t('titik belok (M = 0)', 'inflection point (M = 0)'), x0 + A * shapeAt(m, xi) + 10, Yx(xi))
     }
     const dx = x0 - colW * 0.27
     const [a, b] = mirror ? [0, 2] : zc.length >= 2 ? [zc[0], zc[1]] : [0, 1]
@@ -351,7 +353,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, st: StageState): Layou
     ctx.fillStyle = '#661465'
     ctx.textAlign = 'left'
     ctx.textBaseline = 'bottom'
-    ctx.fillText(`M maks = ${fmt(imp.Mmax / 1e6, 2)} kN·m`, mx, Yx(1) - 6)
+    ctx.fillText(t(`M maks = ${fmt(imp.Mmax / 1e6, 2)} kN·m`, `M max = ${fmt(imp.Mmax / 1e6, 2)} kN·m`), mx, Yx(1) - 6)
     ctx.fillStyle = C.mute
     ctx.textBaseline = 'top'
     ctx.fillText('fy·S', mx + My * sc + 3, Yx(0) + 4)
@@ -359,8 +361,8 @@ export function drawStage(ctx: Ctx, w: number, h: number, st: StageState): Layou
     ctx.fillStyle = C.mute
     ctx.textAlign = 'left'
     ctx.textBaseline = 'top'
-    ctx.fillText(`lendutan lateral diperbesar ×${fmt(mag / s, 0)}`, 10, 30)
-    ctx.fillText('putus-putus = lengkung awal e0', 10, 46)
+    ctx.fillText(t(`lendutan lateral diperbesar ×${fmt(mag / s, 0)}`, `lateral deflection magnified ×${fmt(mag / s, 0)}`), 10, 30)
+    ctx.fillText(t('putus-putus = lengkung awal e0', 'dashed = initial curvature e0'), 10, 46)
     // bar tegangan
     const bw = Math.min(220, colW * 0.5)
     const bx = 10
@@ -373,7 +375,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, st: StageState): Layou
     ctx.strokeRect(bx, by, bw, 10)
     ctx.fillStyle = C.ink
     ctx.textBaseline = 'bottom'
-    ctx.fillText(`σ maks = P/A + M/S = ${fmt(st.P / st.col.A + imp.Mmax / st.col.S, 0)} MPa  (fy ${fmt(st.fy, 0)})`, bx, by - 3)
+    ctx.fillText(t(`σ maks = P/A + M/S = ${fmt(st.P / st.col.A + imp.Mmax / st.col.S, 0)} MPa  (fy ${fmt(st.fy, 0)})`, `σ max = P/A + M/S = ${fmt(st.P / st.col.A + imp.Mmax / st.col.S, 0)} MPa  (fy ${fmt(st.fy, 0)})`), bx, by - 3)
     dimV(ctx, x0 - colW * 0.27, Yx(0), Yx(1), `L = ${fmt(st.L / 1000, 2)} m`, C.mute, -1)
   } else if (st.setup === 'elastica') {
     // kolom lurus semula (pembanding)

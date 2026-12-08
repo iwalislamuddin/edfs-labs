@@ -2,6 +2,7 @@
 import { fmt } from '../../lab/chart'
 import { arrow } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
+import { t as tr } from '../../i18n'
 import { atwood, balanceF, fx, fy, leverMoment, leverReaction, resultant, takal, type Force, type Lever } from './equilibrium'
 import type { Params, Sys, Tab } from './model'
 
@@ -70,10 +71,10 @@ function resultan(ctx: Ctx, w: number, h: number, p: Params) {
     if (r.xr !== null) {
       vec({ F: r.R, ang: r.theta, x: xr, y: 0 }, xr, C.red, 3.6)
       vec({ F: r.R, ang: r.theta + 180, x: xr, y: 0 }, xr, '#2f9e6b', 2, true)
-      text(ctx, `R = ${fmt(r.R, 1)} kN ∠${fmt(r.theta, 1)}°  di x = ${fmt(xr, 2)} m`, 14, 36, { color: C.red, bold: true })
+      text(ctx, tr(`R = ${fmt(r.R, 1)} kN ∠${fmt(r.theta, 1)}°  di x = ${fmt(xr, 2)} m`, `R = ${fmt(r.R, 1)} kN ∠${fmt(r.theta, 1)}°  at x = ${fmt(xr, 2)} m`), 14, 36, { color: C.red, bold: true })
     }
   } else text(ctx, 'R ≈ 0', X(5), by + 44, { align: 'center', color: C.red, bold: true })
-  text(ctx, 'merah = resultan · hijau putus-putus = gaya penyeimbang (−R pada garis kerja yang sama)', 14, 16, { color: C.mute })
+  text(ctx, tr('merah = resultan · hijau putus-putus = gaya penyeimbang (−R pada garis kerja yang sama)', 'red = resultant · green dashed = balancing force (−R on the same line of action)'), 14, 16, { color: C.mute })
   // poligon gaya
   const pts: [number, number][] = [[0, 0]]
   fs.forEach((f) => pts.push([pts[pts.length - 1][0] + fx(f), pts[pts.length - 1][1] + fy(f)]))
@@ -89,7 +90,7 @@ function resultan(ctx: Ctx, w: number, h: number, p: Params) {
   ctx.strokeStyle = C.line
   ctx.lineWidth = 1
   ctx.strokeRect(bx, byy, bw, bh)
-  text(ctx, 'poligon gaya (ujung ke pangkal)', bx + bw / 2, byy - 12, { align: 'center', bold: true })
+  text(ctx, tr('poligon gaya (ujung ke pangkal)', 'force polygon (head to tail)'), bx + bw / 2, byy - 12, { align: 'center', bold: true })
   fs.forEach((f, j) => {
     if (f.F < 0.5) return
     const a = P(pts[j]), b = P(pts[j + 1])
@@ -143,7 +144,7 @@ function tuas(ctx: Ctx, w: number, h: number, p: Params) {
   }
   down(p.p1, p.w1, COLS[1], `W1 ${fmt(p.w1, 0)}`)
   down(p.p2, p.w2, COLS[1], `W2 ${fmt(p.w2, 0)}`)
-  down(5, p.wb, C.steel, `berat ${fmt(p.wb, 0)}`)
+  down(5, p.wb, C.steel, tr(`berat ${fmt(p.wb, 0)}`, `weight ${fmt(p.wb, 0)}`))
   down(p.xe, p.F, '#2f9e6b', `F ${fmt(p.F, 0)}`)
   // reaksi
   const R = leverReaction(P)
@@ -163,12 +164,12 @@ function tuas(ctx: Ctx, w: number, h: number, p: Params) {
   }
   arm(p.p1, p.w1, 0, 'W1', COLS[1])
   arm(p.p2, p.w2, 1, 'W2', COLS[1])
-  arm(5, p.wb, 2, 'berat', C.steel)
+  arm(5, p.wb, 2, tr('berat', 'weight'), C.steel)
   arm(p.xe, p.F, 3, 'F', '#2f9e6b')
   const ok = Math.abs(M) < 0.5
   const need = balanceF(leverOf(p, 0))
-  text(ctx, ok ? 'SEIMBANG (ΣM = 0)' : `ΣM tumpuan = ${fmt(M, 1)} kN·m → ${M > 0 ? 'berputar searah jarum jam' : 'berputar berlawanan jarum jam'}`, 14, 18, { color: ok ? '#2f9e6b' : C.red, bold: true })
-  text(ctx, need === null ? 'usaha di tumpuan: tak ada lengan' : `F seimbang di x = ${fmt(p.xe, 1)} m: ${fmt(need, 2)} kN${need < 0 ? ' (ke atas)' : ''}`, 14, 38, { color: C.mute })
+  text(ctx, ok ? tr('SEIMBANG (ΣM = 0)', 'BALANCED (ΣM = 0)') : tr(`ΣM tumpuan = ${fmt(M, 1)} kN·m → ${M > 0 ? 'berputar searah jarum jam' : 'berputar berlawanan jarum jam'}`, `ΣM about fulcrum = ${fmt(M, 1)} kN·m → ${M > 0 ? 'rotates clockwise' : 'rotates counterclockwise'}`), 14, 18, { color: ok ? '#2f9e6b' : C.red, bold: true })
+  text(ctx, need === null ? tr('usaha di tumpuan: tak ada lengan', 'effort at the fulcrum: no arm') : tr(`F seimbang di x = ${fmt(p.xe, 1)} m: ${fmt(need, 2)} kN${need < 0 ? ' (ke atas)' : ''}`, `Balancing F at x = ${fmt(p.xe, 1)} m: ${fmt(need, 2)} kN${need < 0 ? ' (upward)' : ''}`), 14, 38, { color: C.mute })
 }
 
 function atwoodStage(ctx: Ctx, w: number, h: number, { p, t }: StageIn) {
@@ -215,8 +216,8 @@ function atwoodStage(ctx: Ctx, w: number, h: number, { p, t }: StageIn) {
   }
   block(p.m1, cx - r, y0 + d * pxm, COLS[0], 'm1', o.T1)
   block(p.m2, cx + r, y0 - d * pxm, COLS[1], 'm2', o.T2)
-  text(ctx, `a = ${fmt(Math.abs(o.a), 3)} m/s² ${Math.abs(o.a) < 1e-9 ? '(diam)' : o.a > 0 ? '(m1 turun)' : '(m2 turun)'}   ·   t = ${fmt(t, 2)} s   ·   v = ${fmt(Math.abs(o.a) * Math.min(t, Math.sqrt((2 * STROKE) / Math.max(1e-9, Math.abs(o.a)))), 2)} m/s`, 14, 16, { color: C.ink, bold: true })
-  text(ctx, `gaya pada penumpu katrol = ${fmt(o.support, 1)} N (T1 + T2${p.mp > 0 ? ' + berat katrol' : ''})`, 14, h - 18, { color: C.mute })
+  text(ctx, `a = ${fmt(Math.abs(o.a), 3)} m/s² ${Math.abs(o.a) < 1e-9 ? tr('(diam)', '(at rest)') : o.a > 0 ? tr('(m1 turun)', '(m1 down)') : tr('(m2 turun)', '(m2 down)')}   ·   t = ${fmt(t, 2)} s   ·   v = ${fmt(Math.abs(o.a) * Math.min(t, Math.sqrt((2 * STROKE) / Math.max(1e-9, Math.abs(o.a)))), 2)} m/s`, 14, 16, { color: C.ink, bold: true })
+  text(ctx, tr(`gaya pada penumpu katrol = ${fmt(o.support, 1)} N (T1 + T2${p.mp > 0 ? ' + berat katrol' : ''})`, `force on pulley support = ${fmt(o.support, 1)} N (T1 + T2${p.mp > 0 ? ' + pulley weight' : ''})`), 14, h - 18, { color: C.mute })
 }
 const G9 = 0.45 // skala panjang panah gaya (px per N/9,81 → kg)
 
@@ -272,6 +273,6 @@ function takalStage(ctx: Ctx, w: number, h: number, { p, t }: StageIn) {
   ctx.moveTo(cx - span / 2 - 40, base + 14 + 50)
   ctx.lineTo(cx + span / 2 + 40, base + 14 + 50)
   ctx.stroke()
-  text(ctx, `n = ${p.n} tali penopang · η = ${fmt(p.eta, 2)} → keuntungan mekanik nyata ${fmt(o.ma, 2)} (ideal ${p.n})`, 14, 16, { bold: true })
-  text(ctx, `beban naik ${fmt(hh, 2)} m, tali ditarik ${fmt(o.pull(hh), 2)} m · kerja masuk ${fmt(o.work(hh), 1)} kJ vs keluar ${fmt(p.W * hh, 1)} kJ`, 14, h - 18, { color: C.mute })
+  text(ctx, tr(`n = ${p.n} tali penopang · η = ${fmt(p.eta, 2)} → keuntungan mekanik nyata ${fmt(o.ma, 2)} (ideal ${p.n})`, `n = ${p.n} supporting ropes · η = ${fmt(p.eta, 2)} → actual mechanical advantage ${fmt(o.ma, 2)} (ideal ${p.n})`), 14, 16, { bold: true })
+  text(ctx, tr(`beban naik ${fmt(hh, 2)} m, tali ditarik ${fmt(o.pull(hh), 2)} m · kerja masuk ${fmt(o.work(hh), 1)} kJ vs keluar ${fmt(p.W * hh, 1)} kJ`, `load rises ${fmt(hh, 2)} m, rope pulled ${fmt(o.pull(hh), 2)} m · input work ${fmt(o.work(hh), 1)} kJ vs output ${fmt(p.W * hh, 1)} kJ`), 14, h - 18, { color: C.mute })
 }

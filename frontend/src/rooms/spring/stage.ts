@@ -1,6 +1,7 @@
 // Gambar stage Room Spring untuk keempat setup + konversi pointer -> q.
 import { arrow, dashpot, dimH, dimV, hatchH, hatchV, refLineH, refLineV, roundRect, spring } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
+import { t } from '../../i18n'
 import { L0, type Params, type Setup } from './model'
 
 type Ctx = CanvasRenderingContext2D
@@ -83,8 +84,8 @@ function drawVertical(ctx: Ctx, w: number, _h: number, setup: Setup, p: Params, 
   hatchH(ctx, cx - b * 1.1, cx + b * 1.1, anchor, hang ? -1 : 1)
   const xr1 = cx + b * 0.75
   const xr2 = Math.min(w - 12, cx + b * 0.75 + 190)
-  refLineH(ctx, xr1, xr2, yNat, 'panjang bebas', C.mute, [2, 3])
-  if (p.g > 0) refLineH(ctx, xr1, xr2, yEq, 'kesetimbangan', C.green, [6, 4])
+  refLineH(ctx, xr1, xr2, yNat, t('panjang bebas', 'free length'), C.mute, [2, 3])
+  if (p.g > 0) refLineH(ctx, xr1, xr2, yEq, t('kesetimbangan', 'equilibrium'), C.green, [6, 4])
 
   // pegas & peredam
   spring(ctx, xs, anchor, xs, yEnd, 11, amp)
@@ -129,7 +130,7 @@ function drawVertical(ctx: Ctx, w: number, _h: number, setup: Setup, p: Params, 
     ctx.font = FONT_B
     ctx.textAlign = 'center'
     ctx.textBaseline = 'top'
-    ctx.fillText('Pegas hampir mampat penuh — model linear tidak berlaku lagi', w / 2, 10)
+    ctx.fillText(t('Pegas hampir mampat penuh — model linear tidak berlaku lagi', 'Spring nearly fully compressed — the linear model no longer applies'), w / 2, 10)
   }
   return { setup, s, anchor, cx, cy: 0, R: 0, hit: { x: cx - b / 2, y: by, w: b, h: b } }
 }
@@ -148,7 +149,7 @@ function drawHorizontal(ctx: Ctx, w: number, h: number, p: Params, q: number, s:
 
   hatchV(ctx, anchor, cy - b * 1.2, floor, -1)
   hatchH(ctx, anchor, w - MARGIN / 2, floor, 1)
-  refLineV(ctx, xNat, cy - b * 1.1, floor - 2, 'kesetimbangan = panjang bebas', C.green, [6, 4])
+  refLineV(ctx, xNat, cy - b * 1.1, floor - 2, t('kesetimbangan = panjang bebas', 'equilibrium = free length'), C.green, [6, 4])
 
   spring(ctx, anchor, ys, xEnd, ys, 11, amp)
   if (hasD) dashpot(ctx, anchor, yd, xEnd, yd, L0 * s, Math.max(10, b * 0.14))
@@ -296,7 +297,7 @@ function drawRotasi(ctx: Ctx, w: number, h: number, p: Params, theta: number): L
   ctx.textAlign = 'left'
   ctx.textBaseline = 'top'
   ctx.fillText(`J = ½·m·r² = ${(0.5 * p.m * 0.04).toFixed(3)} kg·m²   (r = 20 cm)`, 12, 10)
-  if (p.c > 0) ctx.fillText('peredam rotasi pada poros', 12, 26)
+  if (p.c > 0) ctx.fillText(t('peredam rotasi pada poros', 'rotational damper on the shaft'), 12, 26)
   return { setup: 'rotasi', s: 1, anchor: 0, cx, cy, R, hit: { cx, cy, r: R } }
 }
 

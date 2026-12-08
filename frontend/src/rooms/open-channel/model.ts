@@ -1,5 +1,6 @@
 // Model Room Open Channel: setup, parameter, rentang slider, turunan, query URL.
 import type { Kind, Sec } from './chan'
+import { t } from '../../i18n'
 
 export type Setup = 'seragam' | 'energi' | 'loncat'
 
@@ -25,25 +26,25 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'seragam', label: 'Aliran Seragam', hint: 'Manning: kedalaman normal, kedalaman kritis, Froude, kurva Q–y' },
-  { id: 'energi', label: 'Energi Spesifik', hint: 'E(y), kedalaman alternatif, ambang dan pencekikan' },
-  { id: 'loncat', label: 'Loncatan Hidrolis', hint: 'Fungsi momentum, kedalaman konjugasi, kehilangan energi, tailwater' },
+  { id: 'seragam', label: t('Aliran Seragam', 'Uniform Flow'), hint: t('Manning: kedalaman normal, kedalaman kritis, Froude, kurva Q–y', 'Manning: normal depth, critical depth, Froude number, Q–y curve') },
+  { id: 'energi', label: t('Energi Spesifik', 'Specific Energy'), hint: t('E(y), kedalaman alternatif, ambang dan pencekikan', 'E(y), alternate depths, sill and choking') },
+  { id: 'loncat', label: t('Loncatan Hidrolis', 'Hydraulic Jump'), hint: t('Fungsi momentum, kedalaman konjugasi, kehilangan energi, tailwater', 'Momentum function, conjugate depth, energy loss, tailwater') },
 ]
 
 export const SHAPES: { id: Kind; label: string; title: string }[] = [
-  { id: 'persegi', label: 'Persegi', title: 'penampang persegi panjang' },
-  { id: 'trapesium', label: 'Trapesium', title: 'penampang trapesium' },
-  { id: 'segitiga', label: 'Segitiga', title: 'penampang segitiga (V)' },
-  { id: 'lingkaran', label: 'Lingkaran', title: 'gorong-gorong bulat berpermukaan bebas' },
+  { id: 'persegi', label: t('Persegi', 'Rectangular'), title: t('penampang persegi panjang', 'rectangular section') },
+  { id: 'trapesium', label: t('Trapesium', 'Trapezoidal'), title: t('penampang trapesium', 'trapezoidal section') },
+  { id: 'segitiga', label: t('Segitiga', 'Triangular'), title: t('penampang segitiga (V)', 'triangular (V) section') },
+  { id: 'lingkaran', label: t('Lingkaran', 'Circular'), title: t('gorong-gorong bulat berpermukaan bebas', 'circular culvert with free surface') },
 ]
 
 export const MATERIALS: { label: string; n: number }[] = [
-  { label: 'Beton halus', n: 0.012 },
-  { label: 'Beton biasa', n: 0.015 },
-  { label: 'Pasangan batu', n: 0.025 },
-  { label: 'Tanah lurus', n: 0.022 },
-  { label: 'Sungai berumput', n: 0.035 },
-  { label: 'Sungai berbatu', n: 0.05 },
+  { label: t('Beton halus', 'Smooth concrete'), n: 0.012 },
+  { label: t('Beton biasa', 'Ordinary concrete'), n: 0.015 },
+  { label: t('Pasangan batu', 'Masonry'), n: 0.025 },
+  { label: t('Tanah lurus', 'Straight earth'), n: 0.022 },
+  { label: t('Sungai berumput', 'Grassy river'), n: 0.035 },
+  { label: t('Sungai berbatu', 'Rocky river'), n: 0.05 },
 ]
 
 export const DEFAULTS: Params = {

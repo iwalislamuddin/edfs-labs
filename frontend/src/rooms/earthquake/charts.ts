@@ -1,6 +1,7 @@
 // Grafik Room Earthquake: riwayat waktu penuh (bertumpuk) dan spektrum respons.
 import { sniSa, type DesignSpec, type SpectrumPoint } from '../../lab/ground'
 import { C, FONT, FONT_B } from '../../lab/theme'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -279,12 +280,12 @@ export function drawSpectrum(ctx: Ctx, w: number, h: number, o: SpecInput): Spec
   ctx.textAlign = 'right'
   ctx.textBaseline = 'top'
   ctx.fillStyle = C.navy
-  ctx.fillText('— spektrum rekaman ini', L + pw - 8, T + 6)
+  ctx.fillText(t('— spektrum rekaman ini', '— spectrum of this record'), L + pw - 8, T + 6)
   ctx.fillStyle = C.green
-  ctx.fillText('● titik dari simulasi', L + pw - 8, T + 22)
+  ctx.fillText(t('● titik dari simulasi', '● point from simulation'), L + pw - 8, T + 22)
   if (o.design && o.kind === 'Sa') {
     ctx.fillStyle = C.orange
-    ctx.fillText('- - spektrum desain SNI 1726', L + pw - 8, T + 38)
+    ctx.fillText(t('- - spektrum desain SNI 1726', '- - SNI 1726 design spectrum'), L + pw - 8, T + 38)
   }
   return { L, pw, tMax: o.tMax }
 }

@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { roomBySlug } from './catalog'
 import Lobby from './ui/Lobby'
+import LangSwitch from './ui/LangSwitch'
+import { lang, t } from './i18n'
 
 // Satu Room = satu modul yang dimuat saat dibuka.
 const ROOMS: Record<string, React.LazyExoticComponent<React.ComponentType<{ query: string; onQuery: (q: string) => void }>>> = {
@@ -53,13 +55,20 @@ export default function App() {
   useEffect(() => {
     document.title = found ? `Room ${found.room.name} — EDFS Labs` : 'EDFS Labs — Edifisia'
     window.scrollTo(0, 0)
+    document.documentElement.lang = lang
   }, [route.path]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const Room = ROOMS[route.path]
-  if (!Room) return <Lobby />
   return (
-    <Suspense fallback={<div className="loading">Memuat Room…</div>}>
-      <Room key={route.path} query={route.query} onQuery={onQuery} />
-    </Suspense>
+    <>
+      <LangSwitch />
+      {Room ? (
+        <Suspense fallback={<div className="loading">{t('Memuat Room…', 'Loading Room…')}</div>}>
+          <Room key={route.path} query={route.query} onQuery={onQuery} />
+        </Suspense>
+      ) : (
+        <Lobby />
+      )}
+    </>
   )
 }

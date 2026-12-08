@@ -1,5 +1,6 @@
 // Model Room Pendulum: setup + parameter → sistem fisika, rentang slider, query URL.
 import { pend1Modal, rodSystem, simpleSystem, type Pend1, type Pend2 } from './physics'
+import { t } from '../../i18n'
 
 export type Setup = 'sederhana' | 'ganda' | 'fisik'
 
@@ -20,9 +21,9 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'sederhana', label: 'Bandul Sederhana', hint: 'massa titik pada tali ringan' },
-  { id: 'ganda', label: 'Bandul Ganda', hint: 'dua massa bersambung — gerak kacau (chaos)' },
-  { id: 'fisik', label: 'Bandul Fisik', hint: 'batang kaku berayun pada sendi' },
+  { id: 'sederhana', label: t('Bandul Sederhana', 'Simple Pendulum'), hint: t('massa titik pada tali ringan', 'point mass on a light string') },
+  { id: 'ganda', label: t('Bandul Ganda', 'Double Pendulum'), hint: t('dua massa bersambung — gerak kacau (chaos)', 'two linked masses — chaotic motion') },
+  { id: 'fisik', label: t('Bandul Fisik', 'Physical Pendulum'), hint: t('batang kaku berayun pada sendi', 'rigid rod swinging about a pivot') },
 ]
 
 export const KEYS: Record<Setup, (keyof Params)[]> = {

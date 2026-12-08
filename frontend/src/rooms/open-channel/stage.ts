@@ -2,6 +2,7 @@
 import { fmt } from '../../lab/chart'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { topWidth, yTop, type Bump, type Jump, type Sec } from './chan'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -112,12 +113,12 @@ export function drawUniform(ctx: Ctx, w: number, h: number, st: UniStage): Layou
   if (yn !== null) {
     dimY(ctx, X(half(s, Math.max(yn, 0.0001))) + 14 + (s.kind === 'lingkaran' ? 0 : 0), Y(yn), Y(0), `yn = ${num(yn, 2)} m`, C.navy)
   } else {
-    text(ctx, 'Q > kapasitas (penuh)', cx, mt - 10, C.red, 'center', true)
+    text(ctx, t('Q > kapasitas (penuh)', 'Q > capacity (full)'), cx, mt - 10, C.red, 'center', true)
   }
   const ycx = X(half(s, Math.min(yc, yTop(s) === Infinity ? yc : s.D * 0.99))) + 8
   line(ctx, cx - (X(half(s, yc)) - cx) - 6, Y(yc), ycx, Y(yc), C.orange, 1.5, [5, 4])
   text(ctx, `yc = ${num(yc, 2)} m`, ycx + 4, Y(yc) - 8, C.orange, 'left', true)
-  text(ctx, 'Penampang', cx, h - 40, C.mute, 'center')
+  text(ctx, t('Penampang', 'Cross-section'), cx, h - 40, C.mute, 'center')
 
   // profil memanjang
   const px0 = secW + 40
@@ -159,14 +160,14 @@ export function drawUniform(ctx: Ctx, w: number, h: number, st: UniStage): Layou
   }
   const dyc = yc * sc2
   line(ctx, px0, bed(px0) - dyc, px1, bed(px1) - dyc, C.orange, 1.5, [6, 4])
-  text(ctx, 'y = yc (kritis)', px1 - 4, bed(px1) - dyc - 8, C.orange, 'right', true)
+  text(ctx, t('y = yc (kritis)', 'y = yc (critical)'), px1 - 4, bed(px1) - dyc - 8, C.orange, 'right', true)
   if (yn !== null) text(ctx, 'y = yn (normal)', px0 + 8, bed(px0) - Math.min(yn * sc2, ph * 0.5) - 10, C.navy, 'left', true)
   // kemiringan
   const sx = px0 + (px1 - px0) * 0.5
   text(ctx, `S₀ = ${num(st.S, 2)} ‰`, sx, bed(sx) + 18, C.ink, 'center', true)
-  text(ctx, 'Profil memanjang (kemiringan diperbesar)', (px0 + px1) / 2, h - 40, C.mute, 'center')
+  text(ctx, t('Profil memanjang (kemiringan diperbesar)', 'Longitudinal profile (slope exaggerated)'), (px0 + px1) / 2, h - 40, C.mute, 'center')
   const yn_ = yn
-  const reg = yn_ === null ? '' : yn_ > yc ? `landai (yn > yc): aliran sub-kritis, Fr = ${num(st.Fr ?? 0, 2)}` : yn_ < yc ? `curam (yn < yc): aliran super-kritis, Fr = ${num(st.Fr ?? 0, 2)}` : 'kritis'
+  const reg = yn_ === null ? '' : yn_ > yc ? t(`landai (yn > yc): aliran sub-kritis, Fr = ${num(st.Fr ?? 0, 2)}`, `mild (yn > yc): subcritical flow, Fr = ${num(st.Fr ?? 0, 2)}`) : yn_ < yc ? t(`curam (yn < yc): aliran super-kritis, Fr = ${num(st.Fr ?? 0, 2)}`, `steep (yn < yc): supercritical flow, Fr = ${num(st.Fr ?? 0, 2)}`) : t('kritis', 'critical')
   text(ctx, reg, (px0 + px1) / 2, 22, yn_ !== null && yn_ < yc ? C.red : C.green, 'center', true)
   return { hit: () => false }
 }
@@ -282,13 +283,13 @@ export function drawBump(ctx: Ctx, w: number, h: number, st: EnergyStage): Layou
 
   const msg = choked
     ? st.sub
-      ? `Ambang menyumbat: hulu naik dari ${num(bump.y1, 2)} ke ${num(yUp, 2)} m, kritis di puncak ambang`
-      : 'Ambang menyumbat aliran super-kritis: terbentuk loncatan hidrolis di hulu (tidak digambar)'
+      ? t(`Ambang menyumbat: hulu naik dari ${num(bump.y1, 2)} ke ${num(yUp, 2)} m, kritis di puncak ambang`, `Sill chokes the flow: upstream rises from ${num(bump.y1, 2)} to ${num(yUp, 2)} m, critical at the sill crest`)
+      : t('Ambang menyumbat aliran super-kritis: terbentuk loncatan hidrolis di hulu (tidak digambar)', 'Sill chokes the supercritical flow: a hydraulic jump forms upstream (not drawn)')
     : st.sub
-      ? 'Aliran sub-kritis: permukaan air TURUN di atas ambang'
-      : 'Aliran super-kritis: permukaan air NAIK di atas ambang'
+      ? t('Aliran sub-kritis: permukaan air TURUN di atas ambang', 'Subcritical flow: the water surface DROPS over the sill')
+      : t('Aliran super-kritis: permukaan air NAIK di atas ambang', 'Supercritical flow: the water surface RISES over the sill')
   text(ctx, msg, w / 2, 22, choked ? C.red : C.green, 'center', true)
-  text(ctx, 'Tarik titik oranye untuk mengubah kedalaman hulu', w / 2, h - 40, C.mute, 'center')
+  text(ctx, t('Tarik titik oranye untuk mengubah kedalaman hulu', 'Drag the orange point to change the upstream depth'), w / 2, h - 40, C.mute, 'center')
 
   return {
     hit: (x, y) => Math.hypot(x - hx, y - hy) < 16,
@@ -348,7 +349,7 @@ export function drawJump(ctx: Ctx, w: number, h: number, st: JumpStage): Layout 
   ctx.fillStyle = WATER
   ctx.fillRect(px0, Y(jump.E1 * 0.97), X(0.06) - px0 - 4, base - Y(jump.E1 * 0.97))
   line(ctx, px0, Y(jump.E1 * 0.97), X(0.06) - 4, Y(jump.E1 * 0.97), WATER_LINE, 2)
-  text(ctx, 'hulu waduk', px0 + 4, Y(jump.E1 * 0.97) - 10, C.navy, 'left')
+  text(ctx, t('hulu waduk', 'reservoir upstream'), px0 + 4, Y(jump.E1 * 0.97) - 10, C.navy, 'left')
 
   // air
   ctx.fillStyle = WATER
@@ -419,12 +420,12 @@ export function drawJump(ctx: Ctx, w: number, h: number, st: JumpStage): Layout 
 
   const label =
     state === 'toe'
-      ? 'Kedalaman hilir ≈ y₂: loncatan terbentuk tepat di kaki pintu'
+      ? t('Kedalaman hilir ≈ y₂: loncatan terbentuk tepat di kaki pintu', 'Tailwater depth ≈ y₂: the jump forms right at the toe of the gate')
       : state === 'drowned'
-        ? 'Hilir lebih dalam dari y₂: loncatan TERTENGGELAM (energi kurang terdisipasi)'
-        : 'Hilir lebih dangkal dari y₂: loncatan TERSAPU ke hilir'
+        ? t('Hilir lebih dalam dari y₂: loncatan TERTENGGELAM (energi kurang terdisipasi)', 'Tailwater deeper than y₂: the jump is SUBMERGED (less energy dissipated)')
+        : t('Hilir lebih dangkal dari y₂: loncatan TERSAPU ke hilir', 'Tailwater shallower than y₂: the jump is SWEPT downstream')
   text(ctx, label, w / 2, 22, state === 'toe' ? C.green : C.red, 'center', true)
-  text(ctx, `Fr₁ = ${num(jump.Fr1, 2)} · loncatan ${jump.kind} · Lj ≈ 6·y₂ = ${num(jump.Lj, 1)} m  — tarik titik oranye = kedalaman hilir`, w / 2, h - 40, C.mute, 'center')
+  text(ctx, t(`Fr₁ = ${num(jump.Fr1, 2)} · loncatan ${jump.kind} · Lj ≈ 6·y₂ = ${num(jump.Lj, 1)} m  — tarik titik oranye = kedalaman hilir`, `Fr₁ = ${num(jump.Fr1, 2)} · ${jump.kind} jump · Lj ≈ 6·y₂ = ${num(jump.Lj, 1)} m  — drag the orange point = tailwater depth`), w / 2, h - 40, C.mute, 'center')
   return {
     hit: (x, y) => Math.hypot(x - hx, y - hy) < 16,
     toDepth: (y) => (base - y) / sc,

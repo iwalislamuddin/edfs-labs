@@ -3,6 +3,7 @@ import { hatchH } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { DEG, reach, type Params, type Setup } from './model'
 import { rodLeq } from './physics'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -278,7 +279,7 @@ function drawRod(ctx: Ctx, px: number, py: number, s: number, p: Params, y: numb
   ctx.textAlign = g.dx >= 0 ? 'left' : 'right'
   ctx.textBaseline = 'middle'
   const side = g.dx >= 0 ? 1 : -1
-  ctx.fillText(`pusat osilasi, Leq = ${leq.toFixed(3)} m`, ox + side * (thick / 2 + 8), oy)
+  ctx.fillText(t(`pusat osilasi, Leq = ${leq.toFixed(3)} m`, `centre of oscillation, Leq = ${leq.toFixed(3)} m`), ox + side * (thick / 2 + 8), oy)
   ctx.fillStyle = C.ink
   ctx.fillText(`G (d = ${d.toFixed(3)} m)`, cx + side * (thick / 2 + 8), cy)
   pin(ctx, px, py)

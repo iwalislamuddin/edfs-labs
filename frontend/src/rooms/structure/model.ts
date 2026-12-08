@@ -1,5 +1,6 @@
 // Model Room Structure: setup + parameter → struktur (Frame) untuk solver kekakuan, rentang slider, query URL.
 import type { Frame, FMember, FSupport } from '../../lab/frame2d'
+import { t } from '../../i18n'
 
 export type Setup = 'sederhana' | 'kantilever' | 'menerus' | 'portal' | 'gable' | 'truss'
 
@@ -29,12 +30,12 @@ export interface Params {
 }
 
 export const SETUPS: { id: Setup; label: string; hint: string }[] = [
-  { id: 'sederhana', label: 'Balok Sederhana', hint: 'sendi – rol' },
-  { id: 'kantilever', label: 'Kantilever', hint: 'jepit di kiri, ujung kanan bebas' },
-  { id: 'menerus', label: 'Balok Menerus', hint: 'dua bentang, statis tak tentu' },
-  { id: 'portal', label: 'Portal', hint: 'portal satu tingkat satu bentang' },
-  { id: 'gable', label: 'Gable', hint: 'portal pelana (atap miring)' },
-  { id: 'truss', label: 'Truss', hint: 'rangka batang: Pratt, Howe, Warren' },
+  { id: 'sederhana', label: t('Balok Sederhana', 'Simple Beam'), hint: t('sendi – rol', 'pin – roller') },
+  { id: 'kantilever', label: t('Kantilever', 'Cantilever'), hint: t('jepit di kiri, ujung kanan bebas', 'fixed at left, free right end') },
+  { id: 'menerus', label: t('Balok Menerus', 'Continuous Beam'), hint: t('dua bentang, statis tak tentu', 'two spans, statically indeterminate') },
+  { id: 'portal', label: t('Portal', 'Portal Frame'), hint: t('portal satu tingkat satu bentang', 'single-storey single-bay portal') },
+  { id: 'gable', label: t('Gable', 'Gable'), hint: t('portal pelana (atap miring)', 'gable frame (pitched roof)') },
+  { id: 'truss', label: t('Truss', 'Truss'), hint: t('rangka batang: Pratt, Howe, Warren', 'truss: Pratt, Howe, Warren') },
 ]
 
 export const KEYS: Record<Setup, (keyof Params)[]> = {
@@ -136,7 +137,7 @@ export function build(s: Setup, p: Params): Built {
         supports: s === 'sederhana' ? [pin(0), roller(1)] : [fix(0)],
         pointLoads: p.P ? [{ member: 0, a: p.a, fy: -p.P }] : [],
       }
-      return { frame, names: ['Balok'], track: { x0: 0, x1: p.L, y: 0, snap: 0 }, focus: 0 }
+      return { frame, names: [t('Balok', 'Beam')], track: { x0: 0, x1: p.L, y: 0, snap: 0 }, focus: 0 }
     }
     case 'menerus': {
       const onFirst = p.a <= p.L
@@ -150,7 +151,7 @@ export function build(s: Setup, p: Params): Built {
         supports: [pin(0), roller(1), roller(2)],
         pointLoads: p.P ? [{ member: onFirst ? 0 : 1, a: onFirst ? p.a : p.a - p.L, fy: -p.P }] : [],
       }
-      return { frame, names: ['Bentang 1', 'Bentang 2'], track: { x0: 0, x1: p.L + p.L2, y: 0, snap: 0 }, focus: 0 }
+      return { frame, names: [t('Bentang 1', 'Span 1'), t('Bentang 2', 'Span 2')], track: { x0: 0, x1: p.L + p.L2, y: 0, snap: 0 }, focus: 0 }
     }
     case 'portal': {
       const base = p.bj ? fix : pin
@@ -170,7 +171,7 @@ export function build(s: Setup, p: Params): Built {
         nodeLoads: p.W ? [{ node: 1, fx: p.W }] : [],
         pointLoads: p.P ? [{ member: 1, a: p.a, fy: -p.P }] : [],
       }
-      return { frame, names: ['Kolom kiri', 'Balok', 'Kolom kanan'], track: { x0: 0, x1: p.L, y: p.h, snap: 0 }, focus: 1 }
+      return { frame, names: [t('Kolom kiri', 'Left column'), t('Balok', 'Beam'), t('Kolom kanan', 'Right column')], track: { x0: 0, x1: p.L, y: p.h, snap: 0 }, focus: 1 }
     }
     case 'gable': {
       const base = p.bj ? fix : pin
@@ -195,7 +196,7 @@ export function build(s: Setup, p: Params): Built {
         supports: [base(0), base(4)],
         nodeLoads: p.W ? [{ node: 1, fx: p.W }] : [],
       }
-      return { frame, names: ['Kolom kiri', 'Kasau kiri', 'Kasau kanan', 'Kolom kanan'], track: null, focus: 1 }
+      return { frame, names: [t('Kolom kiri', 'Left column'), t('Kasau kiri', 'Left rafter'), t('Kasau kanan', 'Right rafter'), t('Kolom kanan', 'Right column')], track: null, focus: 1 }
     }
     case 'truss':
       return buildTruss(p)

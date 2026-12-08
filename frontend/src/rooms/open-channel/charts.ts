@@ -3,6 +3,7 @@ import { chart, type Dot } from '../../lab/chart'
 import { C } from '../../lab/theme'
 import { area, G, manningQ, momentum, specificEnergy, topWidth, type Jump, type Sec } from './chan'
 import type { Setup } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 
@@ -49,11 +50,11 @@ function drawRating(ctx: Ctx, w: number, h: number, o: ChartIn) {
   chart(ctx, 0, 0, w, h, {
     x: [0, qmax],
     y: [0, ymax],
-    xlabel: 'debit Q (m³/s)',
-    ylabel: 'kedalaman y (m)',
+    xlabel: t('debit Q (m³/s)', 'discharge Q (m³/s)'),
+    ylabel: t('kedalaman y (m)', 'depth y (m)'),
     series: [
-      { pts: man, color: C.navy, label: 'Manning (aliran seragam)', width: 2.2 },
-      { pts: crit, color: C.orange, label: 'Q kritis (Fr = 1)', width: 1.8, dash: [5, 4] },
+      { pts: man, color: C.navy, label: t('Manning (aliran seragam)', 'Manning (uniform flow)'), width: 2.2 },
+      { pts: crit, color: C.orange, label: t('Q kritis (Fr = 1)', 'Critical Q (Fr = 1)'), width: 1.8, dash: [5, 4] },
     ],
     vmarks: [{ v: o.Q, color: C.mute }],
     dots,
@@ -72,18 +73,18 @@ function drawEnergy(ctx: Ctx, w: number, h: number, o: ChartIn) {
   const dots: Dot[] = [
     { x: o.E1, y: o.y1, color: C.navy, r: 6, label: '1' },
     { x: o.E2, y: o.y2, color: C.orange, r: 6, label: '2' },
-    { x: o.Emin, y: o.yc, color: C.green, r: 5, label: 'kritis' },
+    { x: o.Emin, y: o.yc, color: C.green, r: 5, label: t('kritis', 'critical') },
   ]
   chart(ctx, 0, 0, w, h, {
     x: [0, emax],
     y: [0, ymax],
-    xlabel: 'energi spesifik E (m)',
-    ylabel: 'kedalaman y (m)',
+    xlabel: t('energi spesifik E (m)', 'specific energy E (m)'),
+    ylabel: t('kedalaman y (m)', 'depth y (m)'),
     series: [
-      { pts, color: C.navy, label: 'E(y) pada Q tetap', width: 2.2 },
+      { pts, color: C.navy, label: t('E(y) pada Q tetap', 'E(y) at constant Q'), width: 2.2 },
       { pts: diag, color: C.mute, label: 'y = E', width: 1, dash: [3, 4] },
     ],
-    vmarks: [{ v: o.Emin, color: C.green, label: `Emin = ${o.Emin.toFixed(2).replace('.', ',')}` }],
+    vmarks: [{ v: o.Emin, color: C.green, label: t(`Emin = ${o.Emin.toFixed(2).replace('.', ',')}`, `Emin = ${o.Emin.toFixed(2)}`) }],
     hmarks: [{ v: o.yc, color: C.orange }],
     dots,
   })
@@ -105,9 +106,9 @@ function drawMomentum(ctx: Ctx, w: number, h: number, o: ChartIn) {
   chart(ctx, 0, 0, w, h, {
     x: [Math.max(0, Mmin * 0.9), Math.min(Mmax, Math.max(M1, Mmin) * 2.2)],
     y: [0, ymax],
-    xlabel: 'gaya spesifik M = Q²/gA + A·ȳ (m³)',
-    ylabel: 'kedalaman y (m)',
-    series: [{ pts, color: C.navy, label: 'M(y) pada Q tetap', width: 2.2 }],
+    xlabel: t('gaya spesifik M = Q²/gA + A·ȳ (m³)', 'specific force M = Q²/gA + A·ȳ (m³)'),
+    ylabel: t('kedalaman y (m)', 'depth y (m)'),
+    series: [{ pts, color: C.navy, label: t('M(y) pada Q tetap', 'M(y) at constant Q'), width: 2.2 }],
     vmarks: [{ v: M1, color: C.red, label: 'M₁ = M₂' }],
     hmarks: [{ v: o.yc, color: C.orange }],
     dots,

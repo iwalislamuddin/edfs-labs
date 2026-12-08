@@ -4,6 +4,7 @@ import { arrow } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
 import { hdrOf, settleFinal, timeForU, tvForU, tvOf, uAvg, uRatio, voidAt } from './consol'
 import { soilOf, type Params, type Tab } from './model'
+import { t } from '../../i18n'
 
 type Ctx = CanvasRenderingContext2D
 export interface In {
@@ -52,10 +53,10 @@ function layerStage(ctx: Ctx, w: number, h: number, { p }: In) {
   ctx.fillRect(cx, clayTop, cw, clayBot - clayTop)
   ctx.strokeStyle = C.steel
   ctx.strokeRect(cx, top, cw, bot - top)
-  text(ctx, 'Pasir (drainase)', cx + cw / 2, top + sandH / 2, { align: 'center', color: C.block })
-  if (p.ganda) text(ctx, 'Pasir (drainase)', cx + cw / 2, clayBot + sandH / 2, { align: 'center', color: C.block })
-  else text(ctx, 'Batuan kedap', cx + cw / 2, bot + 12, { align: 'center', color: C.mute })
-  text(ctx, `Lempung H = ${fmt(p.H, 1)} m`, cx + cw / 2, (clayTop + clayBot) / 2, { align: 'center', bold: true, color: C.block })
+  text(ctx, t('Pasir (drainase)', 'Sand (drainage)'), cx + cw / 2, top + sandH / 2, { align: 'center', color: C.block })
+  if (p.ganda) text(ctx, t('Pasir (drainase)', 'Sand (drainage)'), cx + cw / 2, clayBot + sandH / 2, { align: 'center', color: C.block })
+  else text(ctx, t('Batuan kedap', 'Impermeable rock'), cx + cw / 2, bot + 12, { align: 'center', color: C.mute })
+  text(ctx, t(`Lempung H = ${fmt(p.H, 1)} m`, `Clay H = ${fmt(p.H, 1)} m`), cx + cw / 2, (clayTop + clayBot) / 2, { align: 'center', bold: true, color: C.block })
   // beban
   for (let k = 0; k < 6; k++) arrow(ctx, cx + 14 + (k * (cw - 28)) / 5, top - 56, cx + 14 + (k * (cw - 28)) / 5, top - 6, C.red, 1.8)
   text(ctx, `Δσ = ${fmt(p.dq, 0)} kPa`, cx + cw / 2, top - 68, { align: 'center', bold: true, color: C.red })
@@ -72,7 +73,7 @@ function layerStage(ctx: Ctx, w: number, h: number, { p }: In) {
     ctx.setLineDash([])
   }
   text(ctx, `S(t) = ${fmt(St * 1000, 0)} mm`, cx + cw + 6, top + 8, { bold: true, color: C.red })
-  text(ctx, `(digambar ×${fmt(exag, 0)})`, cx + cw + 6, top + 24, { color: C.mute })
+  text(ctx, t(`(digambar ×${fmt(exag, 0)})`, `(drawn ×${fmt(exag, 0)})`), cx + cw + 6, top + 24, { color: C.mute })
 
   // diagram isokron
   const dx0 = cx + cw + 90
@@ -108,12 +109,12 @@ function layerStage(ctx: Ctx, w: number, h: number, { p }: In) {
   for (const tvf of [0.01, 0.03, 0.08, 0.2, 0.4, 0.8]) {
     draw(curve(tvf), '#b9c4ae', 1.2, [4, 3])
   }
-  text(ctx, 'garis putus-putus: Tv = 0,01 · 0,03 · 0,08 · 0,2 · 0,4 · 0,8', dx0, clayBot + 44, { color: C.mute })
+  text(ctx, t('garis putus-putus: Tv = 0,01 · 0,03 · 0,08 · 0,2 · 0,4 · 0,8', 'dashed lines: Tv = 0.01 · 0.03 · 0.08 · 0.2 · 0.4 · 0.8'), dx0, clayBot + 44, { color: C.mute })
   if (p.t > 0) draw(curve(tv), C.navy, 2.8, [])
   else draw([[X(1), clayTop], [X(1), clayBot]], C.navy, 2.8, [])
   ctx.fillStyle = C.ink
   ctx.font = FONT_B
-  text(ctx, `t = ${fmt(p.t, 2)} th · Tv = ${fmt(tv, 3)} · U = ${fmt(U * 100, 1)} %`, dx0, top - 10, { bold: true, color: C.navy })
+  text(ctx, t(`t = ${fmt(p.t, 2)} th · Tv = ${fmt(tv, 3)} · U = ${fmt(U * 100, 1)} %`, `t = ${fmt(p.t, 2)} yr · Tv = ${fmt(tv, 3)} · U = ${fmt(U * 100, 1)} %`), dx0, top - 10, { bold: true, color: C.navy })
   ctx.strokeStyle = WATER
   ctx.lineWidth = 3
   ctx.beginPath()
@@ -125,7 +126,7 @@ function layerStage(ctx: Ctx, w: number, h: number, { p }: In) {
   }
   ctx.stroke()
   ctx.lineWidth = 1
-  text(ctx, 'batas drainase (u = 0)', dx1, clayTop - 8, { align: 'right', color: WATER })
+  text(ctx, t('batas drainase (u = 0)', 'drainage boundary (u = 0)'), dx1, clayTop - 8, { align: 'right', color: WATER })
 }
 
 function elogStage(ctx: Ctx, w: number, h: number, { p }: In) {
@@ -144,17 +145,17 @@ function elogStage(ctx: Ctx, w: number, h: number, { p }: In) {
   const sp = p.ocr * p.s0
   const dots = [
     { x: xs, y: p.e0, color: C.green, label: "σ′0", r: 5 },
-    { x: Math.log10(p.s0 + p.dq), y: voidAt(s, p.s0 + p.dq), color: C.red, label: 'akhir', r: 5 },
+    { x: Math.log10(p.s0 + p.dq), y: voidAt(s, p.s0 + p.dq), color: C.red, label: t('akhir', 'final'), r: 5 },
   ]
   chart(ctx, 0, 0, w, h, {
     x: [lo, hi],
     y: [ymin, ymax],
-    xlabel: 'log₁₀ σ′ (σ′ dalam kPa; 2 = 100, 3 = 1000)',
-    ylabel: 'angka pori e',
+    xlabel: t('log₁₀ σ′ (σ′ dalam kPa; 2 = 100, 3 = 1000)', 'log₁₀ σ′ (σ′ in kPa; 2 = 100, 3 = 1000)'),
+    ylabel: t('angka pori e', 'void ratio e'),
     series: [{ pts, color: C.navy, label: 'e–log σ′', width: 2.8 }],
     vmarks: p.ocr > 1 ? [{ v: Math.log10(sp), color: C.orange, label: "σp′" }] : [],
     dots,
-    title: p.ocr > 1 ? `Terkonsolidasi lebih (OCR = ${fmt(p.ocr, 2)}): σp′ = ${fmt(sp, 0)} kPa` : 'Terkonsolidasi normal (NC)',
+    title: p.ocr > 1 ? t(`Terkonsolidasi lebih (OCR = ${fmt(p.ocr, 2)}): σp′ = ${fmt(sp, 0)} kPa`, `Overconsolidated (OCR = ${fmt(p.ocr, 2)}): σp′ = ${fmt(sp, 0)} kPa`) : t('Terkonsolidasi normal (NC)', 'Normally consolidated (NC)'),
   })
 }
 
@@ -176,8 +177,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
     chart(ctx, 0, 0, w, h, {
       x: [0, 400],
       y: [0, Math.max(...pts.map((q) => q[1])) * 1.1],
-      xlabel: 'tambahan tegangan Δσ (kPa)',
-      ylabel: 'penurunan akhir Sc (mm)',
+      xlabel: t('tambahan tegangan Δσ (kPa)', 'stress increment Δσ (kPa)'),
+      ylabel: t('penurunan akhir Sc (mm)', 'final settlement Sc (mm)'),
       series: [{ pts, color: C.green, width: 2.5 }],
       dots: [{ x: p.dq, y: Sf * 1000, color: C.red, r: 5 }],
       vmarks: p.ocr > 1 ? [{ v: (p.ocr - 1) * p.s0, color: C.orange, label: 'σp′' }] : [],
@@ -195,7 +196,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
     chart(ctx, 0, 0, wl, h, {
       x: [0, tmax],
       y: [0, 100],
-      xlabel: 't (tahun)',
+      xlabel: t('t (tahun)', 't (years)'),
       ylabel: 'U (%)',
       series: [{ pts, color: C.navy, width: 2.5 }],
       dots: [{ x: p.t, y: uAvg(tvOf(p.cv, p.t, hdr)) * 100, color: C.red, r: 5 }],
@@ -211,11 +212,11 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
       chart(ctx, wl, 0, w - wl, h, {
         x: [0, 1],
         y: [0, 1],
-        xlabel: 'faktor waktu Tv',
-        ylabel: 'u/u0 di tengah dan rata-rata',
+        xlabel: t('faktor waktu Tv', 'time factor Tv'),
+        ylabel: t('u/u0 di tengah dan rata-rata', 'u/u0 at mid-depth and average'),
         series: [
-          { pts: pm, color: C.green, label: p.ganda ? 'tengah lapis' : 'dasar lapis', width: 2.5 },
-          { pts: pa, color: C.orange, label: 'rata-rata', width: 2, dash: [6, 4] },
+          { pts: pm, color: C.green, label: p.ganda ? t('tengah lapis', 'mid-layer') : t('dasar lapis', 'layer base'), width: 2.5 },
+          { pts: pa, color: C.orange, label: t('rata-rata', 'average'), width: 2, dash: [6, 4] },
         ],
         vmarks: [{ v: tvOf(p.cv, p.t, hdr), color: C.mute }],
       })
@@ -233,8 +234,8 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
   chart(ctx, 0, 0, wl, h, {
     x: [0, tmax],
     y: [0, Sf * 1000 * 1.1],
-    xlabel: 't (tahun)',
-    ylabel: 'penurunan S (mm)',
+    xlabel: t('t (tahun)', 't (years)'),
+    ylabel: t('penurunan S (mm)', 'settlement S (mm)'),
     series: [{ pts, color: C.navy, width: 2.5 }],
     vmarks: [
       { v: t50, color: C.green, label: 't50' },
@@ -254,13 +255,13 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: In) {
   const s90 = Math.sqrt(tvForU(0.9))
   const ser: Series[] = [
     { pts: curve, color: C.navy, label: 'U(√Tv)', width: 2.5 },
-    { pts: lin, color: C.mute, label: 'garis awal', width: 1.5, dash: [4, 3] },
-    { pts: [[0, 0], [1.15 * k0, 100]], color: C.orange, label: 'garis ×1,15', width: 1.5, dash: [6, 4] },
+    { pts: lin, color: C.mute, label: t('garis awal', 'initial line'), width: 1.5, dash: [4, 3] },
+    { pts: [[0, 0], [1.15 * k0, 100]], color: C.orange, label: t('garis ×1,15', '×1.15 line'), width: 1.5, dash: [6, 4] },
   ]
   chart(ctx, wl, 0, w - wl, h, {
     x: [0, 1.3],
     y: [0, 100],
-    xlabel: '√Tv (metode akar waktu Taylor)',
+    xlabel: t('√Tv (metode akar waktu Taylor)', '√Tv (Taylor square-root-of-time method)'),
     ylabel: 'U (%)',
     series: ser,
     dots: [{ x: s90, y: 90, color: C.red, r: 5 }],

@@ -1,4 +1,5 @@
 // Panggung Room Soil Stress: kolom tanah + diagram tegangan, atau penampang bulb tekanan Boussinesq.
+import { t } from '../../i18n'
 import { fmt } from '../../lab/chart'
 import { arrow } from '../../lab/draw'
 import { C, FONT, FONT_B } from '../../lab/theme'
@@ -70,8 +71,8 @@ function effective(ctx: Ctx, w: number, h: number, { P, p }: StageIn) {
   ctx.lineTo(cx - 4, yw - 8)
   ctx.closePath()
   ctx.fill()
-  text(ctx, `MAT ${fmt(P.zw, 2)} m`, cx + cw - 4, yw + 9, { align: 'right', color: WATER, bold: true })
-  if (P.hc > 0) text(ctx, `kapiler ${fmt(P.hc, 2)} m`, cx + cw - 4, Y(zs) - 8, { align: 'right', color: WATER })
+  text(ctx, t(`MAT ${fmt(P.zw, 2)} m`, `GWT ${fmt(P.zw, 2)} m`), cx + cw - 4, yw + 9, { align: 'right', color: WATER, bold: true })
+  if (P.hc > 0) text(ctx, t(`kapiler ${fmt(P.hc, 2)} m`, `capillary ${fmt(P.hc, 2)} m`), cx + cw - 4, Y(zs) - 8, { align: 'right', color: WATER })
   // beban merata
   if (P.q > 0) {
     ctx.fillStyle = 'rgba(181,69,47,0.25)'
@@ -95,7 +96,7 @@ function effective(ctx: Ctx, w: number, h: number, { P, p }: StageIn) {
     ctx.stroke()
     text(ctx, `${s}`, X(s), bot + 12, { align: 'center', color: C.mute })
   }
-  text(ctx, 'tegangan (kPa)', (dx0 + dx1) / 2, bot + 26, { align: 'center', color: C.mute })
+  text(ctx, t('tegangan (kPa)', 'stress (kPa)'), (dx0 + dx1) / 2, bot + 26, { align: 'center', color: C.mute })
   ctx.strokeStyle = C.line
   ctx.beginPath()
   ctx.moveTo(X(0), top)
@@ -127,8 +128,8 @@ function effective(ctx: Ctx, w: number, h: number, { P, p }: StageIn) {
   line(se, C.green)
   // legenda
   ;[
-    ['σv total', C.navy],
-    ['u pori', WATER],
+    [t('σv total', 'σv total'), C.navy],
+    [t('u pori', 'u pore'), WATER],
     ["σ′ = σ − u", C.green],
   ].forEach(([lab, col], k) => {
     ctx.fillStyle = col
@@ -155,7 +156,7 @@ function effective(ctx: Ctx, w: number, h: number, { P, p }: StageIn) {
   ctx.lineTo(dx1, Y(zp))
   ctx.stroke()
   ctx.setLineDash([])
-  text(ctx, `z = ${fmt(zp, 2)} m  (lapis ${layerIndex(P, zp) + 1})`, cx + 4, Y(zp) - 8, { color: C.red, bold: true })
+  text(ctx, t(`z = ${fmt(zp, 2)} m  (lapis ${layerIndex(P, zp) + 1})`, `z = ${fmt(zp, 2)} m  (layer ${layerIndex(P, zp) + 1})`), cx + 4, Y(zp) - 8, { color: C.red, bold: true })
   ;[
     [sigmaV(P, zp), C.navy, 'σv'],
     [poreU(P, zp), WATER, 'u'],
@@ -244,6 +245,6 @@ function bulb(ctx: Ctx, w: number, h: number, { p, spec }: StageIn) {
   ctx.lineTo(X(XM), Y(p.zp))
   ctx.stroke()
   ctx.setLineDash([])
-  text(ctx, `z = ${fmt(p.zp, 2)} m: Δσz sumbu = ${fmt(sigmaZ(spec, 0, p.zp), 1)} kPa`, X(-XM) + 22, Y(p.zp) - 8, { color: C.red, bold: true })
-  text(ctx, spec.ld === 'titik' ? 'isobar Δσz (kPa)' : 'isobar Δσz/q', X(XM) - 4, top + 12, { align: 'right', color: C.orange, bold: true })
+  text(ctx, t(`z = ${fmt(p.zp, 2)} m: Δσz sumbu = ${fmt(sigmaZ(spec, 0, p.zp), 1)} kPa`, `z = ${fmt(p.zp, 2)} m: Δσz on axis = ${fmt(sigmaZ(spec, 0, p.zp), 1)} kPa`), X(-XM) + 22, Y(p.zp) - 8, { color: C.red, bold: true })
+  text(ctx, spec.ld === 'titik' ? t('isobar Δσz (kPa)', 'Δσz isobars (kPa)') : t('isobar Δσz/q', 'Δσz/q isobars'), X(XM) - 4, top + 12, { align: 'right', color: C.orange, bold: true })
 }

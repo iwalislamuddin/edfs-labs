@@ -47,6 +47,7 @@ import {
   type Shape,
 } from './model'
 import { drawStage, fmt, type StageState } from './stage'
+import { t } from '../../i18n'
 
 type Pt = { P: number; d: number }
 
@@ -254,12 +255,12 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
   const sp = support(sup)
   const tip =
     setup === 'kurva'
-      ? 'Panah = kuat tekan nominal Pn menurut SNI 1729. Ubah L, K, atau mutu baja untuk berpindah sepanjang kurva.'
+      ? t('Panah = kuat tekan nominal Pn menurut SNI 1729. Ubah L, K, atau mutu baja untuk berpindah sepanjang kurva.', 'Arrow = nominal compressive strength Pn per SNI 1729. Change L, K, or steel grade to move along the curve.')
       : setup === 'elastica'
-        ? 'Tarik ke bawah/atas untuk menambah/mengurangi beban P/Pcr. Bentuk digambar dengan skala nyata.'
+        ? t('Tarik ke bawah/atas untuk menambah/mengurangi beban P/Pcr. Bentuk digambar dengan skala nyata.', 'Drag down/up to increase/decrease the load P/Pcr. The shape is drawn to true scale.')
         : setup === 'imperfeksi'
-          ? 'Tarik ke bawah untuk menekan kolom, atau jalankan "Uji tekan". Lendutan lateral diperbesar.'
-          : 'Tarik ke bawah/atas untuk mengubah P. Putus-putus oranye = mode tekuk, titik biru = vektor eigen matriks.'
+          ? t('Tarik ke bawah untuk menekan kolom, atau jalankan "Uji tekan". Lendutan lateral diperbesar.', 'Drag down to compress the column, or run "Compression test". Lateral deflection is magnified.')
+          : t('Tarik ke bawah/atas untuk mengubah P. Putus-putus oranye = mode tekuk, titik biru = vektor eigen matriks.', 'Drag down/up to change P. Dashed orange = buckling mode, blue dots = matrix eigenvector.')
 
   return (
     <div className="room">
@@ -268,11 +269,11 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
           ← Lobby
         </a>
         <span className="crumb-path">
-          Zone Material &amp; Elemen › <b>Room Buckling</b>
+          {t('Zone Material & Elemen', 'Zone Materials & Elements')} › <b>Room Buckling</b>
         </span>
         <Segmented value={setup} options={SETUPS.map((x) => ({ id: x.id, label: x.label, title: x.hint }))} onChange={changeSetup} />
-        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title="Salin tautan eksperimen ini (parameter tersimpan di URL)">
-          Salin tautan
+        <button className="btn ghost sm" onClick={() => navigator.clipboard?.writeText(location.href)} title={t('Salin tautan eksperimen ini (parameter tersimpan di URL)', 'Copy the link to this experiment (parameters are stored in the URL)')}>
+          {t('Salin tautan', 'Copy link')}
         </button>
       </div>
 
@@ -296,12 +297,12 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
             <div className="plot-head">
               <b>
                 {setup === 'euler'
-                  ? 'Beban kritis terhadap panjang kolom (hiperbola Euler) untuk 4 tumpuan'
+                  ? t('Beban kritis terhadap panjang kolom (hiperbola Euler) untuk 4 tumpuan', 'Critical load vs column length (Euler hyperbola) for 4 supports')
                   : setup === 'imperfeksi'
-                    ? 'Uji tekan: kurva beban–lendutan dan plot Southwell'
+                    ? t('Uji tekan: kurva beban–lendutan dan plot Southwell', 'Compression test: load–deflection curve and Southwell plot')
                     : setup === 'kurva'
-                      ? 'Kurva kolom: tegangan kritis terhadap kelangsingan'
-                      : 'Kurva pasca-tekuk: beban naik sangat sedikit walau lendutan besar'}
+                      ? t('Kurva kolom: tegangan kritis terhadap kelangsingan', 'Column curve: critical stress vs slenderness')
+                      : t('Kurva pasca-tekuk: beban naik sangat sedikit walau lendutan besar', 'Post-buckling curve: load rises very little despite large deflection')}
               </b>
               <span style={{ color: 'var(--mute)', fontSize: 13 }}>
                 {setup === 'euler'
@@ -309,7 +310,7 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
                   : setup === 'imperfeksi'
                     ? 'δ = e0·α/(1−α) · δ = Pcr·(δ/P) − e0'
                     : setup === 'kurva'
-                      ? 'λc ≤ 1,5: Fcr = 0,658^(fy/Fe)·fy · lainnya 0,877·Fe'
+                      ? t('λc ≤ 1,5: Fcr = 0,658^(fy/Fe)·fy · lainnya 0,877·Fe', 'λc ≤ 1.5: Fcr = 0.658^(fy/Fe)·fy · otherwise 0.877·Fe')
                       : 'P/Pcr = (2K(k)/π)², k = sin(α/2)'}
               </span>
             </div>
@@ -319,11 +320,11 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
 
         <aside className="side-col">
           <div className="card">
-            <h3>Kolom &amp; tumpuan</h3>
+            <h3>{t('Kolom & tumpuan', 'Column & supports')}</h3>
             <div style={{ marginBottom: 12 }}>
-              <Segmented value={sup} options={supportsFor(setup).map((x) => ({ id: x.id, label: x.label, title: `K teori ${fmt(x.K, 3)} · rekomendasi ${x.Krec}` }))} onChange={setSup} />
+              <Segmented value={sup} options={supportsFor(setup).map((x) => ({ id: x.id, label: x.label, title: t(`K teori ${fmt(x.K, 3)} · rekomendasi ${x.Krec}`, `K theory ${fmt(x.K, 3)} · recommended ${x.Krec}`) }))} onChange={setSup} />
             </div>
-            <Slider label="Panjang kolom" symbol="L" unit="m" value={p.L} {...RANGES.L} onChange={set('L')} />
+            <Slider label={t('Panjang kolom', 'Column length')} symbol="L" unit="m" value={p.L} {...RANGES.L} onChange={set('L')} />
             <div className="btn-row" style={{ marginTop: 0, marginBottom: 12 }}>
               {MATERIALS.map((m) => (
                 <button key={m.label} className="btn ghost sm" onClick={() => setP((o) => clampParams({ ...o, E: m.E, fy: m.fy }))}>
@@ -331,14 +332,14 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
                 </button>
               ))}
             </div>
-            <Slider label="Modulus elastisitas" symbol="E" unit="GPa" value={p.E} {...RANGES.E} onChange={set('E')} />
+            <Slider label={t('Modulus elastisitas', 'Elastic modulus')} symbol="E" unit="GPa" value={p.E} {...RANGES.E} onChange={set('E')} />
             {setup !== 'elastica' && (
-              <Slider label="Tegangan leleh" symbol="fy" unit="MPa" value={p.fy} {...RANGES.fy} onChange={set('fy')} hint="BJ 37: 240 · BJ 41: 250 · BJ 50: 290 · BJ 55: 410" />
+              <Slider label={t('Tegangan leleh', 'Yield stress')} symbol="fy" unit="MPa" value={p.fy} {...RANGES.fy} onChange={set('fy')} hint="BJ 37: 240 · BJ 41: 250 · BJ 50: 290 · BJ 55: 410" />
             )}
           </div>
 
           <div className="card">
-            <h3>Penampang</h3>
+            <h3>{t('Penampang', 'Section')}</h3>
             <div style={{ marginBottom: 12 }}>
               <Segmented value={shape} options={SHAPES.map((x) => ({ id: x.id, label: x.label }))} onChange={changeShape} />
             </div>
@@ -348,7 +349,7 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
             })}
             {setup !== 'elastica' && (
               <>
-                <div style={{ fontSize: 13, color: 'var(--mute)', margin: '4px 0 6px' }}>Sumbu tekuk (lentur terhadap)</div>
+                <div style={{ fontSize: 13, color: 'var(--mute)', margin: '4px 0 6px' }}>{t('Sumbu tekuk (lentur terhadap)', 'Buckling axis (bending about)')}</div>
                 <Segmented value={ax} options={AXES.map((x) => ({ id: x.id, label: x.label, title: x.title }))} onChange={setAx} />
               </>
             )}
@@ -356,8 +357,8 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
 
           {setup === 'euler' && (
             <div className="card">
-              <h3>Beban &amp; mode</h3>
-              <Slider label="Beban tekan" symbol="P" unit="kN" value={Math.min(p.P, Pmax)} min={0} max={Pmax} step={Pmax > 200 ? 1 : 0.1} onChange={set('P')} />
+              <h3>{t('Beban & mode', 'Load & mode')}</h3>
+              <Slider label={t('Beban tekan', 'Compressive load')} symbol="P" unit="kN" value={Math.min(p.P, Pmax)} min={0} max={Pmax} step={Pmax > 200 ? 1 : 0.1} onChange={set('P')} />
               <div className="btn-row" style={{ marginTop: 0, marginBottom: 12 }}>
                 <button className="btn ghost sm" onClick={() => set('P')(Math.round(Pcr / 100) / 10)}>
                   P = Pcr
@@ -366,10 +367,10 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
                   P = ½Pcr
                 </button>
                 <button className="btn ghost sm" onClick={() => set('P')(Math.round((1.1 * Pcr) / 100) / 10)}>
-                  P = 1,1·Pcr
+                  {t('P = 1,1·Pcr', 'P = 1.1·Pcr')}
                 </button>
               </div>
-              <div style={{ fontSize: 13, color: 'var(--mute)', marginBottom: 6 }}>Mode tekuk yang digambar</div>
+              <div style={{ fontSize: 13, color: 'var(--mute)', marginBottom: 6 }}>{t('Mode tekuk yang digambar', 'Buckling mode shown')}</div>
               <Segmented
                 value={String(p.n) as '1' | '2' | '3'}
                 options={[1, 2, 3].map((n) => ({ id: String(n) as '1' | '2' | '3', label: `Mode ${n}` }))}
@@ -380,10 +381,10 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
 
           {setup === 'imperfeksi' && (
             <div className="card">
-              <h3>Imperfeksi &amp; uji tekan</h3>
-              <Slider label="Lengkung awal (di titik maks)" symbol="e0" unit="mm" value={p.e0} {...RANGES.e0} onChange={set('e0')} />
+              <h3>{t('Imperfeksi & uji tekan', 'Imperfection & compression test')}</h3>
+              <Slider label={t('Lengkung awal (di titik maks)', 'Initial curvature (at maximum point)')} symbol="e0" unit="mm" value={p.e0} {...RANGES.e0} onChange={set('e0')} />
               <div className="btn-row" style={{ marginTop: 0, marginBottom: 12 }}>
-                <button className="btn ghost sm" onClick={() => set('e0')(Math.round(Lmm / 100) / 10)} title="toleransi kelurusan fabrikasi">
+                <button className="btn ghost sm" onClick={() => set('e0')(Math.round(Lmm / 100) / 10)} title={t('toleransi kelurusan fabrikasi', 'fabrication straightness tolerance')}>
                   e0 = L/1000
                 </button>
                 <button className="btn ghost sm" onClick={() => set('e0')(0)}>
@@ -391,30 +392,30 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
                 </button>
               </div>
               <Slider
-                label="Eksentrisitas beban"
+                label={t('Eksentrisitas beban', 'Load eccentricity')}
                 symbol="e"
                 unit="mm"
                 value={p.e}
                 {...RANGES.e}
                 onChange={set('e')}
-                hint={sup === 'jepit' ? 'Jepit–jepit: momen eksentris dipikul tumpuan.' : sup === 'jepit-sendi' ? 'Hanya di ujung sendi (atas); rumus tertutup tidak tersedia.' : undefined}
+                hint={sup === 'jepit' ? t('Jepit–jepit: momen eksentris dipikul tumpuan.', 'Fixed–fixed: the eccentric moment is carried by the supports.') : sup === 'jepit-sendi' ? t('Hanya di ujung sendi (atas); rumus tertutup tidak tersedia.', 'Only at the pinned (top) end; no closed-form formula available.') : undefined}
               />
-              <Slider label="Beban tekan" symbol="P" unit="kN" value={Math.min(p.P, Pmax)} min={0} max={Pmax} step={Pmax > 200 ? 1 : 0.1} onChange={set('P')} />
+              <Slider label={t('Beban tekan', 'Compressive load')} symbol="P" unit="kN" value={Math.min(p.P, Pmax)} min={0} max={Pmax} step={Pmax > 200 ? 1 : 0.1} onChange={set('P')} />
               <div className="btn-row" style={{ marginTop: 0 }}>
                 {testing ? (
                   <button className="btn primary sm" onClick={() => setTesting(false)}>
-                    Hentikan
+                    {t('Hentikan', 'Stop')}
                   </button>
                 ) : (
-                  <button className="btn primary sm" onClick={startTest} title="P naik perlahan sampai leleh pertama atau 0,97·Pcr; titik dicatat otomatis">
-                    Uji tekan
+                  <button className="btn primary sm" onClick={startTest} title={t('P naik perlahan sampai leleh pertama atau 0,97·Pcr; titik dicatat otomatis', 'P rises slowly until first yield or 0.97·Pcr; points are recorded automatically')}>
+                    {t('Uji tekan', 'Compression test')}
                   </button>
                 )}
                 <button className="btn ghost sm" onClick={record} disabled={Pimp <= 0}>
-                  Catat titik
+                  {t('Catat titik', 'Record point')}
                 </button>
                 <button className="btn ghost sm" onClick={() => setPts([])} disabled={!pts.length}>
-                  Hapus titik
+                  {t('Hapus titik', 'Clear points')}
                 </button>
               </div>
             </div>
@@ -422,29 +423,29 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
 
           {setup === 'kurva' && (
             <div className="card">
-              <h3>Panjang efektif</h3>
-              <Check label={`Pakai K rekomendasi desain (${sp.Krec}) bukan teori (${fmt(sp.K, 3)})`} checked={!!p.kr} onChange={(v) => set('kr')(v ? 1 : 0)} />
+              <h3>{t('Panjang efektif', 'Effective length')}</h3>
+              <Check label={t(`Pakai K rekomendasi desain (${sp.Krec}) bukan teori (${fmt(sp.K, 3)})`, `Use design-recommended K (${sp.Krec}) instead of theoretical (${fmt(sp.K, 3)})`)} checked={!!p.kr} onChange={(v) => set('kr')(v ? 1 : 0)} />
               <small className="slider-hint" style={{ marginTop: 6 }}>
-                Tumpuan nyata tidak pernah jepit sempurna — nilai rekomendasi (Tabel C-A-7.1 penjelasan SNI 1729 / AISC) lebih besar untuk ujung jepit.
+                {t('Tumpuan nyata tidak pernah jepit sempurna — nilai rekomendasi (Tabel C-A-7.1 penjelasan SNI 1729 / AISC) lebih besar untuk ujung jepit.', 'Real supports are never perfectly fixed — the recommended values (Table C-A-7.1 of the SNI 1729 / AISC commentary) are larger for fixed ends.')}
               </small>
             </div>
           )}
 
           {setup === 'elastica' && (
             <div className="card">
-              <h3>Beban pasca-tekuk</h3>
-              <Slider label="Beban relatif" symbol="P/Pcr" unit="" value={p.r} {...RANGES.r} onChange={set('r')} />
+              <h3>{t('Beban pasca-tekuk', 'Post-buckling load')}</h3>
+              <Slider label={t('Beban relatif', 'Relative load')} symbol="P/Pcr" unit="" value={p.r} {...RANGES.r} onChange={set('r')} />
               <div className="btn-row" style={{ marginTop: 0 }}>
                 {[
                   ['α = 30°', 30],
                   ['α = 90°', 90],
-                  ['α = 130,7°', 130.7],
+                  [t('α = 130,7°', 'α = 130.7°'), 130.7],
                   ['α = 160°', 160],
                 ].map(([lab, a]) => (
                   <button
                     key={lab}
                     className="btn ghost sm"
-                    title={a === 130.7 ? 'sendi–sendi: kedua ujung bertemu' : undefined}
+                    title={a === 130.7 ? t('sendi–sendi: kedua ujung bertemu', 'pinned–pinned: both ends meet') : undefined}
                     onClick={() => set('r')(Math.round(elasticaRatio(Math.sin(((a as number) * Math.PI) / 360)) * 1e4) / 1e4)}
                   >
                     {lab}
@@ -455,7 +456,7 @@ export default function BucklingRoom({ query, onQuery }: { query: string; onQuer
           )}
 
           <div className="card">
-            <h3>{setup === 'euler' ? 'Teori vs matriks kekakuan' : setup === 'imperfeksi' ? 'Teori vs elemen hingga & uji' : setup === 'kurva' ? 'Kuat tekan (SNI 1729 E3)' : 'Integral eliptik vs RK4'}</h3>
+            <h3>{setup === 'euler' ? t('Teori vs matriks kekakuan', 'Theory vs stiffness matrix') : setup === 'imperfeksi' ? t('Teori vs elemen hingga & uji', 'Theory vs finite element & test') : setup === 'kurva' ? t('Kuat tekan (SNI 1729 E3)', 'Compressive strength (SNI 1729 E3)') : t('Integral eliptik vs RK4', 'Elliptic integral vs RK4')}</h3>
             {setup === 'euler' && <EulerTable sup={sup} EI={EI} L={Lmm} P={P} n={p.n} fe={feB} col={col} E={Emp} fy={p.fy} shape={shape} sec={sec} />}
             {setup === 'imperfeksi' && imp && (
               <ImperfTable sup={sup} EI={EI} L={Lmm} P={Pimp} Pcr={Pcr} e0={p.e0} e={p.e} imp={imp} col={col} fy={p.fy} PyTh={PyTh} PyFE={PyFE} pts={pts} />
@@ -530,32 +531,32 @@ function EulerTable(o: {
     ['K = Le/L', K, Kfe, '', 4],
     ['σcr = Pcr/A', P1 / o.col.A, null, 'MPa'],
     ['KL/r', lam, null, '', 1],
-    ['batas Euler π√(E/fy)', lamLim, null, '', 1],
-    ['A·fy (leleh penampang)', (o.col.A * o.fy) / 1e3, null, 'kN'],
+    [t('batas Euler π√(E/fy)', 'Euler limit π√(E/fy)'), lamLim, null, '', 1],
+    [t('A·fy (leleh penampang)', 'A·fy (section yield)'), (o.col.A * o.fy) / 1e3, null, 'kN'],
     ['P/Pcr', o.P / P1, null, '', 3],
   ]
-  const name = { x: 'sumbu x', y: 'sumbu y', min: 'sumbu terlemah' }
+  const name = { x: t('sumbu x', 'x-axis'), y: t('sumbu y', 'y-axis'), min: t('sumbu terlemah', 'weakest axis') }
   return (
     <>
-      <Readout rows={rows} first="Rumus" second="Matriks 24 el." />
+      <Readout rows={rows} first={t('Rumus', 'Formula')} second={t('Matriks 24 el.', 'Matrix 24 el.')} />
       <p style={{ fontSize: 13, margin: '8px 0 0' }}>
-        {o.P >= P1 ? <b style={{ color: 'var(--red, #b5452f)' }}>P ≥ Pcr: kolom tertekuk. </b> : <b>P &lt; Pcr: kolom lurus stabil. </b>}
-        {P1 / o.col.A > o.fy && 'σcr > fy — kolom pendek: leleh/tekuk inelastis lebih dulu (lihat tab Kurva Kolom).'}
+        {o.P >= P1 ? <b style={{ color: 'var(--red, #b5452f)' }}>{t('P ≥ Pcr: kolom tertekuk. ', 'P ≥ Pcr: column buckled. ')}</b> : <b>{t('P < Pcr: kolom lurus stabil. ', 'P < Pcr: straight column is stable. ')}</b>}
+        {P1 / o.col.A > o.fy && t('σcr > fy — kolom pendek: leleh/tekuk inelastis lebih dulu (lihat tab Kurva Kolom).', 'σcr > fy — short column: yielding/inelastic buckling comes first (see the Column Curve tab).')}
       </p>
       <table className="readout" style={{ marginTop: 8 }}>
         <tbody>
           {axes.map((x) => (
             <tr key={x.a}>
-              <th>Pcr terhadap {name[x.a]}</th>
+              <th>{t('Pcr terhadap', 'Pcr about')} {name[x.a]}</th>
               <td>
-                {fmt(x.P / 1e3, 1)} <small>kN</small> {x === gov && <small>← menentukan</small>}
+                {fmt(x.P / 1e3, 1)} <small>kN</small> {x === gov && <small>{t('← menentukan', '← governs')}</small>}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
       <small className="slider-hint" style={{ marginTop: 6 }}>
-        Kolom kanan: kolom dibagi 24 elemen balok (kekakuan lentur K dan kekakuan geometrik G), lalu diselesaikan eigen K·φ = P·G·φ.
+        {t('Kolom kanan: kolom dibagi 24 elemen balok (kekakuan lentur K dan kekakuan geometrik G), lalu diselesaikan eigen K·φ = P·G·φ.', 'Right column: the column is divided into 24 beam elements (flexural stiffness K and geometric stiffness G), then solved as the eigenproblem K·φ = P·G·φ.')}
       </small>
     </>
   )
@@ -577,17 +578,17 @@ function ImperfTable(o: {
   pts: Pt[]
 }) {
   const av = theoryAvailable(o.sup, o.e)
-  const t = imperfectTheory(o.sup, o.EI, o.L, o.P, o.e0, o.e)
+  const th = imperfectTheory(o.sup, o.EI, o.L, o.P, o.e0, o.e)
   const sw = southwell(o.pts)
-  const sTh = o.P / o.col.A + t.M / o.col.S
+  const sTh = o.P / o.col.A + th.M / o.col.S
   const sFE = o.P / o.col.A + o.imp.Mmax / o.col.S
   const rows: Row[] = [
-    ['α = P/Pcr', t.a, null, '', 3],
-    ['amplifikasi 1/(1−α)', t.amp, null, '', 3],
-    ['δ tambahan', av ? t.d : null, o.imp.dMax, 'mm', 2],
-    ['M maks', av ? t.M / 1e6 : null, o.imp.Mmax / 1e6, 'kN·m', 3],
-    ['σ maks = P/A + M/S', av ? sTh : null, sFE, 'MPa'],
-    ['P leleh pertama', o.PyTh !== null ? o.PyTh / 1e3 : null, o.PyFE / 1e3, 'kN'],
+    ['α = P/Pcr', th.a, null, '', 3],
+    [t('amplifikasi 1/(1−α)', 'amplification 1/(1−α)'), th.amp, null, '', 3],
+    [t('δ tambahan', 'additional δ'), av ? th.d : null, o.imp.dMax, 'mm', 2],
+    [t('M maks', 'M max'), av ? th.M / 1e6 : null, o.imp.Mmax / 1e6, 'kN·m', 3],
+    [t('σ maks = P/A + M/S', 'σ max = P/A + M/S'), av ? sTh : null, sFE, 'MPa'],
+    [t('P leleh pertama', 'P first yield'), o.PyTh !== null ? o.PyTh / 1e3 : null, o.PyFE / 1e3, 'kN'],
   ]
   const rows2: Row[] = [
     ['Pcr', o.Pcr / 1e3, sw ? sw.Pcr / 1e3 : null, 'kN'],
@@ -595,15 +596,15 @@ function ImperfTable(o: {
   ]
   return (
     <>
-      <Readout rows={rows} first="Rumus" second="Elemen hingga" />
+      <Readout rows={rows} first={t('Rumus', 'Formula')} second={t('Elemen hingga', 'Finite element')} />
       <div style={{ height: 10 }} />
-      <Readout rows={rows2} first="Masukan" second={`Southwell (${o.pts.length} titik)`} />
+      <Readout rows={rows2} first={t('Masukan', 'Input')} second={t(`Southwell (${o.pts.length} titik)`, `Southwell (${o.pts.length} points)`)} />
       <small className="slider-hint" style={{ marginTop: 6 }}>
         {o.sup === 'jepit-sendi' && o.e > 0
-          ? 'Jepit–sendi dengan eksentrisitas: tidak ada rumus tertutup sederhana, hanya elemen hingga. '
-          : 'Rumus: δ = e0·α/(1−α) + e·(sec(kLe/2) − 1), k = √(P/EI). '}
-        Southwell memperkirakan Pcr dari kemiringan garis δ terhadap δ/P — dipakai di laboratorium tanpa perlu membebani sampai runtuh.
-        {o.e > 0 && ' Dengan eksentrisitas, titik awal melengkung; gunakan titik di atas ±0,5Pcr.'}
+          ? t('Jepit–sendi dengan eksentrisitas: tidak ada rumus tertutup sederhana, hanya elemen hingga. ', 'Fixed–pinned with eccentricity: there is no simple closed-form formula, only finite elements. ')
+          : t('Rumus: δ = e0·α/(1−α) + e·(sec(kLe/2) − 1), k = √(P/EI). ', 'Formula: δ = e0·α/(1−α) + e·(sec(kLe/2) − 1), k = √(P/EI). ')}
+        {t('Southwell memperkirakan Pcr dari kemiringan garis δ terhadap δ/P — dipakai di laboratorium tanpa perlu membebani sampai runtuh.', 'Southwell estimates Pcr from the slope of the δ vs δ/P line — used in the laboratory without needing to load to failure.')}
+        {o.e > 0 && t(' Dengan eksentrisitas, titik awal melengkung; gunakan titik di atas ±0,5Pcr.', ' With eccentricity, the initial points are curved; use points above about 0.5Pcr.')}
       </small>
     </>
   )
@@ -615,34 +616,35 @@ function CurveTable(o: { K: number; L: number; col: Column; E: number; fy: numbe
   const lc = (lam / Math.PI) * Math.sqrt(o.fy / o.E)
   const eta = (lam * o.col.c) / (1000 * o.col.r)
   const rows: Row[] = [
-    ['K dipakai', o.K, null, '', 3],
+    [t('K dipakai', 'K used'), o.K, null, '', 3],
     ['KL/r', lam, null, '', 1],
     ['λc = (KL/r)/π·√(fy/E)', lc, null, '', 3],
     ['Fe = π²E/(KL/r)²', s.Fe, null, 'MPa'],
     ['Fcr', s.Fcr, null, 'MPa'],
     ['Fcr/fy', s.Fcr / o.fy, null, '', 3],
     ['Pn = Fcr·A', (s.Fcr * o.col.A) / 1e3, null, 'kN'],
-    ['φc·Pn (φc = 0,9)', (0.9 * s.Fcr * o.col.A) / 1e3, null, 'kN'],
+    [t('φc·Pn (φc = 0,9)', 'φc·Pn (φc = 0.9)'), (0.9 * s.Fcr * o.col.A) / 1e3, null, 'kN'],
     ['Pcr Euler = Fe·A', (s.Fe * o.col.A) / 1e3, null, 'kN'],
     ['Perry–Robertson (e0 = Le/1000)', (perry(lam, o.E, o.fy, eta) * o.col.A) / 1e3, null, 'kN'],
   ]
   return (
     <>
-      <Readout rows={rows} first="Nilai" second="" />
+      <Readout rows={rows} first={t('Nilai', 'Value')} second="" />
       <p style={{ fontSize: 13, margin: '8px 0 0' }}>
         {s.inelastic ? (
           <>
-            KL/r ≤ 4,71√(E/fy) = {fmt(sniLimit(o.E, o.fy), 1)}: <b>tekuk inelastis</b> — sebagian penampang sudah leleh (tegangan sisa), Euler terlalu optimis.
+            KL/r ≤ 4{t(',', '.')}71√(E/fy) = {fmt(sniLimit(o.E, o.fy), 1)}: <b>{t('tekuk inelastis', 'inelastic buckling')}</b>{' '}
+            {t('— sebagian penampang sudah leleh (tegangan sisa), Euler terlalu optimis.', '— part of the section has already yielded (residual stress); Euler is too optimistic.')}
           </>
         ) : (
           <>
-            KL/r &gt; {fmt(sniLimit(o.E, o.fy), 1)}: <b>tekuk elastis</b>, Fcr = 0,877·Fe (reduksi untuk lengkung awal ≈ L/1500).
+            KL/r &gt; {fmt(sniLimit(o.E, o.fy), 1)}: <b>{t('tekuk elastis', 'elastic buckling')}</b>, Fcr = {t('0,877', '0.877')}·Fe {t('(reduksi untuk lengkung awal ≈ L/1500).', '(reduction for initial curvature ≈ L/1500).')}
           </>
         )}{' '}
-        {lam > 200 && <b style={{ color: '#b5452f' }}>KL/r &gt; 200: melebihi batas kelangsingan yang disarankan.</b>}
+        {lam > 200 && <b style={{ color: '#b5452f' }}>{t('KL/r > 200: melebihi batas kelangsingan yang disarankan.', 'KL/r > 200: exceeds the recommended slenderness limit.')}</b>}
       </p>
       <small className="slider-hint" style={{ marginTop: 6 }}>
-        Tanpa tekuk lokal (penampang dianggap tidak langsing) dan tanpa tekuk torsi/lentur-torsi — untuk siku dan kanal nilai sebenarnya bisa lebih kecil.
+        {t('Tanpa tekuk lokal (penampang dianggap tidak langsing) dan tanpa tekuk torsi/lentur-torsi — untuk siku dan kanal nilai sebenarnya bisa lebih kecil.', 'Without local buckling (section assumed non-slender) and without torsional/flexural-torsional buckling — for angles and channels the actual value may be smaller.')}
       </small>
     </>
   )
@@ -652,26 +654,25 @@ function ElasticaTable(o: { sup: Support; r: number; k: number; ela: { d: number
   if (o.r <= 1)
     return (
       <p style={{ fontSize: 13, margin: 0 }}>
-        P/Pcr = {fmt(o.r, 3)} ≤ 1: kolom lurus adalah satu-satunya keseimbangan. Naikkan beban di atas Pcr untuk melihat cabang pasca-tekuk.
+        P/Pcr = {fmt(o.r, 3)} {t('≤ 1: kolom lurus adalah satu-satunya keseimbangan. Naikkan beban di atas Pcr untuk melihat cabang pasca-tekuk.', '≤ 1: the straight column is the only equilibrium. Raise the load above Pcr to see the post-buckling branch.')}
       </p>
     )
-  const t = elasticaTheory(o.sup, o.k)
+  const th = elasticaTheory(o.sup, o.k)
   const rows: Row[] = [
     ['P/Pcr', o.r, o.ela?.ratio ?? null, '', 4],
     ['P', (o.r * o.Pcr) / 1e3, null, 'kN'],
     ['k = sin(α/2)', o.k, null, '', 4],
-    ['α kemiringan maks', (t.alpha * 180) / Math.PI, null, '°'],
-    ['δ / L', t.d, o.ela?.d ?? null, '', 4],
-    ['δ', t.d * o.L, o.ela ? o.ela.d * o.L : null, 'mm', 0],
-    ['Δ / L (perpendekan)', t.short, o.ela?.short ?? null, '', 4],
+    [t('α kemiringan maks', 'α max slope'), (th.alpha * 180) / Math.PI, null, '°'],
+    ['δ / L', th.d, o.ela?.d ?? null, '', 4],
+    ['δ', th.d * o.L, o.ela ? o.ela.d * o.L : null, 'mm', 0],
+    [t('Δ / L (perpendekan)', 'Δ / L (shortening)'), th.short, o.ela?.short ?? null, '', 4],
   ]
-  if (o.sup !== 'jepit-bebas') rows.push(['ujung atas lateral', 0, o.ela ? o.ela.tipX * o.L : null, 'mm', 2])
+  if (o.sup !== 'jepit-bebas') rows.push([t('ujung atas lateral', 'top end lateral'), 0, o.ela ? o.ela.tipX * o.L : null, 'mm', 2])
   return (
     <>
-      <Readout rows={rows} first="Eliptik" second="RK4 600 langkah" />
+      <Readout rows={rows} first={t('Eliptik', 'Elliptic')} second={t('RK4 600 langkah', 'RK4 600 steps')} />
       <small className="slider-hint" style={{ marginTop: 6 }}>
-        Kolom kanan: persamaan EI·θ″ + P·sin θ = 0 diintegrasikan sepanjang busur dari dasar. Teori linear (Euler) hanya tahu P = Pcr dengan lendutan sembarang;
-        elastica menunjukkan beban naik sangat sedikit: δ = 0,1L hanya butuh ≈ 1,03·Pcr.
+        {t('Kolom kanan: persamaan EI·θ″ + P·sin θ = 0 diintegrasikan sepanjang busur dari dasar. Teori linear (Euler) hanya tahu P = Pcr dengan lendutan sembarang; elastica menunjukkan beban naik sangat sedikit: δ = 0,1L hanya butuh ≈ 1,03·Pcr.', 'Right column: the equation EI·θ″ + P·sin θ = 0 is integrated along the arc from the base. Linear (Euler) theory only knows P = Pcr with arbitrary deflection; the elastica shows the load rising very little: δ = 0.1L needs only ≈ 1.03·Pcr.')}
       </small>
     </>
   )
@@ -685,92 +686,93 @@ function Notes({ setup, sup }: { setup: Setup; sup: Support }) {
   if (setup === 'euler') {
     concept.push(
       <>
-        <b>Beban kritis Euler</b> Pcr = π²EI/(KL)²: beban terkecil di mana kolom lurus sempurna punya keseimbangan lain (melengkung). Bergantung pada
-        kekakuan lentur EI dan panjang, <i>tidak</i> pada kekuatan bahan.
+        <b>{t('Beban kritis Euler', 'Euler critical load')}</b>{' '}
+        {t('Pcr = π²EI/(KL)²: beban terkecil di mana kolom lurus sempurna punya keseimbangan lain (melengkung). Bergantung pada kekakuan lentur EI dan panjang,', 'Pcr = π²EI/(KL)²: the smallest load at which a perfectly straight column has another (curved) equilibrium. It depends on flexural stiffness EI and length,')}{' '}
+        <i>{t('tidak', 'not')}</i> {t('pada kekuatan bahan.', 'on material strength.')}
       </>,
       <>
-        <b>Panjang efektif</b> Le = K·L adalah jarak antara dua titik momen nol (titik belok) pada bentuk tekuk — setengah gelombang sinus yang setara
-        kolom sendi–sendi. Jepit–bebas: K = 2 (bayangan cermin), jepit–jepit: K = 0,5.
+        <b>{t('Panjang efektif', 'Effective length')}</b>{' '}
+        {t('Le = K·L adalah jarak antara dua titik momen nol (titik belok) pada bentuk tekuk — setengah gelombang sinus yang setara kolom sendi–sendi. Jepit–bebas: K = 2 (bayangan cermin), jepit–jepit: K = 0,5.', 'Le = K·L is the distance between two zero-moment points (inflection points) on the buckled shape — a half sine wave equivalent to a pinned–pinned column. Fixed–free: K = 2 (mirror image), fixed–fixed: K = 0.5.')}
       </>,
       <>
-        <b>Mode tinggi</b> Pcr,n = (βnL)²EI/L²: mode 2 sendi–sendi butuh 4× beban. Mode tinggi hanya muncul bila mode rendah dicegah, mis. pengaku lateral di
-        tengah bentang.
+        <b>{t('Mode tinggi', 'Higher modes')}</b>{' '}
+        {t('Pcr,n = (βnL)²EI/L²: mode 2 sendi–sendi butuh 4× beban. Mode tinggi hanya muncul bila mode rendah dicegah, mis. pengaku lateral di tengah bentang.', 'Pcr,n = (βnL)²EI/L²: mode 2 of a pinned–pinned column needs 4× the load. Higher modes appear only if lower modes are prevented, e.g. a lateral brace at mid-span.')}
       </>,
       <>
-        <b>Sumbu terlemah:</b> kolom menekuk terhadap sumbu dengan I terkecil (r terkecil). WF menekuk ke arah sayap (sumbu y); siku menekuk terhadap
-        sumbu utama miring v.
+        <b>{t('Sumbu terlemah:', 'Weakest axis:')}</b>{' '}
+        {t('kolom menekuk terhadap sumbu dengan I terkecil (r terkecil). WF menekuk ke arah sayap (sumbu y); siku menekuk terhadap sumbu utama miring v.', 'the column buckles about the axis with the smallest I (smallest r). A WF buckles toward the flanges (y-axis); an angle buckles about the inclined principal axis v.')}
       </>,
     )
-    tryThis.push('Tekan "P = 1,1·Pcr": kolom tiba-tiba melengkung (merah). Turunkan sedikit di bawah Pcr: lurus lagi.')
-    tryThis.push('Gandakan L: Pcr turun menjadi ¼. Lihat titik pada grafik bergeser sepanjang hiperbola.')
-    tryThis.push('Bandingkan 4 tumpuan pada L sama: jepit–jepit 16× lebih kuat dari jepit–bebas.')
-    tryThis.push('Pilih Mode 2 pada sendi–sendi: titik belok di tengah — itulah yang terjadi bila tengah kolom ditahan lateral.')
-    tryThis.push('Pilih Siku L: sumbu tekuk miring 45°, Pcr terlemah jauh di bawah Pcr terhadap sumbu x atau y.')
+    tryThis.push(t('Tekan "P = 1,1·Pcr": kolom tiba-tiba melengkung (merah). Turunkan sedikit di bawah Pcr: lurus lagi.', 'Press "P = 1.1·Pcr": the column suddenly bows (red). Lower it slightly below Pcr: straight again.'))
+    tryThis.push(t('Gandakan L: Pcr turun menjadi ¼. Lihat titik pada grafik bergeser sepanjang hiperbola.', 'Double L: Pcr drops to ¼. Watch the point on the graph move along the hyperbola.'))
+    tryThis.push(t('Bandingkan 4 tumpuan pada L sama: jepit–jepit 16× lebih kuat dari jepit–bebas.', 'Compare the 4 supports at the same L: fixed–fixed is 16× stronger than fixed–free.'))
+    tryThis.push(t('Pilih Mode 2 pada sendi–sendi: titik belok di tengah — itulah yang terjadi bila tengah kolom ditahan lateral.', 'Choose Mode 2 on pinned–pinned: an inflection point at mid-height — this is what happens when the middle of the column is laterally restrained.'))
+    tryThis.push(t('Pilih Siku L: sumbu tekuk miring 45°, Pcr terlemah jauh di bawah Pcr terhadap sumbu x atau y.', 'Choose Angle L: the buckling axis is inclined at 45°, and the weakest Pcr is far below Pcr about the x or y axis.'))
   } else if (setup === 'imperfeksi') {
     concept.push(
       <>
-        <b>Kolom nyata tidak lurus.</b> Lengkung awal e0 diperbesar dengan faktor 1/(1 − P/Pcr): lendutan tumbuh sejak beban kecil dan tak terhingga di Pcr.
-        Tidak ada "titik tekuk" yang tajam.
+        <b>{t('Kolom nyata tidak lurus.', 'Real columns are not straight.')}</b>{' '}
+        {t('Lengkung awal e0 diperbesar dengan faktor 1/(1 − P/Pcr): lendutan tumbuh sejak beban kecil dan tak terhingga di Pcr. Tidak ada "titik tekuk" yang tajam.', 'The initial curvature e0 is amplified by the factor 1/(1 − P/Pcr): deflection grows from small loads and becomes infinite at Pcr. There is no sharp "buckling point".')}
       </>,
       <>
-        <b>Momen orde kedua</b> M = P·(e + δ) (efek P-δ) menambah tegangan lentur. Kolom gagal ketika serat terluar leleh — di bawah Pcr. Inilah dasar
-        rumus Perry–Robertson dan faktor pembesaran momen (B1) di SNI 1729.
+        <b>{t('Momen orde kedua', 'Second-order moment')}</b>{' '}
+        {t('M = P·(e + δ) (efek P-δ) menambah tegangan lentur. Kolom gagal ketika serat terluar leleh — di bawah Pcr. Inilah dasar rumus Perry–Robertson dan faktor pembesaran momen (B1) di SNI 1729.', 'M = P·(e + δ) (P-δ effect) adds bending stress. The column fails when the outer fibre yields — below Pcr. This is the basis of the Perry–Robertson formula and the moment magnification factor (B1) in SNI 1729.')}
       </>,
       <>
-        <b>Plot Southwell:</b> δ = Pcr·(δ/P) − e0 adalah garis lurus. Dari beberapa titik uji di bawah Pcr, kemiringan memberi Pcr dan titik potong memberi
-        e0 — metode klasik laboratorium.
+        <b>{t('Plot Southwell:', 'Southwell plot:')}</b>{' '}
+        {t('δ = Pcr·(δ/P) − e0 adalah garis lurus. Dari beberapa titik uji di bawah Pcr, kemiringan memberi Pcr dan titik potong memberi e0 — metode klasik laboratorium.', 'δ = Pcr·(δ/P) − e0 is a straight line. From several test points below Pcr, the slope gives Pcr and the intercept gives e0 — the classic laboratory method.')}
       </>,
       <>
-        <b>Eksentrisitas beban</b> e menghasilkan rumus secant: δ = e(sec(kLe/2) − 1). Pada jepit–jepit momen eksentris dipikul tumpuan sehingga kolom tetap
-        lurus.
+        <b>{t('Eksentrisitas beban', 'Load eccentricity')}</b>{' '}
+        {t('e menghasilkan rumus secant: δ = e(sec(kLe/2) − 1). Pada jepit–jepit momen eksentris dipikul tumpuan sehingga kolom tetap lurus.', 'e gives the secant formula: δ = e(sec(kLe/2) − 1). For fixed–fixed, the eccentric moment is carried by the supports so the column stays straight.')}
       </>,
     )
-    tryThis.push('Tekan "Uji tekan" dengan e0 = L/1000: titik hijau di Southwell membentuk garis, kemiringannya ≈ Pcr.')
-    tryThis.push('Perbesar e0 sepuluh kali: Pcr Southwell tetap sama, tetapi beban leleh pertama turun banyak.')
-    tryThis.push('Set e0 = 0 dan e = 0: tidak ada lendutan sama sekali sampai Pcr (kolom sempurna).')
-    tryThis.push('Pilih jepit–jepit, beri e besar: lendutan tetap nol — tumpuan jepit menahan momen eksentris.')
+    tryThis.push(t('Tekan "Uji tekan" dengan e0 = L/1000: titik hijau di Southwell membentuk garis, kemiringannya ≈ Pcr.', 'Press "Compression test" with e0 = L/1000: the green points on the Southwell plot form a line whose slope ≈ Pcr.'))
+    tryThis.push(t('Perbesar e0 sepuluh kali: Pcr Southwell tetap sama, tetapi beban leleh pertama turun banyak.', 'Increase e0 tenfold: the Southwell Pcr stays the same, but the first-yield load drops considerably.'))
+    tryThis.push(t('Set e0 = 0 dan e = 0: tidak ada lendutan sama sekali sampai Pcr (kolom sempurna).', 'Set e0 = 0 and e = 0: no deflection at all up to Pcr (perfect column).'))
+    tryThis.push(t('Pilih jepit–jepit, beri e besar: lendutan tetap nol — tumpuan jepit menahan momen eksentris.', 'Choose fixed–fixed and give a large e: deflection stays zero — the fixed supports resist the eccentric moment.'))
   } else if (setup === 'kurva') {
     concept.push(
       <>
-        <b>Kurva kolom</b> menggabungkan dua batas: leleh penampang (kolom pendek, σ = fy) dan tekuk Euler (kolom langsing, σ = π²E/(KL/r)²). Di antaranya
-        terjadi tekuk inelastis.
+        <b>{t('Kurva kolom', 'The column curve')}</b>{' '}
+        {t('menggabungkan dua batas: leleh penampang (kolom pendek, σ = fy) dan tekuk Euler (kolom langsing, σ = π²E/(KL/r)²). Di antaranya terjadi tekuk inelastis.', 'combines two limits: section yield (short column, σ = fy) and Euler buckling (slender column, σ = π²E/(KL/r)²). In between, inelastic buckling occurs.')}
       </>,
       <>
-        <b>SNI 1729:2020 (AISC 360) E3:</b> Fcr = 0,658^(fy/Fe)·fy untuk KL/r ≤ 4,71√(E/fy); Fcr = 0,877·Fe untuk kolom langsing. Faktor 0,877 menampung
-        lengkung awal L/1500; bagian inelastis menampung tegangan sisa pengelasan/pencanaian.
+        <b>SNI 1729:2020 (AISC 360) E3:</b>{' '}
+        {t('Fcr = 0,658^(fy/Fe)·fy untuk KL/r ≤ 4,71√(E/fy); Fcr = 0,877·Fe untuk kolom langsing. Faktor 0,877 menampung lengkung awal L/1500; bagian inelastis menampung tegangan sisa pengelasan/pencanaian.', 'Fcr = 0.658^(fy/Fe)·fy for KL/r ≤ 4.71√(E/fy); Fcr = 0.877·Fe for slender columns. The 0.877 factor accounts for an initial curvature of L/1500; the inelastic part accounts for residual stresses from welding/rolling.')}
       </>,
       <>
-        <b>Perry–Robertson:</b> kolom sendi dengan lengkung awal e0 dianggap gagal saat serat terluar leleh: (fy − σ)(σe − σ) = η·σ·σe. Dasar kurva kolom
-        Eropa.
+        <b>Perry–Robertson:</b>{' '}
+        {t('kolom sendi dengan lengkung awal e0 dianggap gagal saat serat terluar leleh: (fy − σ)(σe − σ) = η·σ·σe. Dasar kurva kolom Eropa.', 'a pinned column with initial curvature e0 is assumed to fail when the outer fibre yields: (fy − σ)(σe − σ) = η·σ·σe. The basis of the European column curves.')}
       </>,
     )
-    tryThis.push('Perpendek L sampai KL/r < 20: Fcr hampir = fy, Euler tidak lagi berlaku (garis putus-putus di atas fy).')
-    tryThis.push('Naikkan fy dari 250 ke 410 MPa: kolom pendek makin kuat, kolom langsing tidak berubah (E sama).')
-    tryThis.push('Pilih jepit–jepit lalu centang "K rekomendasi": K naik 0,5 → 0,65, kuat tekan turun.')
+    tryThis.push(t('Perpendek L sampai KL/r < 20: Fcr hampir = fy, Euler tidak lagi berlaku (garis putus-putus di atas fy).', 'Shorten L until KL/r < 20: Fcr is almost = fy, and Euler no longer applies (dashed line above fy).'))
+    tryThis.push(t('Naikkan fy dari 250 ke 410 MPa: kolom pendek makin kuat, kolom langsing tidak berubah (E sama).', 'Raise fy from 250 to 410 MPa: short columns get stronger, slender columns do not change (same E).'))
+    tryThis.push(t('Pilih jepit–jepit lalu centang "K rekomendasi": K naik 0,5 → 0,65, kuat tekan turun.', 'Choose fixed–fixed then tick "recommended K": K rises 0.5 → 0.65, and compressive strength drops.'))
   } else {
     concept.push(
       <>
-        <b>Elastica</b> adalah bentuk lendutan besar batang elastis: EI·θ″ + P·sin θ = 0. Teori linear (sin θ ≈ θ) hanya menghasilkan nilai eigen Pcr;
-        elastica memberi hubungan beban–lendutan setelah tekuk.
+        <b>Elastica</b>{' '}
+        {t('adalah bentuk lendutan besar batang elastis: EI·θ″ + P·sin θ = 0. Teori linear (sin θ ≈ θ) hanya menghasilkan nilai eigen Pcr; elastica memberi hubungan beban–lendutan setelah tekuk.', 'is the large-deflection shape of an elastic bar: EI·θ″ + P·sin θ = 0. Linear theory (sin θ ≈ θ) yields only the eigenvalue Pcr; the elastica gives the load–deflection relation after buckling.')}
       </>,
       <>
-        <b>Kekakuan pasca-tekuk kecil:</b> P/Pcr = (2K(k)/π)² dengan K integral eliptik lengkap. Lendutan 10% panjang kolom hanya butuh +3% beban — kolom
-        sudah praktis runtuh walau secara elastis masih stabil.
+        <b>{t('Kekakuan pasca-tekuk kecil:', 'Small post-buckling stiffness:')}</b>{' '}
+        {t('P/Pcr = (2K(k)/π)² dengan K integral eliptik lengkap. Lendutan 10% panjang kolom hanya butuh +3% beban — kolom sudah praktis runtuh walau secara elastis masih stabil.', 'P/Pcr = (2K(k)/π)² with K the complete elliptic integral. A deflection of 10% of the column length needs only +3% load — the column has practically collapsed even though it is still elastically stable.')}
       </>,
       <>
-        <b>Analogi panjang efektif eksak:</b> jepit–bebas = separuh kolom sendi–sendi 2L, jepit–jepit = empat seperempat gelombang. Jepit–sendi tidak
-        tersusun dari seperempat gelombang, sehingga tidak ditampilkan.
+        <b>{t('Analogi panjang efektif eksak:', 'Exact effective-length analogy:')}</b>{' '}
+        {t('jepit–bebas = separuh kolom sendi–sendi 2L, jepit–jepit = empat seperempat gelombang. Jepit–sendi tidak tersusun dari seperempat gelombang, sehingga tidak ditampilkan.', 'fixed–free = half of a pinned–pinned column of 2L, fixed–fixed = four quarter-waves. Fixed–pinned is not made up of quarter-waves, so it is not shown.')}
       </>,
     )
-    tryThis.push('Tekan "α = 130,7°" pada sendi–sendi: kedua ujung kolom bertemu (perpendekan = L).')
-    tryThis.push('Naikkan P/Pcr ke 2,5: kolom sendi–sendi membentuk simpul (ujung saling bersilangan).')
-    tryThis.push('Pilih jepit–bebas: lendutan ujung 2× kolom sendi–sendi pada P/Pcr yang sama.')
+    tryThis.push(t('Tekan "α = 130,7°" pada sendi–sendi: kedua ujung kolom bertemu (perpendekan = L).', 'Press "α = 130.7°" on pinned–pinned: both column ends meet (shortening = L).'))
+    tryThis.push(t('Naikkan P/Pcr ke 2,5: kolom sendi–sendi membentuk simpul (ujung saling bersilangan).', 'Raise P/Pcr to 2.5: the pinned–pinned column forms a loop (the ends cross each other).'))
+    tryThis.push(t('Pilih jepit–bebas: lendutan ujung 2× kolom sendi–sendi pada P/Pcr yang sama.', 'Choose fixed–free: the tip deflection is 2× that of the pinned–pinned column at the same P/Pcr.'))
   }
-  if (sup === 'jepit-sendi' && setup === 'euler') tryThis.push('Jepit–sendi: K = 0,699 dari akar tan(βL) = βL = 4,4934 — bukan 0,7 bulat.')
+  if (sup === 'jepit-sendi' && setup === 'euler') tryThis.push(t('Jepit–sendi: K = 0,699 dari akar tan(βL) = βL = 4,4934 — bukan 0,7 bulat.', 'Fixed–pinned: K = 0.699 from the root of tan(βL) = βL = 4.4934 — not a round 0.7.'))
   return (
     <div className="notes">
       <div className="card">
-        <h3>Catatan konsep</h3>
+        <h3>{t('Catatan konsep', 'Concept notes')}</h3>
         <ul>
           {concept.map((c, i) => (
             <li key={i}>{c}</li>
@@ -778,7 +780,7 @@ function Notes({ setup, sup }: { setup: Setup; sup: Support }) {
         </ul>
       </div>
       <div className="card">
-        <h3>Coba ini</h3>
+        <h3>{t('Coba ini', 'Try this')}</h3>
         <ol>
           {tryThis.map((c, i) => (
             <li key={i}>{c}</li>

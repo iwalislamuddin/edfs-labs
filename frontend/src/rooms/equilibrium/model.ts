@@ -1,9 +1,10 @@
 // Model Room Equilibrium: tab, rentang parameter, query URL.
+import { t } from '../../i18n'
 export type Tab = 'resultan' | 'tuas' | 'katrol'
 export const TABS: { id: Tab; label: string; hint: string }[] = [
-  { id: 'resultan', label: 'Resultan Gaya', hint: 'sistem gaya bidang: resultan, poligon gaya, momen, gaya penyeimbang' },
-  { id: 'tuas', label: 'Tuas & Momen', hint: 'batang dengan tumpuan: momen, reaksi, keseimbangan' },
-  { id: 'katrol', label: 'Katrol', hint: 'mesin Atwood dan takal (keuntungan mekanik)' },
+  { id: 'resultan', label: t('Resultan Gaya', 'Force Resultant'), hint: t('sistem gaya bidang: resultan, poligon gaya, momen, gaya penyeimbang', 'plane force system: resultant, force polygon, moment, balancing force') },
+  { id: 'tuas', label: t('Tuas & Momen', 'Levers & Moments'), hint: t('batang dengan tumpuan: momen, reaksi, keseimbangan', 'bar on a fulcrum: moment, reaction, equilibrium') },
+  { id: 'katrol', label: t('Katrol', 'Pulleys'), hint: t('mesin Atwood dan takal (keuntungan mekanik)', 'Atwood machine and block and tackle (mechanical advantage)') },
 ]
 export type Sys = 'atwood' | 'takal'
 
