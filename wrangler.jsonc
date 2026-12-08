@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers (static assets) — EDFS Labs
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edfs-labs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./frontend/dist"
+    // Routing memakai URL hash (#/<room>), jadi tidak perlu fallback SPA.
+  },
+  "routes": [
+    { "pattern": "labs.edifisia.com", "custom_domain": true }
+  ]
+}
