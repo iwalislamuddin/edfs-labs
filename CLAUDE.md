@@ -45,7 +45,7 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 | `draw.ts` | pegas, dashpot, arsir, panah, dimensi | umum |
 | `theme.ts` | token warna | umum |
 
-Di luar `lab/`: `i18n.ts` (`t`, `lang`, `setLang`) dipakai semua Room; `fmt()` di `chart.ts` memakai koma (ID) / titik (EN).
+Di luar `lab/`: `analytics.ts` (GA4 `G-0PKEJMNY18`, properti sama dengan homepage; hanya build produksi; page_view manual per Room tanpa query); `i18n.ts` (`t`, `lang`, `setLang`) dipakai semua Room; `fmt()` di `chart.ts` memakai koma (ID) / titik (EN).
 
 ## Daftar Room (status lengkap di `NOTES.md` masing-masing)
 | Slug | Room | Tab / setup |
