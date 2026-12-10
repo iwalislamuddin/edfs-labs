@@ -91,5 +91,6 @@ Di luar `lab/`: `analytics.ts` (GA4 `G-0PKEJMNY18`, properti sama dengan homepag
 - Saat gating dibuat: Room non-guest untuk Guest tampil di Lobby dengan penanda kunci + ajakan login.
 
 ## Terbuka (lintas Room)
-- Belum: Room lain (semua Room di katalog sudah live), deploy Cloudflare + SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3).
+- **Live** di https://labs.edifisia.com (Cloudflare Workers static assets, sejak 2026-12-10, GA4 aktif). Deploy manual: `npx -y wrangler@4 deploy` dari root setelah build — langkah & rollback di `docs/DEPLOY.md`.
+- Belum: Room lain (semua Room di katalog sudah live), SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3), deploy otomatis dari GitHub (opsional).
 - **Repo GitHub berstatus Publik (keputusan final)**; lisensi tetap proprietary/UNLICENSED (kode terlihat, bukan open source). Jangan commit rahasia/kunci/data pribadi.
