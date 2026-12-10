@@ -19,6 +19,7 @@ const ROOMS: Record<string, React.LazyExoticComponent<React.ComponentType<{ quer
   earthquake: lazy(() => import('./rooms/earthquake/EarthquakeRoom')),
   machine: lazy(() => import('./rooms/machine/MachineRoom')),
   resonance: lazy(() => import('./rooms/resonance/ResonanceRoom')),
+  sloshing: lazy(() => import('./rooms/sloshing/SloshingRoom')),
   hydrostatic: lazy(() => import('./rooms/hydrostatic/HydrostaticRoom')),
   buoyancy: lazy(() => import('./rooms/buoyancy/BuoyancyRoom')),
   'pipe-flow': lazy(() => import('./rooms/pipe-flow/PipeFlowRoom')),

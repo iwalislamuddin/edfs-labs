@@ -16,6 +16,7 @@ export const roomEn: Record<string, string> = {
   'shear-building': '2–5 storey shear frame: mode shapes, effective mass, soft storey, ground-motion resonance.',
   earthquake: 'Synthetic ground motion, point-by-point response spectrum vs SNI 1726, base isolation.',
   machine: 'Rotating and reciprocating machines on a soil block or concrete table: start/stop through resonance.',
+  sloshing: 'Water sloshing in a shaken tank: sloshing modes, tanks in earthquakes (impulsive & convective), a rooftop pool as a tuned liquid damper.',
   structure: 'Beams, frames, gables, trusses: reactions, N-V-M diagrams, deflection.',
   equilibrium: 'Resultant and force polygon, moments, levers, Atwood pulley and block-and-tackle.',
   'influence-line': 'Moving loads, influence lines for beams & trusses, Müller–Breslau, T-truck and lane load.',

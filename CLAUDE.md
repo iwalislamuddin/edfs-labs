@@ -58,6 +58,7 @@ Di luar `lab/`: `auth.ts` (SSO Edifisia: `@supabase/ssr` dimuat malas, cookie `.
 | `shear-building` | Shear Building | Getaran Bebas / Gerak Tanah Harmonik |
 | `earthquake` | Earthquake | Spektrum Respons / Isolasi Dasar |
 | `machine` | Machine Foundation | Mesin Rotasi / Torak × blok tanah / meja |
+| `sloshing` | Sloshing | Tangki Digetarkan / Tangki saat Gempa / Kolam di Atap Gedung |
 | `section` | Section | Properti / Tegangan Normal / Tegangan Geser |
 | `buckling` | Buckling | Euler / Imperfeksi / Kurva Kolom / Elastica |
 | `tensile-test` | Tensile Test | Uji Tarik / Bongkar-Muat / Bandingkan / Beton |
