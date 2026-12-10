@@ -84,14 +84,13 @@ Di luar `lab/`: `auth.ts` (SSO Edifisia: `@supabase/ssr` dimuat malas, cookie `.
 - Lobby & navigasi: `ui/Lobby.tsx`, `App.tsx`, `catalog.ts`. Kontrol: `ui/controls.tsx`. Gaya: `styles.css` + `lab/theme.ts`.
 - Tidak perlu membaca kode fisika Room untuk pekerjaan UI kecuali menyentuh panel kontrol Room itu.
 
-## Akses pengguna (keputusan, belum ditegakkan — menunggu login Supabase)
-- **Guest** (tanpa login): sebagian Room — flag `guest: true` di `catalog.ts`, 2 Room per Zone:
-  Spring, Resonance · Structure Model, Equilibrium · Element, Section · Hydrostatic, Pipe Flow · Soil Stress, Mohr–Coulomb.
-- **Free** : semua Room. **Premium**: sama dengan Free (pembeda nanti: Worksheet dsb.).
-- Saat gating dibuat: Room non-guest untuk Guest tampil di Lobby dengan penanda kunci + ajakan login.
+## Akses pengguna (keputusan final 2026-12-10)
+- **Labs terbuka untuk siapa saja tanpa login** — semua Room, semua setup. Tidak ada gating Guest
+  (keputusan lama "2 Room per Zone untuk Guest" dibatalkan; flag `guest` sudah dihapus dari `catalog.ts`).
+- Login (SSO) opsional: hanya untuk fitur akun nanti (simpan eksperimen, Worksheet/Premium).
 
 ## Terbuka (lintas Room)
 - **Live** di https://labs.edifisia.com (Cloudflare Workers static assets, sejak 2026-12-10, GA4 aktif). Deploy manual: `npx -y wrangler@4 deploy` dari root setelah build — langkah & rollback di `docs/DEPLOY.md`.
-- SSO Supabase terpasang (indikator akun + Masuk/Keluar), **gating Guest belum ditegakkan** — pakai `useAccount().tier` saat dibuat.
-- Belum: Room lain (semua Room di katalog sudah live), gating akses Guest, Worksheet/Premium (KONSEP.md, Fase 1–3), deploy otomatis dari GitHub (opsional).
+- SSO Supabase terpasang (indikator akun + Masuk/Keluar, opsional). `useAccount().tier` untuk fitur Premium nanti — **bukan** untuk mengunci Room.
+- Belum: Room lain (semua Room di katalog sudah live), Worksheet/Premium (KONSEP.md, Fase 1–3), deploy otomatis dari GitHub (opsional).
 - **Repo GitHub berstatus Publik (keputusan final)**; lisensi tetap proprietary/UNLICENSED (kode terlihat, bukan open source). Jangan commit rahasia/kunci/data pribadi.

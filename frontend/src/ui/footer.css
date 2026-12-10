@@ -1,0 +1,6 @@
+/* Footer Lobby: "Powered by Edifisia" (logo dari edifisia-platform/web/public/logo.png). */
+.foot.powered { display: flex; justify-content: center; }
+.foot.powered a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--mute);
+  font-size: 13px; font-weight: 600; transition: color .15s; }
+.foot.powered a:hover { color: var(--ink); }
+.foot.powered img { height: 44px; width: auto; display: block; }

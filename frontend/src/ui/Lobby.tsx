@@ -1,6 +1,7 @@
 import { zones } from '../catalog'
-import { t } from '../i18n'
+import { lang, t } from '../i18n'
 import { RoomIcon } from './roomIcons'
+import './footer.css'
 
 export default function Lobby() {
   return (
@@ -43,8 +44,11 @@ export default function Lobby() {
           </div>
         </section>
       ))}
-      <footer className="foot">
-        © PT Dunia Teknik Sipil Engineering (Edifisia) · {t('Prototipe', 'Prototype')} v0.1
+      <footer className="foot powered">
+        <a href={lang === 'en' ? 'https://edifisia.com/en' : 'https://edifisia.com'} target="_blank" rel="noopener">
+          <span>Powered by</span>
+          <img src="/edifisia-logo.png" alt="Edifisia" width="1080" height="873" />
+        </a>
       </footer>
     </div>
   )
