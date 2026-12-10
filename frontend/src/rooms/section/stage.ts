@@ -460,7 +460,7 @@ function drawShear(ctx: Ctx, w: number, h: number, st: StageState): Layout {
   for (const pt of prof) ctx.lineTo(x0 + sgn * pt.tau * ts, Y(v, pt.y))
   ctx.lineTo(x0, Y(v, prof[prof.length - 1].y))
   ctx.closePath()
-  ctx.fillStyle = 'rgba(86,100,73,0.22)'
+  ctx.fillStyle = 'rgba(15,82,87,0.22)'
   ctx.fill()
   ctx.strokeStyle = COL.shear
   ctx.lineWidth = 2

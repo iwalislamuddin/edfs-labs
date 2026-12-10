@@ -33,7 +33,7 @@ export function fsColor(v: number) {
   if (v < 1.3) return '#ed8d3b'
   if (v < 1.5) return '#e6cf5c'
   if (v < 2) return '#9bbf73'
-  return '#566449'
+  return '#0f5257'
 }
 
 export function drawStage(ctx: Ctx, w: number, h: number, i: In) {
@@ -78,7 +78,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, i: In) {
     rr.slices.forEach((q, k) => {
       const yb = shown.yc - Math.sqrt(Math.max(0, cir.R ** 2 - (q.x - shown.xc) ** 2))
       const yt = ground(s, q.x)
-      ctx.fillStyle = k % 2 ? 'rgba(86,100,73,0.20)' : 'rgba(86,100,73,0.34)'
+      ctx.fillStyle = k % 2 ? 'rgba(15,82,87,0.20)' : 'rgba(15,82,87,0.34)'
       ctx.fillRect(X(q.x - q.b / 2), Y(yt), q.b * sc, (yt - yb) * sc)
     })
     // busur

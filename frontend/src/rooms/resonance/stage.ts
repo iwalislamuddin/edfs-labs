@@ -84,7 +84,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput) {
     ctx.lineTo(w + 10, gy + 13)
     ctx.stroke()
     // garis-garis pada meja supaya geraknya terlihat
-    ctx.strokeStyle = '#c9c4b5'
+    ctx.strokeStyle = '#c3d3d3'
     ctx.lineWidth = 1
     ctx.beginPath()
     for (let x = ((dx % 24) + 24) % 24; x < w; x += 24) {

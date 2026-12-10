@@ -15,7 +15,7 @@ const WINDOW = 10
 const H = 1 / 2000
 const SAMPLE_DT = 1 / 120
 const STEADY_TOL = 0.003
-const FLOOR_COLORS = ['#c9c4b5', '#a9b49c', '#8a9a7a', '#6c7e5d']
+const FLOOR_COLORS = ['#c3d3d3', '#94b9bb', '#5f9c9f', '#2e7a7e']
 
 interface Readout {
   t: number

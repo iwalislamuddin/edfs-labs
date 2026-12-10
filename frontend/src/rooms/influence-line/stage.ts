@@ -118,7 +118,7 @@ function drawTruck(ctx: Ctx, v: View, X: number, axles: Axle[], yDeck: number) {
   const cab = Math.max(10, Math.min(30, v.s * 1.6))
   const front = dirRight ? hi + r * 1.4 : lo - r * 1.4
   const back = dirRight ? lo - r * 1.6 : hi + r * 1.6
-  ctx.fillStyle = 'rgba(86,100,73,0.16)'
+  ctx.fillStyle = 'rgba(15,82,87,0.16)'
   ctx.strokeStyle = C.green
   ctx.lineWidth = 1.5
   const bx0 = Math.min(back, front - (dirRight ? cab : -cab))
@@ -126,7 +126,7 @@ function drawTruck(ctx: Ctx, v: View, X: number, axles: Axle[], yDeck: number) {
   ctx.fillRect(bx0, yBody - bodyH, bx1 - bx0 - (dirRight ? 3 : 0), bodyH)
   ctx.strokeRect(bx0, yBody - bodyH, bx1 - bx0 - (dirRight ? 3 : 0), bodyH)
   const cx0 = dirRight ? front - cab : front
-  ctx.fillStyle = 'rgba(86,100,73,0.32)'
+  ctx.fillStyle = 'rgba(15,82,87,0.32)'
   ctx.fillRect(cx0, yBody - bodyH * 0.78, cab, bodyH * 0.78)
   ctx.strokeRect(cx0, yBody - bodyH * 0.78, cab, bodyH * 0.78)
   for (let i = 0; i < axles.length; i++) {

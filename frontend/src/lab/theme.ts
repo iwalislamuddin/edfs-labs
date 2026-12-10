@@ -5,12 +5,12 @@ export const C = {
   mute: '#6c7263',
   line: '#e4e2da',
   grid: '#efede6',
-  green: '#566449',
-  greenSoft: '#8a9a7a',
+  green: '#0f5257',
+  greenSoft: '#5f9c9f',
   orange: '#ed8d3b',
   navy: '#0d304b',
   steel: '#5b6470',
-  block: '#3d4833',
+  block: '#0a3a3e',
   red: '#b5452f',
 }
 

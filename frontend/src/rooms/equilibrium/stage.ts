@@ -7,7 +7,7 @@ import { atwood, balanceF, fx, fy, leverMoment, leverReaction, resultant, takal,
 import type { Params, Sys, Tab } from './model'
 
 type Ctx = CanvasRenderingContext2D
-export const COLS = ['#566449', '#0d304b', '#ed8d3b']
+export const COLS = ['#0f5257', '#0d304b', '#ed8d3b']
 export const forcesOf = (p: Params): Force[] => [
   { F: p.f1, ang: p.a1, x: p.x1, y: 0 },
   { F: p.f2, ang: p.a2, x: p.x2, y: 0 },

@@ -39,7 +39,7 @@ const zonesId: Zone[] = [
     id: 'struktur',
     name: 'Statika & Struktur',
     tagline: 'Gaya, keseimbangan, dan perilaku struktur 2D',
-    color: '#566449',
+    color: '#0f5257',
     rooms: [
       { slug: 'structure', name: 'Structure Model', desc: 'Balok, portal, gable, truss: reaksi, diagram N-V-M, lendutan.', state: 'live', guest: true },
       { slug: 'equilibrium', name: 'Equilibrium', desc: 'Resultan gaya dan poligon gaya, momen, tuas, katrol Atwood dan takal.', state: 'live', guest: true },

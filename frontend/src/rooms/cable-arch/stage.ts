@@ -313,7 +313,7 @@ export function drawArch(ctx: Ctx, w: number, h: number, s: ArchScene): Layout {
     const arr = vals[diag as 'N' | 'V' | 'M']
     for (let k = 0; k < xs.length - 1; k++) {
       const m = (arr[k] + arr[k + 1]) / 2
-      ctx.fillStyle = m >= 0 ? 'rgba(86,100,73,0.28)' : 'rgba(237,141,59,0.30)'
+      ctx.fillStyle = m >= 0 ? 'rgba(15,82,87,0.28)' : 'rgba(237,141,59,0.30)'
       const [p1x, p1y] = dpt(xs[k], arr[k])
       const [p2x, p2y] = dpt(xs[k + 1], arr[k + 1])
       ctx.beginPath()

@@ -10,7 +10,7 @@ type Ctx = CanvasRenderingContext2D
 
 const STEEL_FILL = '#aeb4bb'
 const STEEL_DARK = '#7f8790'
-const MACHINE = '#3d4833'
+const MACHINE = '#0a3a3e'
 const CONC = '#c9c5b9'
 
 // ---------- benda uji ----------
@@ -587,7 +587,7 @@ export function drawCompareStage(ctx: Ctx, w: number, h: number, list: Broken[])
     const cx = slot * (i + 0.5)
     hits.push([slot * i, slot * (i + 1)])
     if (b.selected) {
-      ctx.fillStyle = 'rgba(86,100,73,0.08)'
+      ctx.fillStyle = 'rgba(15,82,87,0.08)'
       ctx.fillRect(slot * i + 3, 8, slot - 6, h - 16)
     }
     drawSpecimen(ctx, cx, yB, s, b.spec)

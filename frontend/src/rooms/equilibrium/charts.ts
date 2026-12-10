@@ -49,7 +49,7 @@ export function drawChart(ctx: Ctx, w: number, h: number, i: ChartIn) {
     const tmax = Math.abs(o.a) < 1e-9 ? 5 : Math.sqrt((2 * STROKE) / Math.abs(o.a))
     const mk = (sgn: number): [number, number][] => Array.from({ length: 41 }, (_, k) => { const tt = (k / 40) * tmax; return [tt, sgn * 0.5 * o.a * tt * tt] })
     const s: Series[] = [
-      { pts: mk(1), color: '#566449', label: tr('m1 turun (+)', 'm1 down (+)'), width: 2.5 },
+      { pts: mk(1), color: '#0f5257', label: tr('m1 turun (+)', 'm1 down (+)'), width: 2.5 },
       { pts: mk(-1), color: '#0d304b', label: tr('m2 turun (+)', 'm2 down (+)'), width: 2.5 },
     ]
     const tt = Math.min(t, tmax)

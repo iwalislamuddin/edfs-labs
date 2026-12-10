@@ -9,7 +9,7 @@ import { t } from '../../i18n'
 type Ctx = CanvasRenderingContext2D
 
 /** Warna benda uji (indeks k). */
-export const COLS = ['#566449', '#0d304b', '#ed8d3b', '#b5452f', '#5b8fb0']
+export const COLS = ['#0f5257', '#0d304b', '#ed8d3b', '#b5452f', '#5b8fb0']
 
 export interface ChartIn {
   p: Params

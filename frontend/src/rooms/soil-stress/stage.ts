@@ -108,7 +108,7 @@ function effective(ctx: Ctx, w: number, h: number, { P, p }: StageIn) {
   const u = curve((z) => poreU(P, z))
   const se = curve((z) => sigmaEff(P, z))
   // isi σ′ antara u dan σv
-  ctx.fillStyle = 'rgba(86,100,73,0.16)'
+  ctx.fillStyle = 'rgba(15,82,87,0.16)'
   ctx.beginPath()
   sv.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
   for (let k = N; k >= 0; k--) ctx.lineTo(u[k][0], u[k][1])

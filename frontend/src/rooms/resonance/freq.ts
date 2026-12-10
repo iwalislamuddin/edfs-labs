@@ -129,7 +129,7 @@ export function drawFreq(ctx: CanvasRenderingContext2D, w: number, h: number, o:
 
   // daerah isolasi (TR < 1) dan garis rasio = 1
   if (o.excite === 'base') {
-    ctx.fillStyle = 'rgba(86,100,73,0.07)'
+    ctx.fillStyle = 'rgba(15,82,87,0.07)'
     ctx.fillRect(X(ISOLATION_BETA), yA0, L + pw - X(ISOLATION_BETA), hA)
     ctx.fillStyle = C.green
     ctx.textAlign = 'left'

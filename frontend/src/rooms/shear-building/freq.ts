@@ -17,7 +17,7 @@ export interface FreqLayout {
 }
 
 const Y_MIN = 0.01
-const FLOOR_COLORS = ['#c9c4b5', '#a9b49c', '#8a9a7a', '#6c7e5d']
+const FLOOR_COLORS = ['#c3d3d3', '#94b9bb', '#5f9c9f', '#2e7a7e']
 
 export function drawFreq(
   ctx: CanvasRenderingContext2D,

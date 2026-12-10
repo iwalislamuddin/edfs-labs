@@ -86,7 +86,7 @@ export function drawStage(ctx: Ctx, w: number, h: number, o: StageInput): Layout
     ctx.moveTo(-10, gy + 12)
     ctx.lineTo(w + 10, gy + 12)
     ctx.stroke()
-    ctx.strokeStyle = '#c9c4b5'
+    ctx.strokeStyle = '#c3d3d3'
     ctx.lineWidth = 1
     ctx.beginPath()
     for (let x = ((xg % 24) + 24) % 24; x < w; x += 24) {

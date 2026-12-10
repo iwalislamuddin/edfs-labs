@@ -1,12 +1,12 @@
 /* Token selaras dengan edifisia-platform/web/src/styles/global.css */
 :root {
-  --bg: #f7f6f2;
+  --bg: #edf4f4; /* tint teal logo EDFS Labs (#2E7A7E) */
   --card: #ffffff;
   --ink: #2b3125;
   --mute: #6c7263;
-  --line: #e4e2da;
-  --green: #566449;
-  --green-dark: #3d4833;
+  --line: #d5e2e2;
+  --green: #0f5257;
+  --green-dark: #0a3a3e;
   --orange: #ed8d3b;
   --navy: #0d304b;
 }
@@ -19,7 +19,7 @@ body {
   line-height: 1.5;
 }
 a { color: inherit; }
-code { background: #f0eee7; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+code { background: #e4eeee; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
 h1, h2, h3 { letter-spacing: -0.02em; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
@@ -81,7 +81,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 }
 .room-state { position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 700; text-transform: uppercase;
   letter-spacing: 0.05em; color: #fff; background: var(--green); padding: 2px 8px; border-radius: 999px; }
-.room-state.soon { background: #ebe9e1; color: var(--mute); }
+.room-state.soon { background: #dde9e9; color: var(--mute); }
 .foot { color: var(--mute); font-size: 13px; padding: 30px 0 40px; border-top: 1px solid var(--line); margin-top: 40px; }
 .loading { padding: 60px; text-align: center; color: var(--mute); }
 
@@ -91,7 +91,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .crumb { text-decoration: none; font-weight: 600; font-size: 14px; }
 .crumb-path { color: var(--mute); font-size: 14px; flex: 1; min-width: 200px; }
 .crumb-path b { color: var(--ink); }
-.seg { display: inline-flex; background: #ebe9e1; padding: 3px; border-radius: 10px; gap: 2px; flex-wrap: wrap; }
+.seg { display: inline-flex; background: #dde9e9; padding: 3px; border-radius: 10px; gap: 2px; flex-wrap: wrap; }
 .seg button { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: transparent; padding: 7px 12px;
   border-radius: 8px; cursor: pointer; color: var(--mute); }
 .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
@@ -118,7 +118,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .slider-head i { font-family: Georgia, "Times New Roman", serif; }
 .slider-val { display: inline-flex; align-items: center; gap: 4px; }
 .slider-val input { width: 74px; text-align: right; font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line);
-  border-radius: 6px; background: #fbfaf7; }
+  border-radius: 6px; background: #f6fafa; }
 .slider-val small { color: var(--mute); min-width: 62px; font-size: 12px; }
 .slider input[type="range"] { width: 100%; accent-color: var(--green); }
 .slider-hint { display: block; color: var(--mute); font-size: 12px; margin-top: -2px; }
@@ -131,12 +131,12 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 .readout th { text-align: left; font-weight: 400; color: var(--mute); padding: 4px 6px 4px 0; }
 .readout td { font-weight: 600; font-variant-numeric: tabular-nums; padding: 4px 8px 4px 0; white-space: nowrap; }
 .readout td small { font-weight: 400; color: var(--mute); }
-.readout tr + tr th, .readout tr + tr td { border-top: 1px solid #f0eee7; }
+.readout tr + tr th, .readout tr + tr td { border-top: 1px solid #e4eeee; }
 
 .ebar { margin-bottom: 9px; font-size: 13px; }
 .ebar-head { display: flex; justify-content: space-between; color: var(--mute); }
 .ebar-head span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; }
-.ebar-track { height: 8px; background: #f0eee7; border-radius: 4px; overflow: hidden; }
+.ebar-track { height: 8px; background: #e4eeee; border-radius: 4px; overflow: hidden; }
 .ebar-track div { height: 100%; border-radius: 4px; transition: width 0.1s linear; }
 
 .notes { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; margin-top: 14px; }
@@ -161,7 +161,7 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 
 /* Sakelar bahasa ID/EN */
 .corner { position: fixed; bottom: 12px; right: 12px; z-index: 50; display: flex; align-items: center; gap: 6px; }
-.lang-switch { display: inline-flex; background: #ebe9e1; padding: 2px; border-radius: 8px; gap: 2px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.lang-switch { display: inline-flex; background: #dde9e9; padding: 2px; border-radius: 8px; gap: 2px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .lang-switch button { border: 0; background: transparent; padding: 3px 9px; border-radius: 6px; cursor: pointer; font: inherit; font-weight: 600; color: var(--mute); }
 /* Akun (SSO Edifisia) — di samping sakelar bahasa */
 .acct { position: relative; }

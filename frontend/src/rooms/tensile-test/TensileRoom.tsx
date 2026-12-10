@@ -40,9 +40,9 @@ import { t } from '../../i18n'
 
 type XY = [number, number]
 const MAT_COL: Record<string, string> = {
-  bj37: '#8a9a7a',
-  bj41: '#566449',
-  bj50: '#3d4833',
+  bj37: '#5f9c9f',
+  bj41: '#0f5257',
+  bj50: '#0a3a3e',
   bjts420: '#ed8d3b',
   hs: '#0d304b',
   al: '#5b8fb0',
@@ -736,7 +736,7 @@ function TensileTable(o: { m: Steel; k: number; meas: Measured; broken: boolean;
       )}
       {o.mat === 'bjts420' && ratio !== null && (
         <p style={{ fontSize: 13, margin: '8px 0 0' }}>
-          {t('Syarat tulangan gempa (SNI 2052 BjTS 420B): Rm/Re ≥ 1,25 →', 'Seismic reinforcement requirement (SNI 2052 BjTS 420B): Rm/Re ≥ 1.25 →')} <b style={{ color: ratio >= 1.25 ? 'var(--green, #566449)' : '#b5452f' }}>{ratio >= 1.25 ? t('memenuhi', 'satisfied') : t('tidak memenuhi', 'not satisfied')}</b>
+          {t('Syarat tulangan gempa (SNI 2052 BjTS 420B): Rm/Re ≥ 1,25 →', 'Seismic reinforcement requirement (SNI 2052 BjTS 420B): Rm/Re ≥ 1.25 →')} <b style={{ color: ratio >= 1.25 ? 'var(--green, #0f5257)' : '#b5452f' }}>{ratio >= 1.25 ? t('memenuhi', 'satisfied') : t('tidak memenuhi', 'not satisfied')}</b>
           {meas.ReL ? t(`, Re ≤ 1,3·420 = 546 MPa → ${meas.ReL <= 546 ? 'memenuhi' : 'tidak memenuhi'}`, `, Re ≤ 1.3·420 = 546 MPa → ${meas.ReL <= 546 ? 'satisfied' : 'not satisfied'}`) : ''}.
         </p>
       )}
