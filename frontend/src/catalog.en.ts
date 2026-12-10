@@ -6,6 +6,7 @@ export const zoneEn: Record<string, { name: string; tagline: string }> = {
   material: { name: 'Materials & Elements', tagline: 'Stress, strain, and material strength' },
   fluida: { name: 'Fluids', tagline: 'Hydrostatics and hydraulics' },
   tanah: { name: 'Soil', tagline: 'Geotechnics from effective stress to slopes' },
+  lifting: { name: 'Lifting', tagline: 'Rigging, cranes, and lifting dynamics' },
 }
 
 export const roomEn: Record<string, string> = {
@@ -32,4 +33,8 @@ export const roomEn: Record<string, string> = {
   consolidation: 'Terzaghi 1D consolidation, pore-pressure isochrones.',
   seepage: 'Seepage and flow net beneath a weir.',
   slope: 'Slip circle and slope factor of safety.',
+  rigging: '2–4-leg slings and spreader beam: force vs angle, off-centre centre of gravity, slack legs, beam compression.',
+  'crane-stability': 'Overturning of mobile & tower cranes, capacity–radius curve, outrigger reactions and ground pressure.',
+  'dynamic-lifting': 'Dynamic amplification on sudden hoisting and braking, snatch load, load swing.',
+  'lifted-element': 'Bending of an element while lifted, optimum lifting points, tandem lift, upending.',
 }

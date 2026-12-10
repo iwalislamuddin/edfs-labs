@@ -30,6 +30,10 @@ const ROOMS: Record<string, React.LazyExoticComponent<React.ComponentType<{ quer
   slope: lazy(() => import('./rooms/slope/SlopeRoom')),
   'soil-stress': lazy(() => import('./rooms/soil-stress/SoilStressRoom')),
   'cable-arch': lazy(() => import('./rooms/cable-arch/CableArchRoom')),
+  rigging: lazy(() => import('./rooms/rigging/RiggingRoom')),
+  'dynamic-lifting': lazy(() => import('./rooms/dynamic-lifting/DynamicLiftingRoom')),
+  'crane-stability': lazy(() => import('./rooms/crane-stability/CraneStabilityRoom')),
+  'lifted-element': lazy(() => import('./rooms/lifted-element/LiftedElementRoom')),
 }
 
 /** Rute hash: #/<room>?<query>. (Saat deploy: pindah ke path /<room> dengan fallback SPA.) */

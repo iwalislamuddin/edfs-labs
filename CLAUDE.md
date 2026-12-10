@@ -35,10 +35,10 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 | Modul | Isi | Dipakai |
 |---|---|---|
 | `sdof.ts` | SDOF `M q̈ + C q̇ + K q = F`, RK4 (h = 1/2000 s), `modal()`, `energy()` | Spring |
-| `ode.ts` | integrator vektor umum `rk4Vec` | Pendulum |
+| `ode.ts` | integrator vektor umum `rk4Vec` | Pendulum, Dynamic Lifting |
 | `forced.ts` | integrator SDOF gaya harmonik | Resonance, Shear Building |
 | `mdof.ts` | bangunan geser: `stiffness`, `jacobiEigen`, `modes()` (Γ, massa efektif), `pushShape`, `classicalDamping`, `steadyRel`, `stepModal`/`steadyModal`/`measureRoof` (uji `mdof.test.ts`) | Shear Building, Buckling (`jacobiEigen`) |
-| `frame2d.ts` | solver statik 2D kekakuan langsung: `analyze()` portal EA+EI & rangka EA, beban merata/terpusat/simpul, tumpuan jepit/sendi/rol, deteksi labil, stasiun N/V/M + lendutan, `sampleAt()`. Konvensi: N tarik +, M sagging + digambar di sisi serat tertarik | Structure, Influence Line, Cable & Arch |
+| `frame2d.ts` | solver statik 2D kekakuan langsung: `analyze()` portal EA+EI & rangka EA, beban merata/terpusat/simpul, tumpuan jepit/sendi/rol, deteksi labil, stasiun N/V/M + lendutan, `sampleAt()`. Konvensi: N tarik +, M sagging + digambar di sisi serat tertarik | Structure, Influence Line, Cable & Arch, Lifted Element |
 | `ground.ts` | gempa SINTETIS per seed (Kanai–Tajimi × selubung + high-pass, pulsa dekat sesar, sinus), Nigam–Jennings (`njCoef`, `sdofResponse`), `spectrum()` Sd/PSv/PSa, `sniSa()` SNI 1726, `groundMotion()` (uji `ground.test.ts`) | Earthquake |
 | `chart.ts` | grafik garis umum `chart()`, `fmt` | Buckling, Tensile Test |
 | `plot.ts` | grafik simpangan–waktu + envelope, puncak, braket T; opsi `extra`, `mainLabel`, `hlines` | Spring, Pendulum, Resonance |
@@ -73,6 +73,10 @@ Di luar `lab/`: `auth.ts` (SSO Edifisia: `@supabase/ssr` dimuat malas, cookie `.
 | `seepage` | Seepage (Tanah) | Jaring Aliran / Gaya Angkat & Piping |
 | `slope` | Slope (Tanah) | Lingkaran & Irisan / Lingkaran Kritis / Sensitivitas |
 | `equilibrium` | Equilibrium (Statika) | Resultan Gaya / Tuas & Momen / Katrol |
+| `rigging` | Rigging (Lifting) | Sling 2 Kaki / Sling 3–4 Kaki / Spreader Beam |
+| `crane-stability` | Crane Stability (Lifting) | Mobile Crane / Tower Crane / Tekanan Outrigger |
+| `dynamic-lifting` | Dynamic Lifting (Lifting) | Angkat Mendadak / Rem Mendadak / Ayunan Beban |
+| `lifted-element` | Lifted Element (Lifting) | Titik Angkat / Tandem Lift / Upending |
 
 ## Menambah Room baru
 1. Buat `rooms/<slug>/` (model + stage + komponen Room dengan props `{query, onQuery}`) mengikuti Room pilot.
@@ -92,5 +96,5 @@ Di luar `lab/`: `auth.ts` (SSO Edifisia: `@supabase/ssr` dimuat malas, cookie `.
 ## Terbuka (lintas Room)
 - **Live** di https://labs.edifisia.com (Cloudflare Workers static assets, sejak 2026-12-10, GA4 aktif). Deploy manual: `npx -y wrangler@4 deploy` dari root setelah build — langkah & rollback di `docs/DEPLOY.md`.
 - SSO Supabase terpasang (indikator akun + Masuk/Keluar, opsional). `useAccount().tier` untuk fitur Premium nanti — **bukan** untuk mengunci Room.
-- Belum: Room lain (semua Room di katalog sudah live), Worksheet/Premium (KONSEP.md, Fase 1–3), deploy otomatis dari GitHub (opsional).
+- Semua Zone di katalog sudah live (Zone Lifting: `rigging`, `crane-stability`, `dynamic-lifting`, `lifted-element`). Belum: Worksheet/Premium (KONSEP.md, Fase 1–3), deploy otomatis dari GitHub (opsional).
 - **Repo GitHub berstatus Publik (keputusan final)**; lisensi tetap proprietary/UNLICENSED (kode terlihat, bukan open source). Jangan commit rahasia/kunci/data pribadi.

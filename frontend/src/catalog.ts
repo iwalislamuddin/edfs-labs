@@ -82,6 +82,18 @@ const zonesId: Zone[] = [
       { slug: 'slope', name: 'Slope', desc: 'Lingkaran gelincir dan faktor keamanan lereng.', state: 'live' },
     ],
   },
+  {
+    id: 'lifting',
+    name: 'Lifting',
+    tagline: 'Rigging, crane, dan dinamika pengangkatan',
+    color: '#8a5a14',
+    rooms: [
+      { slug: 'rigging', name: 'Rigging', desc: 'Sling 2–4 kaki dan spreader beam: gaya vs sudut, titik berat eksentris, sling kendur, tekan balok.', state: 'live' },
+      { slug: 'crane-stability', name: 'Crane Stability', desc: 'Momen guling mobile & tower crane, kurva kapasitas–radius, reaksi outrigger dan tekanan tanah.', state: 'live' },
+      { slug: 'dynamic-lifting', name: 'Dynamic Lifting', desc: 'Faktor amplifikasi dinamis saat angkat dan rem mendadak, snatch load, ayunan beban.', state: 'live' },
+      { slug: 'lifted-element', name: 'Lifted Element', desc: 'Momen elemen saat diangkat, titik angkat optimum, tandem lift, upending.', state: 'live' },
+    ],
+  },
 ]
 
 export const zones: Zone[] =
