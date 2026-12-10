@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { roomBySlug } from './catalog'
 import Lobby from './ui/Lobby'
 import LangSwitch from './ui/LangSwitch'
+import AccountChip from './ui/AccountChip'
 import { lang, t } from './i18n'
 
 // Satu Room = satu modul yang dimuat saat dibuka.
@@ -61,7 +62,10 @@ export default function App() {
   const Room = ROOMS[route.path]
   return (
     <>
-      <LangSwitch />
+      <div className="corner">
+        <AccountChip />
+        <LangSwitch />
+      </div>
       {Room ? (
         <Suspense fallback={<div className="loading">{t('Memuat Room…', 'Loading Room…')}</div>}>
           <Room key={route.path} query={route.query} onQuery={onQuery} />

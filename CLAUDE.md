@@ -45,7 +45,7 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 | `draw.ts` | pegas, dashpot, arsir, panah, dimensi | umum |
 | `theme.ts` | token warna | umum |
 
-Di luar `lab/`: `analytics.ts` (GA4 `G-0PKEJMNY18`, properti sama dengan homepage; hanya build produksi; page_view manual per Room tanpa query); `i18n.ts` (`t`, `lang`, `setLang`) dipakai semua Room; `fmt()` di `chart.ts` memakai koma (ID) / titik (EN).
+Di luar `lab/`: `auth.ts` (SSO Edifisia: `@supabase/ssr` dimuat malas, cookie `.edifisia.com`, `useAccount()` → tier guest/free/premium dari `platform.premium_status()`, `loginUrl()` ke edifisia.com/masuk?next=…, `signOut()`; UI di `ui/AccountChip.tsx`; env `VITE_SUPABASE_*` di `frontend/.env.production` (prod) & `.env.development` (staging) — hanya publishable key); `analytics.ts` (GA4 `G-0PKEJMNY18`, properti sama dengan homepage; hanya build produksi; page_view manual per Room tanpa query); `i18n.ts` (`t`, `lang`, `setLang`) dipakai semua Room; `fmt()` di `chart.ts` memakai koma (ID) / titik (EN).
 
 ## Daftar Room (status lengkap di `NOTES.md` masing-masing)
 | Slug | Room | Tab / setup |
@@ -92,5 +92,6 @@ Di luar `lab/`: `analytics.ts` (GA4 `G-0PKEJMNY18`, properti sama dengan homepag
 
 ## Terbuka (lintas Room)
 - **Live** di https://labs.edifisia.com (Cloudflare Workers static assets, sejak 2026-12-10, GA4 aktif). Deploy manual: `npx -y wrangler@4 deploy` dari root setelah build — langkah & rollback di `docs/DEPLOY.md`.
-- Belum: Room lain (semua Room di katalog sudah live), SSO Supabase, Worksheet/akses Free–Premium (KONSEP.md, Fase 1–3), deploy otomatis dari GitHub (opsional).
+- SSO Supabase terpasang (indikator akun + Masuk/Keluar), **gating Guest belum ditegakkan** — pakai `useAccount().tier` saat dibuat.
+- Belum: Room lain (semua Room di katalog sudah live), gating akses Guest, Worksheet/Premium (KONSEP.md, Fase 1–3), deploy otomatis dari GitHub (opsional).
 - **Repo GitHub berstatus Publik (keputusan final)**; lisensi tetap proprietary/UNLICENSED (kode terlihat, bukan open source). Jangan commit rahasia/kunci/data pribadi.

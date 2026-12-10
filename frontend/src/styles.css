@@ -160,6 +160,19 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 }
 
 /* Sakelar bahasa ID/EN */
-.lang-switch { position: fixed; bottom: 12px; right: 12px; z-index: 50; display: inline-flex; background: #ebe9e1; padding: 2px; border-radius: 8px; gap: 2px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.corner { position: fixed; bottom: 12px; right: 12px; z-index: 50; display: flex; align-items: center; gap: 6px; }
+.lang-switch { display: inline-flex; background: #ebe9e1; padding: 2px; border-radius: 8px; gap: 2px; font-size: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .lang-switch button { border: 0; background: transparent; padding: 3px 9px; border-radius: 6px; cursor: pointer; font: inherit; font-weight: 600; color: var(--mute); }
+/* Akun (SSO Edifisia) — di samping sakelar bahasa */
+.acct { position: relative; }
+.acct-chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: 8px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.acct-login { background: var(--green); color: #fff; }
+.acct-login:hover { background: var(--green-dark); }
+.acct-free { background: #fff; color: var(--ink); padding-left: 3px; }
+.acct-premium { background: var(--navy); color: #fff; padding-left: 3px; }
+.acct-dot { width: 20px; height: 20px; border-radius: 6px; display: inline-grid; place-items: center; background: var(--orange); color: #fff; font-size: 11px; }
+.acct-menu { position: absolute; bottom: calc(100% + 6px); right: 0; min-width: 200px; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); padding: 6px; display: flex; flex-direction: column; font-size: 13px; }
+.acct-email { padding: 6px 8px 8px; color: var(--mute); font-size: 12px; border-bottom: 1px solid var(--line); margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-menu a, .acct-menu button { text-align: left; padding: 7px 8px; border: 0; background: none; border-radius: 6px; font: inherit; color: var(--ink); cursor: pointer; text-decoration: none; }
+.acct-menu a:hover, .acct-menu button:hover { background: var(--bg); }
 .lang-switch button.on { background: #fff; color: var(--ink, #0d304b); cursor: default; }

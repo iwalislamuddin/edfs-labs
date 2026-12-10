@@ -31,5 +31,7 @@ Dashboard Cloudflare → Workers & Pages → Create → Connect to Git → repo 
 `npx wrangler rollback` atau pilih versi lama di dashboard (Deployments).
 
 ## Catatan
-- Tidak ada rahasia/env di build saat ini. Saat login Supabase ditambahkan, hanya `anon key` publik
-  yang boleh masuk bundel; daftarkan `https://labs.edifisia.com` di Redirect URLs Supabase.
+- Env build: `frontend/.env.production` (project Supabase prod) dan `frontend/.env.development` (project dev/staging),
+  di-commit karena hanya berisi URL + **publishable key** publik. Jangan pernah menaruh service_role/secret key di bundel.
+- SSO: Labs tidak punya form login; login di `edifisia.com/masuk?next=<url Labs>` (Redirect URLs Supabase tidak perlu
+  ditambah). Sesi = cookie `.edifisia.com`, jadi hanya berlaku di domain produksi — di localhost selalu Guest.
