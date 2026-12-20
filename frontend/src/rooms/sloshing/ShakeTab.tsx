@@ -77,7 +77,7 @@ export default function ShakeTab({ p, setP }: { p: Params; setP: (p: Params) => 
     let lastSample = -1
     const frame = (now: number) => {
       const L = live.current
-      const dtReal = Math.min((now - last) / 1000, 0.05)
+      const dtReal = Math.max(0, Math.min((now - last) / 1000, 0.05))
       last = now
       const s = sim.current
       const q = L.p

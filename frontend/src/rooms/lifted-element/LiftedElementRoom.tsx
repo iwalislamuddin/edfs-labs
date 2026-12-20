@@ -29,7 +29,7 @@ export default function LiftedElementRoom({ query, onQuery }: { query: string; o
     let raf = 0
     let last = performance.now()
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000))
       last = now
       const L = live.current
       const S = run.current

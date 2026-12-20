@@ -110,7 +110,7 @@ export default function EarthquakeRoom({ query, onQuery }: { query: string; onQu
     let lastRead = 0
     const frame = (now: number) => {
       const L = live.current
-      const dtReal = Math.min((now - last) / 1000, 0.05)
+      const dtReal = Math.max(0, Math.min((now - last) / 1000, 0.05))
       last = now
       const r = run.current
       const tEnd = L.dur + TAIL

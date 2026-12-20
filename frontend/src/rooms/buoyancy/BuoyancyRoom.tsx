@@ -138,7 +138,7 @@ export default function BuoyancyRoom({ query, onQuery }: { query: string; onQuer
     let last = performance.now()
     const t0 = last
     const frame = (now: number) => {
-      const dt = Math.min(0.04, (now - last) / 1000)
+      const dt = Math.max(0, Math.min(0.04, (now - last) / 1000))
       last = now
       const L = live.current
       const S = sim.current

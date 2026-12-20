@@ -37,7 +37,7 @@ export default function DynamicLiftingRoom({ query, onQuery }: { query: string; 
     let last = performance.now()
     let ui = 0
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000)
+      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000))
       last = now
       const L = live.current
       const R = run.current

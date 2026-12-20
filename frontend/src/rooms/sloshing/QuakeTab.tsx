@@ -132,7 +132,7 @@ export default function QuakeTab({ p, setP, kind, setKind }: { p: Params; setP: 
       const L = live.current
       const r = L.res
       const q = L.p
-      const dtReal = Math.min((now - last) / 1000, 0.05)
+      const dtReal = Math.max(0, Math.min((now - last) / 1000, 0.05))
       last = now
       if (L.running) {
         time.current += dtReal * L.speed
