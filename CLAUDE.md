@@ -40,7 +40,8 @@ Windows PowerShell: `npm` butuh `Set-ExecutionPolicy -Scope CurrentUser RemoteSi
 | `mdof.ts` | bangunan geser: `stiffness`, `jacobiEigen`, `modes()` (Γ, massa efektif), `pushShape`, `classicalDamping`, `steadyRel`, `stepModal`/`steadyModal`/`measureRoof` (uji `mdof.test.ts`) | Shear Building, Buckling (`jacobiEigen`) |
 | `frame2d.ts` | solver statik 2D kekakuan langsung: `analyze()` portal EA+EI & rangka EA, beban merata/terpusat/simpul, tumpuan jepit/sendi/rol, deteksi labil, stasiun N/V/M + lendutan, `sampleAt()`. Konvensi: N tarik +, M sagging + digambar di sisi serat tertarik | Structure, Influence Line, Cable & Arch, Lifted Element |
 | `ground.ts` | gempa SINTETIS per seed (Kanai–Tajimi × selubung + high-pass, pulsa dekat sesar, sinus), Nigam–Jennings (`njCoef`, `sdofResponse`), `spectrum()` Sd/PSv/PSa, `sniSa()` SNI 1726, `groundMotion()` (uji `ground.test.ts`) | Earthquake |
-| `chart.ts` | grafik garis umum `chart()`, `fmt` | Buckling, Tensile Test |
+| `hysteresis.ts` | histeresis elastis/bilinear/Takeda/pinching (`hystMove`), `steadyLoop` ξeq, SDOF inelastis + neraca energi (`inelStep`, `energyParts`) (uji `hysteresis.test.ts`) | Hysteresis |
+| `chart.ts` | grafik garis umum `chart()`, `fmt` | Buckling, Tensile Test, Hysteresis |
 | `plot.ts` | grafik simpangan–waktu + envelope, puncak, braket T; opsi `extra`, `mainLabel`, `hlines` | Spring, Pendulum, Resonance |
 | `draw.ts` | pegas, dashpot, arsir, panah, dimensi | umum |
 | `theme.ts` | token warna | umum |
@@ -59,6 +60,7 @@ Di luar `lab/`: `auth.ts` (SSO Edifisia: `@supabase/ssr` dimuat malas, cookie `.
 | `earthquake` | Earthquake | Spektrum Respons / Isolasi Dasar |
 | `machine` | Machine Foundation | Mesin Rotasi / Torak × blok tanah / meja |
 | `sloshing` | Sloshing | Tangki Digetarkan / Tangki saat Gempa / Kolam di Atap Gedung |
+| `hysteresis` | Hysteresis | Uji Siklik / Redaman Ekivalen / Saat Gempa |
 | `section` | Section | Properti / Tegangan Normal / Tegangan Geser |
 | `buckling` | Buckling | Euler / Imperfeksi / Kurva Kolom / Elastica |
 | `tensile-test` | Tensile Test | Uji Tarik / Bongkar-Muat / Bandingkan / Beton |

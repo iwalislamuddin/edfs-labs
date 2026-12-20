@@ -32,6 +32,7 @@ const zonesId: Zone[] = [
       { slug: 'earthquake', name: 'Earthquake', desc: 'Gempa sintetis, spektrum respons titik demi titik vs SNI 1726, isolasi dasar.', state: 'live' },
       { slug: 'machine', name: 'Machine Foundation', desc: 'Mesin rotasi & torak di atas blok tanah atau meja beton: start/stop melewati resonansi.', state: 'live' },
       { slug: 'sloshing', name: 'Sloshing', desc: 'Air berayun dalam tangki yang digetarkan: mode sloshing, tangki saat gempa (impulsif & konvektif), kolam di atap gedung sebagai peredam.', state: 'live' },
+      { slug: 'hysteresis', name: 'Hysteresis', desc: 'Kurva histeresis M–θ dan V–Δ: uji siklik, luas loop = energi terdisipasi, redaman ekivalen, SDOF inelastis dan neraca energi saat gempa.', state: 'live' },
     ],
   },
   {
