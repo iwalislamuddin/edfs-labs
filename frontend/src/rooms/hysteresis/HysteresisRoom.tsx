@@ -28,7 +28,7 @@ import { lang, t } from '../../i18n'
 
 type P = [number, number]
 const H = 1 / 2000 // langkah integrasi gempa (s)
-const CYC_RATE = 0.35 // siklus per detik (kecepatan 1×) untuk uji siklik
+const CYC_VEL = 6 // kecepatan aktuator tetap, Δy per detik (1×): siklus kecil cepat, siklus besar lambat
 const LOOP_RATE = 0.3 // siklus per detik untuk animasi loop stabil
 
 interface CycleRec {
@@ -180,7 +180,7 @@ export default function HysteresisRoom({ query, onQuery }: { query: string; onQu
     let lastRead = 0
     const frame = (now: number) => {
       const L = live.current
-      const dtReal = Math.min((now - last) / 1000, 0.05)
+      const dtReal = Math.max(0, Math.min((now - last) / 1000, 0.05)) // rAF bisa memberi timestamp sebelum `last`
       last = now
       const ax: Axis = L.p.ax
       // konversi tampilan: x = Δ (mm) atau θ (rad); y = V (kN) atau M (kNm)
@@ -197,10 +197,11 @@ export default function HysteresisRoom({ query, onQuery }: { query: string; onQu
         const r = cyc.current
         const nCyc = L.levels.length * REPS
         if (L.running && !r.done) {
-          const dTau = dtReal * L.speed * CYC_RATE
           const sub = 12
           for (let i = 0; i < sub && !r.done; i++) {
-            r.tau = Math.min(nCyc, r.tau + dTau / sub)
+            // satu siklus menempuh 4·A → dτ = v·dt / (4·A)
+            const A = L.levels[Math.min(L.levels.length - 1, Math.floor(r.tau / REPS))]
+            r.tau = Math.min(nCyc, r.tau + (dtReal * L.speed * CYC_VEL) / (4 * A) / sub)
             const pr = protocolAt(L.levels, REPS, r.tau)
             if (pr.cycle !== r.cycle) {
               // siklus selesai → catat ξeq siklus itu
