@@ -131,9 +131,9 @@ export function useAccount(): Account {
   )
 }
 
-/** Keluar — menghapus cookie `.edifisia.com`, jadi berlaku juga di edifisia.com & aplikasi lain. */
+/** Keluar — menghapus cookie `.edifisia.com`, jadi berlaku juga di edifisia.com & aplikasi lain di browser ini; perangkat lain tetap masuk. */
 export async function signOut(): Promise<void> {
   const db = await getClient()
-  await db?.auth.signOut()
+  await db?.auth.signOut({ scope: 'local' })
   set(GUEST)
 }
