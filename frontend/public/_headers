@@ -4,5 +4,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Jangan pakai max-age panjang/immutable di sini: aturan ini berlaku juga untuk jawaban 404. Browser yang meminta berkas
+# baru sebelum tersebar (sesaat setelah deploy) akan menyimpan 404 itu dan Room-nya kosong terus. Dengan ETag, berkas yang
+# tidak berubah cukup dijawab 304 tanpa diunduh ulang.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
